@@ -34,7 +34,7 @@ source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 #### Using conda:
 
 ```bash
-conda create --name myenv python=3.8
+conda create --name myenv python=3.15
 conda activate myenv
 ```
 
