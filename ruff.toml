@@ -1,0 +1,5 @@
+line-length = 120
+
+[lint]
+# LlamaIndex tools declare spec_functions as a plain list on the class
+ignore = ["RUF012"]

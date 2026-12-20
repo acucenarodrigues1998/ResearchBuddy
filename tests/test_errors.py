@@ -90,17 +90,17 @@ def ask(monkeypatch, log):
 
 
 FAILURES = {
-    "no papers": (dict(steps=[SEARCH, ANSWER], search=[reply()]), "couldn't find any papers"),
-    "serpapi auth": (dict(steps=[SEARCH], search=[reply(401)]), "SerpAPI rejected the API key"),
-    "serpapi rate limit": (dict(steps=[SEARCH], search=[reply(429)]), "SerpAPI search limit"),
-    "serpapi network": (dict(steps=[SEARCH], search=[requests.ConnectionError(LEAK)] * 3), "connect to SerpAPI"),
-    "serpapi server": (dict(steps=[SEARCH], search=[reply(500)] * 3), "SerpAPI could not complete"),
-    "anthropic auth": (dict(steps=[api_error(anthropic.AuthenticationError, 401)]), "Anthropic rejected the API key"),
-    "anthropic rate limit": (dict(steps=[api_error(anthropic.RateLimitError, 429)]), "Anthropic usage limit"),
-    "anthropic network": (dict(steps=[connection_error()]), "connect to Anthropic"),
-    "anthropic model": (dict(steps=[api_error(anthropic.NotFoundError, 404)]), "LLM_MODEL"),
-    "anthropic server": (dict(steps=[api_error(anthropic.InternalServerError, 500)]), "Anthropic could not complete"),
-    "unexpected": (dict(steps=[RuntimeError(LEAK)]), UNEXPECTED_MESSAGE),
+    "no papers": ({"steps": [SEARCH, ANSWER], "search": [reply()]}, "couldn't find any papers"),
+    "serpapi auth": ({"steps": [SEARCH], "search": [reply(401)]}, "SerpAPI rejected the API key"),
+    "serpapi rate limit": ({"steps": [SEARCH], "search": [reply(429)]}, "SerpAPI search limit"),
+    "serpapi network": ({"steps": [SEARCH], "search": [requests.ConnectionError(LEAK)] * 3}, "connect to SerpAPI"),
+    "serpapi server": ({"steps": [SEARCH], "search": [reply(500)] * 3}, "SerpAPI could not complete"),
+    "anthropic auth": ({"steps": [api_error(anthropic.AuthenticationError, 401)]}, "Anthropic rejected the API key"),
+    "anthropic rate limit": ({"steps": [api_error(anthropic.RateLimitError, 429)]}, "Anthropic usage limit"),
+    "anthropic network": ({"steps": [connection_error()]}, "connect to Anthropic"),
+    "anthropic model": ({"steps": [api_error(anthropic.NotFoundError, 404)]}, "LLM_MODEL"),
+    "anthropic server": ({"steps": [api_error(anthropic.InternalServerError, 500)]}, "Anthropic could not complete"),
+    "unexpected": ({"steps": [RuntimeError(LEAK)]}, UNEXPECTED_MESSAGE),
 }
 
 

@@ -1,5 +1,6 @@
 from llama_index.core.tools.tool_spec.base import BaseToolSpec
 
+
 class ThemeExtractorTool(BaseToolSpec):
     spec_functions = ["extract_theme"]
 
@@ -31,6 +32,7 @@ class ThemeExtractorTool(BaseToolSpec):
 # Example usage: python -m scripts.main_theme_extractor_tool
 if __name__ == "__main__":
     from dotenv import load_dotenv
+
     from scripts.llm import gen_llm
 
     load_dotenv()

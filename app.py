@@ -4,10 +4,11 @@ import os
 import anthropic
 import streamlit as st
 from dotenv import load_dotenv
+
 from scripts.errors import NoPapersFoundError, SearchError, user_message
 from scripts.llm import get_model_id
 from scripts.logs import set_secrets, setup_logging
-from scripts.utils import get_tools_list, create_agent, create_memory, run_agent
+from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
 load_dotenv()
 setup_logging()

@@ -1,5 +1,7 @@
 # ResearchBuddy
 
+[![Tests](https://github.com/acucenarodrigues1998/ResearchBuddy/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/acucenarodrigues1998/ResearchBuddy/actions/workflows/tests.yml)
+
 ResearchBuddy is a powerful research assistant tool designed to streamline the process of finding and summarizing academic literature. Utilizing Anthropic's Claude models and the SerpAPI for enhanced search capabilities, ResearchBuddy provides an efficient interface for researchers to access scholarly articles and extract meaningful insights.
 
 ## Features
@@ -88,12 +90,13 @@ streamlit run app.py
 
 The app writes its logs to stderr, one JSON object per line. API keys are replaced with `***`.
 
-### Run the Tests
+### Run the Lint and the Tests
 
 The tests use a mocked client, so they need no API keys:
 
 ```bash
 pip install -r requirements-dev.txt
+python -m ruff check .
 python -m pytest
 ```
 

@@ -1,7 +1,6 @@
 import logging
 import time
 from datetime import datetime
-from typing import Dict, List, Optional
 
 import requests
 from llama_index.core.tools.tool_spec.base import BaseToolSpec
@@ -37,11 +36,11 @@ logging.getLogger("urllib3.connectionpool").addFilter(_redact_api_key)
 class GoogleScholarToolSpec(BaseToolSpec):
     spec_functions = ["google_scholar_query"]
 
-    def __init__(self, api_key: Optional[str] = None) -> None:
+    def __init__(self, api_key: str | None = None) -> None:
         """Initialize with parameters."""
         self.api_key = api_key
 
-    def _fetch_page(self, params: Dict) -> Dict:
+    def _fetch_page(self, params: dict) -> dict:
         """Return one page of results, or raise a SearchError that does not contain the API key."""
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
@@ -64,7 +63,7 @@ class GoogleScholarToolSpec(BaseToolSpec):
                 time.sleep(BACKOFF_SECONDS * 2 ** (attempt - 1))
         raise error_type(f"SerpApi request failed: {reason}")
 
-    def google_scholar_query(self, query: str, num_papers: int = 5) -> List[Dict]:
+    def google_scholar_query(self, query: str, num_papers: int = 5) -> list[dict]:
         """
         Make a query to Google Scholar to find papers with their titles, abstracts, authors, publication year, publication venue, and DOI.
         Filters the results to only include papers from the last two years using as_ylo and as_yhi parameters.
@@ -114,6 +113,7 @@ class GoogleScholarToolSpec(BaseToolSpec):
 # Example usage: python -m scripts.google_scholar_tool
 if __name__ == "__main__":
     import os
+
     from dotenv import load_dotenv
 
     load_dotenv()
