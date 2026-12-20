@@ -57,6 +57,7 @@ cp .env.example .env
 | `LLM_MODEL` | Yes | ID of the Claude model to use |
 | `ANTHROPIC_API_KEY` | No | Used when the key is not typed in the sidebar |
 | `SERPAPI_API_KEY` | No | Used when the key is not typed in the sidebar |
+| `AGENT_VERBOSE` | No | Set to `true` to log the agent's steps and tool inputs, which include the users' questions. Off by default |
 
 You can type the API keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The `.env` file is ignored by Git. Never commit your keys.
 
@@ -84,6 +85,8 @@ On Streamlit Community Cloud, set `LLM_MODEL` in the app's secrets. If you also 
 ```bash
 streamlit run app.py
 ```
+
+The app writes its logs to stderr, one JSON object per line. API keys are replaced with `***`.
 
 ### Run the Tests
 

@@ -1,10 +1,17 @@
+import logging
 import os
+
+import anthropic
 import streamlit as st
 from dotenv import load_dotenv
+from scripts.errors import NoPapersFoundError, SearchError, user_message
 from scripts.llm import get_model_id
+from scripts.logs import set_secrets, setup_logging
 from scripts.utils import get_tools_list, create_agent, create_memory, run_agent
 
 load_dotenv()
+setup_logging()
+logger = logging.getLogger('researchbuddy.app')
 
 st.title('ResearchBuddy')
 
@@ -17,6 +24,7 @@ except ValueError as error:
 # A key typed in the sidebar takes priority over the environment variable
 anthropic_api_key = st.sidebar.text_input('Anthropic API Key', type='password') or os.environ.get('ANTHROPIC_API_KEY')
 serpapi_api_key = st.sidebar.text_input('SerpAPI API Key', type='password') or os.environ.get('SERPAPI_API_KEY')
+set_secrets(anthropic_api_key, serpapi_api_key)
 
 start_message = """
 Hi, I'm ResearchBuddy! I use Anthropic's Claude models to help you with your literature search.
@@ -69,9 +77,18 @@ if anthropic_api_key and serpapi_api_key:
             with st.chat_message("assistant"):
                 st.markdown(str(response))
             st.session_state.messages.append({"role": "assistant", "content": str(response)})
-        except:
+        except (NoPapersFoundError, SearchError, anthropic.APIError) as error:
+            logger.warning("Question not answered", extra={
+                "error_type": type(error).__name__,
+                "status_code": getattr(error, "status_code", None),
+                "detail": str(error),
+            })
             with st.chat_message("assistant"):
-                st.markdown("I couldn't find any papers related to your question. Try writing it in a different way.")
+                st.markdown(user_message(error))
+        except Exception as error:
+            logger.exception("Unexpected error", extra={"error_type": type(error).__name__})
+            with st.chat_message("assistant"):
+                st.markdown(user_message(error))
 
 else:
     with st.chat_message("assistant"):

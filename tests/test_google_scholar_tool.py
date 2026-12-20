@@ -1,6 +1,7 @@
 import json
 import logging
 import threading
+import traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import MagicMock
 
@@ -8,6 +9,7 @@ import pytest
 import requests
 
 from scripts import google_scholar_tool as scholar
+from scripts.errors import SearchAuthError, SearchError, SearchNetworkError, SearchRateLimitError
 
 API_KEY = "secret-serpapi-key"
 
@@ -44,15 +46,18 @@ def tool():
 
 def test_server_error_ends_the_call_after_bounded_retries(get, sleep, tool):
     get.return_value = reply(status=500)
-    assert tool.google_scholar_query("q") == []
+    with pytest.raises(SearchError, match="HTTP 500"):
+        tool.google_scholar_query("q")
     assert get.call_count == scholar.MAX_ATTEMPTS
     assert [call.args[0] for call in sleep.call_args_list] == [1, 2]
 
 
-@pytest.mark.parametrize("status", [400, 401, 429])
-def test_permanent_errors_are_not_retried(get, tool, status):
+@pytest.mark.parametrize("status, error", [(400, SearchError), (401, SearchAuthError), (429, SearchRateLimitError)])
+def test_permanent_errors_are_not_retried(get, tool, status, error):
     get.return_value = reply(status=status)
-    assert tool.google_scholar_query("q") == []
+    with pytest.raises(error) as raised:
+        tool.google_scholar_query("q")
+    assert raised.type is error
     assert get.call_count == 1
 
 
@@ -72,7 +77,8 @@ def test_invalid_json_ends_the_call(get, tool):
     response = reply()
     response.json.side_effect = requests.exceptions.JSONDecodeError("bad", "", 0)
     get.return_value = response
-    assert tool.google_scholar_query("q") == []
+    with pytest.raises(SearchError):
+        tool.google_scholar_query("q")
     assert get.call_count == 1
 
 
@@ -138,6 +144,8 @@ def test_api_key_is_not_logged_by_real_requests(monkeypatch, sleep, caplog, tool
     assert "api_key=***" in caplog.text
 
     # The server is closed: the connection error text has the URL, and it must not leak
-    assert tool.google_scholar_query("q") == []
+    with pytest.raises(SearchNetworkError) as raised:
+        tool.google_scholar_query("q")
+    assert API_KEY not in "".join(traceback.format_exception(raised.value))
     assert "ConnectionError" in caplog.text
     assert API_KEY not in caplog.text
