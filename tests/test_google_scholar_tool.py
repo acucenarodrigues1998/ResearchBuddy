@@ -44,6 +44,34 @@ def tool():
     return scholar.GoogleScholarToolSpec(API_KEY)
 
 
+def test_success_returns_every_field_of_the_paper(get, tool):
+    get.return_value = reply(results=[{
+        "title": "Lung nodule segmentation",
+        "snippet": "We review segmentation methods.",
+        "publication_info": {"summary": "A Silva, B Souza - Medical Imaging, 2025"},
+        "link": "https://example.com/paper",
+        "position": 0,
+    }])
+    assert tool.google_scholar_query("lung nodules") == [{
+        "title": "Lung nodule segmentation",
+        "abstract": "We review segmentation methods.",
+        "authors_reviews_year_pub": "A Silva, B Souza - Medical Imaging, 2025",
+        "link": "https://example.com/paper",
+    }]
+
+
+@pytest.mark.parametrize("data", [
+    {},
+    {"organic_results": []},
+    {"organic_results": None},
+    {"error": "Google hasn't returned any results for this query."},
+])
+def test_empty_results_return_an_empty_list(get, tool, data):
+    get.return_value = MagicMock(status_code=200, json=MagicMock(return_value=data))
+    assert tool.google_scholar_query("q") == []
+    assert get.call_count == 1
+
+
 def test_server_error_ends_the_call_after_bounded_retries(get, sleep, tool):
     get.return_value = reply(status=500)
     with pytest.raises(SearchError, match="HTTP 500"):
@@ -112,6 +140,13 @@ def test_missing_fields_become_none(get, tool, paper):
     assert tool.google_scholar_query("q") == [
         {"title": None, "abstract": None, "authors_reviews_year_pub": None, "link": None}
     ]
+
+
+def test_external_network_is_blocked(no_external_network, sleep, tool):
+    with pytest.raises(SearchNetworkError):
+        tool.google_scholar_query("q")
+    assert no_external_network
+    no_external_network.clear()  # these attempts were expected
 
 
 def test_api_key_is_not_logged_by_real_requests(monkeypatch, sleep, caplog, tool):
