@@ -1,16 +1,27 @@
+import os
 import streamlit as st
-from scripts.utils import LLM_MODELS, get_tools_list, create_agent, create_memory, run_agent
+from dotenv import load_dotenv
+from scripts.llm import get_model_id
+from scripts.utils import get_tools_list, create_agent, create_memory, run_agent
+
+load_dotenv()
 
 st.title('ResearchBuddy')
 
-model_name = st.sidebar.selectbox('Model', list(LLM_MODELS))
-anthropic_api_key = st.sidebar.text_input('Anthropic API Key', type='password')
-serpapi_api_key = st.sidebar.text_input('SerpAPI API Key', type='password')
+try:
+    st.sidebar.caption(f'Model: {get_model_id()}')
+except ValueError as error:
+    st.error(str(error))
+    st.stop()
+
+# A key typed in the sidebar takes priority over the environment variable
+anthropic_api_key = st.sidebar.text_input('Anthropic API Key', type='password') or os.environ.get('ANTHROPIC_API_KEY')
+serpapi_api_key = st.sidebar.text_input('SerpAPI API Key', type='password') or os.environ.get('SERPAPI_API_KEY')
 
 start_message = """
 Hi, I'm ResearchBuddy! I use Anthropic's Claude models to help you with your literature search.
 
-To work, I need you to choose a model and add the API keys requested in the sidebar. 
+To work, I need you to add the API keys requested in the sidebar.
 
 I use these APIs to:
 * Collect article data directly from Google Scholar to answer your questions.
@@ -51,8 +62,8 @@ if anthropic_api_key and serpapi_api_key:
         try:
             st.session_state.messages.append({"role": "user", "content": query})
             
-            tools = get_tools_list(serpapi_api_key, model_name, anthropic_api_key)
-            agent = create_agent(tools, model_name, anthropic_api_key)
+            tools = get_tools_list(serpapi_api_key, anthropic_api_key)
+            agent = create_agent(tools, anthropic_api_key)
             response = run_agent(agent, query, st.session_state.memory)
 
             with st.chat_message("assistant"):

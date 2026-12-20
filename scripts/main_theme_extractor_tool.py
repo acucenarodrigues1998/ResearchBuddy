@@ -1,6 +1,4 @@
 from llama_index.core.tools.tool_spec.base import BaseToolSpec
-import yaml
-from llama_index.llms.anthropic import Anthropic
 
 class ThemeExtractorTool(BaseToolSpec):
     spec_functions = ["extract_theme"]
@@ -30,16 +28,13 @@ class ThemeExtractorTool(BaseToolSpec):
         query_space = self.llm.complete(prompt).text.strip()
         return query_space
 
-# Example usage
+# Example usage: python -m scripts.main_theme_extractor_tool
 if __name__ == "__main__":
-    # Replace 'llm' with your own language model object if needed.
-    # Load the YAML file
-    with open('credentials.yaml', 'r') as file:
-        credentials = yaml.safe_load(file)
-    # Access the credentials
-    anthropic_api_key = credentials['anthropic_api_key']
-    llm=Anthropic(model="claude-sonnet-5-5", api_key=anthropic_api_key, max_tokens=8192)
-    theme_extractor = ThemeExtractorTool(llm)
+    from dotenv import load_dotenv
+    from scripts.llm import gen_llm
+
+    load_dotenv()
+    theme_extractor = ThemeExtractorTool(gen_llm())
     query = "What are the main techniques for segmenting cancer nodules in lung images?"
     theme = theme_extractor.extract_theme(query)
     print(f"The main theme of the query is: '{theme}'")

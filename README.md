@@ -18,7 +18,7 @@ To use ResearchBuddy, you need to set up API keys for Anthropic and SerpAPI. Sig
 - [Anthropic](https://platform.claude.com/)
 - [SerpAPI](https://serpapi.com/users/sign_up)
 
-Once you have your API keys, you can add it to the application's sidebar.
+You will add the keys in the [Configuration](#configuration) step.
 
 ### Setting up the Environment
 
@@ -44,10 +44,54 @@ conda activate myenv
 pip install -r requirements.txt
 ```
 
+### Configuration
+
+The model and the API keys are read from environment variables. For local use, copy the example file:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Required | Description |
+|---|---|---|
+| `LLM_MODEL` | Yes | ID of the Claude model to use |
+| `ANTHROPIC_API_KEY` | No | Used when the key is not typed in the sidebar |
+| `SERPAPI_API_KEY` | No | Used when the key is not typed in the sidebar |
+
+You can type the API keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The `.env` file is ignored by Git. Never commit your keys.
+
+#### Switching models
+
+Change `LLM_MODEL` in `.env` and restart the app. No code change is needed.
+
+| Model | `LLM_MODEL` |
+|---|---|
+| Claude Haiku 5.5 (default in `.env.example`) | `claude-haiku-5-5` |
+| Claude Sonnet 5.5 (more capable, more expensive) | `claude-sonnet-5-5` |
+
+You can also switch for a single run (Linux and macOS):
+
+```bash
+LLM_MODEL=claude-sonnet-5-5 streamlit run app.py
+```
+
+See the [Anthropic documentation](https://platform.claude.com/docs/en/about-claude/models/overview) for the current model IDs.
+
+On Streamlit Community Cloud, set `LLM_MODEL` in the app's secrets. If you also set the API keys there, every visitor will use your credits.
+
 ### Run the Application
 
 ```bash
 streamlit run app.py
+```
+
+### Run the Tests
+
+The tests use a mocked client, so they need no API keys:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 ## Usage

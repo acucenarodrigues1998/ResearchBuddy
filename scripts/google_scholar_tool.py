@@ -1,5 +1,4 @@
 from llama_index.core.tools.tool_spec.base import BaseToolSpec
-import yaml
 import requests
 import urllib.parse
 from typing import Optional, List, Dict
@@ -56,15 +55,13 @@ class GoogleScholarToolSpec(BaseToolSpec):
 
         return papers
 
-# Example usage
+# Example usage: python -m scripts.google_scholar_tool
 if __name__ == "__main__":
-    # Load the YAML file
-    with open('credentials.yaml', 'r') as file:
-        credentials = yaml.safe_load(file)
-    # Access the credentials
-    serpapi_api_key = credentials['serpapi_api_key']
+    import os
+    from dotenv import load_dotenv
 
-    scholar_tool = GoogleScholarToolSpec(api_key=serpapi_api_key)
+    load_dotenv()
+    scholar_tool = GoogleScholarToolSpec(api_key=os.environ["SERPAPI_API_KEY"])
     query = "classification of lung diseases on CT images"
     num_papers = 10  # Set how many papers to return
     results = scholar_tool.google_scholar_query(query, num_papers=num_papers)
