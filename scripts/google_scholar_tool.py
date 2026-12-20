@@ -28,7 +28,6 @@ class GoogleScholarToolSpec(BaseToolSpec):
         """
         current_year = datetime.now().year
         query_url = f"https://serpapi.com/search.json?engine=google_scholar&q={urllib.parse.quote_plus(query)}&api_key={self.api_key}&as_ylo={current_year-2}&as_yhi={current_year}"
-        response = requests.get(query_url)
         papers = []
         results_processed = 0
 
@@ -57,17 +56,17 @@ class GoogleScholarToolSpec(BaseToolSpec):
 
         return papers
 
-# Uso da classe
+# Example usage
 if __name__ == "__main__":
-    # Carregar o arquivo YAML
+    # Load the YAML file
     with open('credentials.yaml', 'r') as file:
-        credenciais = yaml.safe_load(file)
-    # Acessar as credenciais
-    serpapi_api_key = credenciais['serpapi_api_key']
+        credentials = yaml.safe_load(file)
+    # Access the credentials
+    serpapi_api_key = credentials['serpapi_api_key']
 
     scholar_tool = GoogleScholarToolSpec(api_key=serpapi_api_key)
     query = "classification of lung diseases on CT images"
-    num_papers = 10  # Define quantos papers você deseja retornar
+    num_papers = 10  # Set how many papers to return
     results = scholar_tool.google_scholar_query(query, num_papers=num_papers)
     for paper in results:
         print(f"Title: {paper['title']}")
