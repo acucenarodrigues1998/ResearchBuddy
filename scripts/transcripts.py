@@ -107,6 +107,65 @@ def write_report(run_dir, transcript, answers, mode, searches, set_dir=TRANSCRIP
     return path
 
 
+def run_set(set_name, transcripts, mode, run_dir, anthropic_key=None, serpapi_key=None, overwrite=False,
+            run_id=None):
+    """
+    Run transcripts of one set, write a report and a run record for each one in run_dir, and print a line per case.
+
+    Returns one result per transcript: its status ("ok", "flagged" or "failed"), the error of a failed run, the
+    forbidden strings found, and the number of searches made and recorded (in replay).
+    """
+    set_dir = SETS[set_name]
+    results = []
+    for transcript in transcripts:
+        path = fixture_path(transcript, set_dir)
+        search_log = []
+        prompt_date = date.today().isoformat()
+        result = {"id": transcript["id"], "status": "ok", "error_type": None, "error": None, "found": [],
+                  "searches_made": None, "searches_recorded": None}
+        results.append(result)
+        try:
+            if mode == "record":
+                if path.exists() and json.loads(path.read_text(encoding="utf-8"))["provider"] == SIMULATED_PROVIDER:
+                    raise ValueError(f"{path} is simulated data written by hand: it cannot be recorded")
+                if path.exists() and not overwrite:
+                    raise FileExistsError(f"{path} exists: give --overwrite to record it again")
+                recorder = SearchRecorder({"id": transcript["id"], "turns": [t["user"] for t in transcript["turns"]]})
+                with capture_model_calls() as calls:
+                    answers = run_transcript(transcript, serpapi_key, anthropic_key, recorder=recorder,
+                                             search_log=search_log)
+                recorder.save(path, secrets=(serpapi_key, anthropic_key), allow_empty=True)
+                searches = f"{len(recorder.requests)} recorded to {path.relative_to(ROOT)}"
+            else:
+                replay = SearchReplay.from_file(path)
+                result["searches_recorded"] = len(replay.fixture["requests"])
+                try:
+                    with capture_model_calls() as calls:
+                        answers = run_transcript(transcript, anthropic_key=anthropic_key, replay=replay,
+                                                 search_log=search_log)
+                finally:
+                    result["searches_made"] = len(search_log)
+                searches = f"{replay.position} of {result['searches_recorded']} replayed from {path.relative_to(ROOT)}"
+        # Report the expected failures and go on with the other transcripts
+        except (SearchError, anthropic.APIError, OSError, ValueError) as error:
+            result.update(status="failed", error_type=type(error).__name__, error=str(error))
+            print(f"FAILED  {transcript['id']}: {type(error).__name__}: {error}")
+            continue
+        report = write_report(run_dir, transcript, answers, mode, searches, set_dir)
+        write_record(run_dir / f"{transcript['id']}.json", build_record(
+            run_id=run_id or run_dir.name, set_name=set_name, case_id=transcript["id"], mode=mode, fixture=path,
+            users=[turn["user"] for turn in transcript["turns"]], outputs=answers, searches=search_log,
+            calls=calls, prompt_date=prompt_date,
+        ))
+        found = sorted({text for answer in answers for text in forbidden_found(transcript, answer)})
+        if found:
+            result.update(status="flagged", found=found)
+            print(f"FLAGGED {transcript['id']}: the answers contain {', '.join(found)}. Report: {report.name}")
+        else:
+            print(f"ok      {transcript['id']}: {searches}. Report: {report.name}")
+    return results
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=["record", "replay"])
@@ -133,52 +192,11 @@ def main(argv=None):
     set_secrets(anthropic_key, serpapi_key)
 
     run_dir = new_run_dir(f"{args.set}-{args.mode}", RUNS_DIR)
-    failures, flagged = [], []
-    for transcript in transcripts:
-        path = fixture_path(transcript, set_dir)
-        search_log = []
-        prompt_date = date.today().isoformat()
-        try:
-            if args.mode == "record":
-                if path.exists() and json.loads(path.read_text(encoding="utf-8"))["provider"] == SIMULATED_PROVIDER:
-                    raise ValueError(f"{path} is simulated data written by hand: it cannot be recorded")
-                if path.exists() and not args.overwrite:
-                    raise FileExistsError(f"{path} exists: give --overwrite to record it again")
-                recorder = SearchRecorder({"id": transcript["id"], "turns": [t["user"] for t in transcript["turns"]]})
-                with capture_model_calls() as calls:
-                    answers = run_transcript(transcript, serpapi_key, anthropic_key, recorder=recorder,
-                                             search_log=search_log)
-                recorder.save(path, secrets=(serpapi_key, anthropic_key), allow_empty=True)
-                searches = f"{len(recorder.requests)} recorded to {path.relative_to(ROOT)}"
-            else:
-                replay = SearchReplay.from_file(path)
-                with capture_model_calls() as calls:
-                    answers = run_transcript(transcript, anthropic_key=anthropic_key, replay=replay,
-                                             search_log=search_log)
-                recorded = len(replay.fixture["requests"])
-                searches = f"{replay.position} of {recorded} replayed from {path.relative_to(ROOT)}"
-        # Report the expected failures and go on with the other transcripts
-        except (SearchError, anthropic.APIError, OSError, ValueError) as error:
-            failures.append(transcript["id"])
-            print(f"FAILED  {transcript['id']}: {type(error).__name__}: {error}")
-            continue
-        report = write_report(run_dir, transcript, answers, args.mode, searches, set_dir)
-        write_record(run_dir / f"{transcript['id']}.json", build_record(
-            run_id=run_dir.name, set_name=args.set, case_id=transcript["id"], mode=args.mode, fixture=path,
-            users=[turn["user"] for turn in transcript["turns"]], outputs=answers, searches=search_log,
-            calls=calls, prompt_date=prompt_date,
-        ))
-        found = sorted({text for answer in answers for text in forbidden_found(transcript, answer)})
-        if found:
-            flagged.append(transcript["id"])
-            print(f"FLAGGED {transcript['id']}: the answers contain {', '.join(found)}. Report: {report.name}")
-        else:
-            print(f"ok      {transcript['id']}: {searches}. Report: {report.name}")
-
-    print(f"\n{len(transcripts) - len(failures)} of {len(transcripts)} transcripts ran, {len(flagged)} flagged. "
-          f"Reports in {run_dir}")
-    return 1 if failures or flagged else 0
-
+    results = run_set(args.set, transcripts, args.mode, run_dir, anthropic_key, serpapi_key, args.overwrite)
+    failed = sum(result["status"] == "failed" for result in results)
+    flagged = sum(result["status"] == "flagged" for result in results)
+    print(f"\n{len(results) - failed} of {len(results)} transcripts ran, {flagged} flagged. Reports in {run_dir}")
+    return 1 if failed or flagged else 0
 
 if __name__ == "__main__":
     from dotenv import load_dotenv

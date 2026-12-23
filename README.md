@@ -110,6 +110,30 @@ python -m scripts.golden_set replay cancer_nodules_ct
 
 See [golden_set/README.md](golden_set/README.md) for recording new questions and for the fixture format.
 
+### Run the Test Set on Haiku or Sonnet
+
+One command runs the regression transcripts and the prompt-injection cases on a chosen model, in replay mode, several times per case:
+
+```bash
+python -m scripts.model_runs --model haiku              # each case 3 times on claude-haiku-5-5
+python -m scripts.model_runs --model sonnet --runs 5    # each case 5 times on claude-sonnet-5-5
+python -m scripts.model_runs --model sonnet --set injection
+```
+
+| Option | Description |
+|---|---|
+| `--model` | `haiku`, `sonnet`, or a full model ID. It replaces `LLM_MODEL` for this command only |
+| `--runs` | How many times each case runs. Default: 3 |
+| `--set` | `all` (default), `regression` or `injection` |
+
+It needs `ANTHROPIC_API_KEY` and makes no SerpAPI calls. Each case calls the model several times per run, so the cost grows with `--runs`, and Sonnet costs more than Haiku.
+
+The results go to `transcript_runs/<date>-models-<model>/`: a folder per run with the reports and [run records](transcripts/README.md#run-records) of every case, and `summary.md` with the variation of each case across the runs. The summary shows, per case, how many runs completed, failed or were flagged, how many searches the model made, whether the search arguments changed, and the range of answer lengths. It also confirms that the model, prompt, settings and fixtures were the same in every run.
+
+The answers of a model vary from one run to the next, even with identical inputs. Compare the summaries of two models, and treat a difference as real only when it falls outside the range each model shows on its own. This set detects regressions; it does not decide which model is better.
+
+The fixtures were recorded with Haiku. If another model asks for a search that a fixture does not hold, the run stops and the summary reports "more searches than recorded": a change of behaviour, not necessarily a regression.
+
 ## Usage
 
 Launch the application through your terminal using the command above, and input your query into the web interface. The tool processes your query using Anthropic's Claude and SerpAPI to provide a list of relevant articles, their summaries, and formatted references.

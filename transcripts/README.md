@@ -16,6 +16,8 @@ python -m scripts.transcripts record <id>                  # live searches, save
 
 The same command runs the prompt-injection cases with `--set injection`: see [injection_cases/README.md](../injection_cases/README.md).
 
+To run every case several times on Haiku or Sonnet and see how much the answers vary, use `python -m scripts.model_runs`: see the [main README](../README.md#run-the-test-set-on-haiku-or-sonnet).
+
 Both modes run the full agent, so they call the Claude model and need `LLM_MODEL` and `ANTHROPIC_API_KEY`. Recording also needs `SERPAPI_API_KEY`, and each page of results is a billed search. Recording refuses to replace an existing fixture unless you give `--overwrite`.
 
 Each run writes one Markdown report per transcript to `transcript_runs/<date>-<set>-<mode>/`, a folder Git ignores. A report has every turn's question, the answer, and the criteria of a good answer as a checklist. To compare two versions, run `replay --all` on each and read the reports side by side. The criteria are checked by a person. The only automatic check is the optional `forbidden` field, used by the injection cases.
