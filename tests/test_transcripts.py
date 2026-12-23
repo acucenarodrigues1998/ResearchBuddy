@@ -59,9 +59,10 @@ def test_transcripts_are_valid():
     assert 5 <= len(loaded) <= 10
     assert any(len(transcript["turns"]) > 1 for transcript in loaded)
     assert len({transcript["id"] for transcript in loaded}) == len(loaded)
-    assert transcripts.load_common_expectations()
+    heading, common = transcripts.load_common_expectations()
+    assert heading and common
     for transcript in loaded:
-        assert (transcripts.CONVERSATIONS_DIR / f"{transcript['id']}.json").exists()
+        assert (transcripts.TRANSCRIPTS_DIR / "conversations" / f"{transcript['id']}.json").exists()
         assert transcript["description"]
         for turn in transcript["turns"]:
             assert turn["user"] and turn["expected"]

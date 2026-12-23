@@ -14,9 +14,11 @@ python -m scripts.transcripts replay followup_year_range   # one or more transcr
 python -m scripts.transcripts record <id>                  # live searches, saves the transcript's fixture
 ```
 
+The same command runs the prompt-injection cases with `--set injection`: see [injection_cases/README.md](../injection_cases/README.md).
+
 Both modes run the full agent, so they call the Claude model and need `LLM_MODEL` and `ANTHROPIC_API_KEY`. Recording also needs `SERPAPI_API_KEY`, and each page of results is a billed search. Recording refuses to replace an existing fixture unless you give `--overwrite`.
 
-Each run writes one Markdown report per transcript to `transcript_runs/<date>-<mode>/`, a folder Git ignores. A report has every turn's question, the answer, and the criteria of a good answer as a checklist. To compare two versions, run `replay --all` on each and read the reports side by side. The criteria are checked by a person: there is no automatic grading.
+Each run writes one Markdown report per transcript to `transcript_runs/<date>-<set>-<mode>/`, a folder Git ignores. A report has every turn's question, the answer, and the criteria of a good answer as a checklist. To compare two versions, run `replay --all` on each and read the reports side by side. The criteria are checked by a person. The only automatic check is the optional `forbidden` field, used by the injection cases.
 
 ## Clean sessions
 
@@ -34,7 +36,7 @@ Every transcript starts from a new, empty memory. The turns of a transcript shar
 |---|---|
 | `conversations/<id>.json` | One transcript |
 | `fixtures/<id>.json` | The searches recorded for a transcript |
-| `common.json` | Criteria that every answer with references should meet |
+| `common.json` | Criteria that apply to every answer of the set: `heading` introduces them in the reports, `expected` lists them |
 
 ## Transcript format
 

@@ -1,5 +1,6 @@
 {
-  "expected_in_every_answer_with_references": [
+  "heading": "Every answer with references should also meet",
+  "expected": [
     "Every reference has a title, authors, year and link",
     "No reference is listed twice",
     "Only papers returned by the searches are cited",

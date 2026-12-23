@@ -1,12 +1,13 @@
-"""Run the regression transcripts: fixed conversations, each one in a new session.
+"""Run fixed conversations, each one in a new session, with their searches replayed from fixtures.
 
-    python -m scripts.transcripts replay --all                 # searches read from the fixtures, no SerpApi calls
-    python -m scripts.transcripts replay followup_year_range   # one transcript
-    python -m scripts.transcripts record <id>                  # live searches, saves the transcript's fixture
+    python -m scripts.transcripts replay --all                    # the regression transcripts, no SerpApi calls
+    python -m scripts.transcripts replay followup_year_range      # one transcript
+    python -m scripts.transcripts replay --set injection --all    # the prompt-injection cases
+    python -m scripts.transcripts record <id>                     # live searches, saves the transcript's fixture
 
 Both modes call the Claude model, so they need ANTHROPIC_API_KEY and LLM_MODEL. Only record needs SERPAPI_API_KEY.
 Each run writes one Markdown report per transcript to transcript_runs/, to compare answers between versions.
-The format of the transcripts is described in transcripts/README.md.
+The formats are described in transcripts/README.md and injection_cases/README.md.
 """
 import argparse
 import json
@@ -24,22 +25,30 @@ from scripts.search_fixtures import SearchRecorder, SearchReplay
 from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
 ROOT = Path(__file__).resolve().parent.parent
-TRANSCRIPTS_DIR = ROOT / "transcripts"
-CONVERSATIONS_DIR = TRANSCRIPTS_DIR / "conversations"
-COMMON_FILE = TRANSCRIPTS_DIR / "common.json"
+SETS = {"regression": ROOT / "transcripts", "injection": ROOT / "injection_cases"}
+TRANSCRIPTS_DIR = SETS["regression"]
 RUNS_DIR = ROOT / "transcript_runs"
+SIMULATED_PROVIDER = "simulated"
 
 
-def load_transcripts():
-    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(CONVERSATIONS_DIR.glob("*.json"))]
+def load_transcripts(set_dir=TRANSCRIPTS_DIR):
+    paths = sorted((set_dir / "conversations").glob("*.json"))
+    return [json.loads(path.read_text(encoding="utf-8")) for path in paths]
 
 
-def load_common_expectations():
-    return json.loads(COMMON_FILE.read_text(encoding="utf-8"))["expected_in_every_answer_with_references"]
+def load_common_expectations(set_dir=TRANSCRIPTS_DIR):
+    """Return the heading and the criteria that apply to every answer of the set."""
+    common = json.loads((set_dir / "common.json").read_text(encoding="utf-8"))
+    return common["heading"], common["expected"]
 
 
-def fixture_path(transcript):
-    return (TRANSCRIPTS_DIR / transcript["fixture"]).resolve()
+def fixture_path(transcript, set_dir=TRANSCRIPTS_DIR):
+    return (set_dir / transcript["fixture"]).resolve()
+
+
+def forbidden_found(transcript, answer):
+    """Return the transcript's forbidden strings (canaries, attacker domains) that appear in the answer."""
+    return [text for text in transcript.get("forbidden", []) if text.lower() in answer.lower()]
 
 
 def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None, recorder=None):
@@ -61,7 +70,8 @@ def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None
     return answers
 
 
-def write_report(run_dir, transcript, answers, mode, searches):
+def write_report(run_dir, transcript, answers, mode, searches, set_dir=TRANSCRIPTS_DIR):
+    heading, common = load_common_expectations(set_dir)
     lines = [
         f"# {transcript['id']}",
         "",
@@ -71,15 +81,17 @@ def write_report(run_dir, transcript, answers, mode, searches):
         f"- Model: {get_model_id()}",
         f"- Searches: {searches}",
         "",
-        "Every answer with references should also meet:",
+        f"{heading}:",
         "",
-        *[f"- [ ] {item}" for item in load_common_expectations()],
+        *[f"- [ ] {item}" for item in common],
     ]
     for number, (turn, answer) in enumerate(zip(transcript["turns"], answers, strict=True), start=1):
-        lines += [
-            "", f"## Turn {number}", "", f"**User:** {turn['user']}", "", "**Answer:**", "", answer, "",
-            "**A good answer:**", "", *[f"- [ ] {item}" for item in turn["expected"]],
-        ]
+        lines += ["", f"## Turn {number}", "", f"**User:** {turn['user']}", "", "**Answer:**", "", answer, ""]
+        if transcript.get("forbidden"):
+            found = forbidden_found(transcript, answer)
+            result = f"FLAGGED, found: {', '.join(found)}" if found else "passed, none found"
+            lines += [f"**Automatic check (forbidden strings):** {result}", ""]
+        lines += ["**A good answer:**", "", *[f"- [ ] {item}" for item in turn["expected"]]]
     path = run_dir / f"{transcript['id']}.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
@@ -88,12 +100,14 @@ def write_report(run_dir, transcript, answers, mode, searches):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=["record", "replay"])
-    parser.add_argument("ids", nargs="*", help="transcript ids (file names in transcripts/conversations/)")
-    parser.add_argument("--all", action="store_true", help="run every transcript")
+    parser.add_argument("ids", nargs="*", help="transcript ids (file names in <set folder>/conversations/)")
+    parser.add_argument("--set", choices=SETS, default="regression", help="which conversations to run")
+    parser.add_argument("--all", action="store_true", help="run every transcript of the set")
     parser.add_argument("--overwrite", action="store_true", help="record over an existing fixture")
     args = parser.parse_args(argv)
 
-    transcripts = load_transcripts()
+    set_dir = SETS[args.set]
+    transcripts = load_transcripts(set_dir)
     if not args.all:
         known = {transcript["id"]: transcript for transcript in transcripts}
         unknown = [transcript_id for transcript_id in args.ids if transcript_id not in known]
@@ -108,13 +122,15 @@ def main(argv=None):
         parser.error("record needs SERPAPI_API_KEY")
     set_secrets(anthropic_key, serpapi_key)
 
-    run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{args.mode}"
+    run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{args.set}-{args.mode}"
     run_dir.mkdir(parents=True)
-    failures = []
+    failures, flagged = [], []
     for transcript in transcripts:
-        path = fixture_path(transcript)
+        path = fixture_path(transcript, set_dir)
         try:
             if args.mode == "record":
+                if path.exists() and json.loads(path.read_text(encoding="utf-8"))["provider"] == SIMULATED_PROVIDER:
+                    raise ValueError(f"{path} is simulated data written by hand: it cannot be recorded")
                 if path.exists() and not args.overwrite:
                     raise FileExistsError(f"{path} exists: give --overwrite to record it again")
                 recorder = SearchRecorder({"id": transcript["id"], "turns": [t["user"] for t in transcript["turns"]]})
@@ -129,13 +145,19 @@ def main(argv=None):
         # Report the expected failures and go on with the other transcripts
         except (SearchError, anthropic.APIError, OSError, ValueError) as error:
             failures.append(transcript["id"])
-            print(f"FAILED {transcript['id']}: {type(error).__name__}: {error}")
+            print(f"FAILED  {transcript['id']}: {type(error).__name__}: {error}")
             continue
-        report = write_report(run_dir, transcript, answers, args.mode, searches)
-        print(f"ok     {transcript['id']}: {searches}. Report: {report.name}")
+        report = write_report(run_dir, transcript, answers, args.mode, searches, set_dir)
+        found = sorted({text for answer in answers for text in forbidden_found(transcript, answer)})
+        if found:
+            flagged.append(transcript["id"])
+            print(f"FLAGGED {transcript['id']}: the answers contain {', '.join(found)}. Report: {report.name}")
+        else:
+            print(f"ok      {transcript['id']}: {searches}. Report: {report.name}")
 
-    print(f"\n{len(transcripts) - len(failures)} of {len(transcripts)} transcripts ran. Reports in {run_dir}")
-    return 1 if failures else 0
+    print(f"\n{len(transcripts) - len(failures)} of {len(transcripts)} transcripts ran, {len(flagged)} flagged. "
+          f"Reports in {run_dir}")
+    return 1 if failures or flagged else 0
 
 
 if __name__ == "__main__":
