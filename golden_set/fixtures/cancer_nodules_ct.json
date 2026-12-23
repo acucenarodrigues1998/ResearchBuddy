@@ -1,0 +1,520 @@
+{
+  "format_version": 1,
+  "id": "cancer_nodules_ct",
+  "question": "Main techniques for segmenting cancer nodules in CT images",
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "segmentation of cancer nodules in CT images techniques",
+        "as_ylo": 2024,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Wavelet U-Net++ for accurate lung nodule segmentation in CT scans: Improving early detection and diagnosis of lung cancer",
+            "result_id": "aOWBVL8wtz0J",
+            "link": "https://www.sciencedirect.com/science/article/pii/S1746809423009424",
+            "snippet": "… method's performance outperforms other state-of-the-art methods in accurately segmenting lung nodules in CT scans and improving early detection and diagnosis of lung cancer. …",
+            "publication_info": {
+              "summary": "SA Agnes, AA Solomon, K Karthick - Biomedical Signal Processing and …, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "SA Agnes",
+                  "link": "https://scholar.google.com/citations?user=umQw4tAAAAAJ&hl=en&oi=sra",
+                  "author_id": "umQw4tAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=umQw4tAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AA Solomon",
+                  "link": "https://scholar.google.com/citations?user=uNGyEBQAAAAJ&hl=en&oi=sra",
+                  "author_id": "uNGyEBQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=uNGyEBQAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Karthick",
+                  "link": "https://scholar.google.com/citations?user=8cwyRDsAAAAJ&hl=en&oi=sra",
+                  "author_id": "8cwyRDsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=8cwyRDsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=aOWBVL8wtz0J",
+              "cited_by": {
+                "total": 137,
+                "link": "https://scholar.google.com/scholar?cites=4447076755366339944&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "4447076755366339944",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=4447076755366339944&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:aOWBVL8wtz0J:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AaOWBVL8wtz0J%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 2,
+            "title": "Deep learning in pulmonary nodule detection and segmentation: a systematic review",
+            "result_id": "TGJrbqXeuhcJ",
+            "link": "https://link.springer.com/article/10.1007/s00330-024-10907-0",
+            "snippet": "… treatment of lung cancer. This study was designed to compare detection and segmentation methods for pulmonary nodules using deep-learning techniques to fill methodological gaps …",
+            "publication_info": {
+              "summary": "C Gao, L Wu, W Wu, Y Huang, X Wang, Z Sun, M Xu… - European …, 2025 - Springer",
+              "authors": [
+                {
+                  "name": "C Gao"
+                },
+                {
+                  "name": "L Wu"
+                },
+                {
+                  "name": "W Wu"
+                },
+                {
+                  "name": "Y Huang"
+                },
+                {
+                  "name": "X Wang"
+                },
+                {
+                  "name": "Z Sun"
+                },
+                {
+                  "name": "M Xu"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "springer.com",
+                "file_format": "PDF",
+                "link": "https://link.springer.com/content/pdf/10.1007/s00330-024-10907-0.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=TGJrbqXeuhcJ",
+              "cited_by": {
+                "total": 161,
+                "link": "https://scholar.google.com/scholar?cites=1709923810644025932&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1709923810644025932",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1709923810644025932&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:TGJrbqXeuhcJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ATGJrbqXeuhcJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cluster=1709923810644025932&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "1709923810644025932",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=1709923810644025932&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "A novel deep learning architecture for lung cancer detection and diagnosis from computed tomography image analysis",
+            "result_id": "rYK1MtB87TMJ",
+            "type": "Html",
+            "link": "https://www.sciencedirect.com/science/article/pii/S2772442524000182",
+            "snippet": "… various methods for segmenting and categorizing lung cancer … lung cancer nodule segmentation followed by the nodule classification phase. CT scans produce high-resolution images …",
+            "publication_info": {
+              "summary": "LJ Crasta, R Neema, AR Pais - Healthcare Analytics, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "LJ Crasta"
+                },
+                {
+                  "name": "R Neema"
+                },
+                {
+                  "name": "AR Pais",
+                  "link": "https://scholar.google.com/citations?user=5MD_e_wAAAAJ&hl=en&oi=sra",
+                  "author_id": "5MD_e_wAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=5MD_e_wAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "HTML",
+                "link": "https://www.sciencedirect.com/science/article/pii/S2772442524000182"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=rYK1MtB87TMJ",
+              "html_version": "https://www.sciencedirect.com/science/article/pii/S2772442524000182",
+              "cited_by": {
+                "total": 159,
+                "link": "https://scholar.google.com/scholar?cites=3741784099060548269&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "3741784099060548269",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=3741784099060548269&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:rYK1MtB87TMJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ArYK1MtB87TMJ%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 4,
+            "title": "Multi-task deep learning for lung nodule detection and segmentation in CT scans: a review",
+            "result_id": "t-khTnAbcl4J",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2079-9292/14/15/3009",
+            "snippet": "… in both traditional and deep learning methods for nodule detection and segmentation, with a … neural network to assess cancer risk from low-dose CT scans, achieving robust and …",
+            "publication_info": {
+              "summary": "R Li, B Honarvar Shakibaei Asli - Electronics, 2025 - mdpi.com",
+              "authors": [
+                {
+                  "name": "R Li"
+                },
+                {
+                  "name": "B Honarvar Shakibaei Asli",
+                  "link": "https://scholar.google.com/citations?user=tKdUag8AAAAJ&hl=en&oi=sra",
+                  "author_id": "tKdUag8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=tKdUag8AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2079-9292/14/15/3009"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=t-khTnAbcl4J",
+              "html_version": "https://www.mdpi.com/2079-9292/14/15/3009",
+              "cited_by": {
+                "total": 17,
+                "link": "https://scholar.google.com/scholar?cites=6805532156071373239&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "6805532156071373239",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=6805532156071373239&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:t-khTnAbcl4J:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3At-khTnAbcl4J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=6805532156071373239&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "6805532156071373239",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=6805532156071373239&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:t-khTnAbcl4J:scholar.google.com/+segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 5,
+            "title": "A dual-branch framework with prior knowledge for precise segmentation of lung nodules in challenging CT scans",
+            "result_id": "LM9msKdI55QJ",
+            "link": "https://ieeexplore.ieee.org/abstract/document/10400782/",
+            "snippet": "… nodules are the main manifestation of early lung cancer, … method further improved the accuracy, reliability, and stability of lung nodule segmentation tasks even on challenging CT scans…",
+            "publication_info": {
+              "summary": "W Jiang, L Zhi, S Zhang, T Zhou - IEEE Journal of Biomedical …, 2024 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "W Jiang"
+                },
+                {
+                  "name": "L Zhi"
+                },
+                {
+                  "name": "S Zhang"
+                },
+                {
+                  "name": "T Zhou"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=LM9msKdI55QJ",
+              "cited_by": {
+                "total": 31,
+                "link": "https://scholar.google.com/scholar?cites=10729624522289762092&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "10729624522289762092",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=10729624522289762092&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:LM9msKdI55QJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ALM9msKdI55QJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=10729624522289762092&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "10729624522289762092",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=10729624522289762092&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Comparative analysis of deep learning methods on CT images for lung cancer specification",
+            "result_id": "xXk7krdH_BgJ",
+            "link": "https://www.mdpi.com/2072-6694/16/19/3321",
+            "snippet": "… Manikandan and Bharathi created a “Fuzzy Auto-Seed Cluster Means Morphological Algorithm” to detect cancer by segmentation of lung nodules from CT scans. They determined initial …",
+            "publication_info": {
+              "summary": "M Kalkan, MS Guzel, F Ekinci, E Akcapinar Sezer… - Cancers, 2024 - mdpi.com",
+              "authors": [
+                {
+                  "name": "M Kalkan"
+                },
+                {
+                  "name": "MS Guzel",
+                  "link": "https://scholar.google.com/citations?user=VmGlKggAAAAJ&hl=en&oi=sra",
+                  "author_id": "VmGlKggAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=VmGlKggAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Ekinci",
+                  "link": "https://scholar.google.com/citations?user=APXbCAIAAAAJ&hl=en&oi=sra",
+                  "author_id": "APXbCAIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=APXbCAIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "E Akcapinar Sezer",
+                  "link": "https://scholar.google.com/citations?user=0xMgS9AAAAAJ&hl=en&oi=sra",
+                  "author_id": "0xMgS9AAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=0xMgS9AAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "PDF",
+                "link": "https://www.mdpi.com/2072-6694/16/19/3321/pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=xXk7krdH_BgJ",
+              "cited_by": {
+                "total": 48,
+                "link": "https://scholar.google.com/scholar?cites=1800392804799314373&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1800392804799314373",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1800392804799314373&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:xXk7krdH_BgJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AxXk7krdH_BgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 14,
+                "link": "https://scholar.google.com/scholar?cluster=1800392804799314373&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "1800392804799314373",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=1800392804799314373&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:xXk7krdH_BgJ:scholar.google.com/+segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 7,
+            "title": "Effective deep learning approach for segmentation of pulmonary cancer in thoracic CT image",
+            "result_id": "_DZOkkTSBQ0J",
+            "link": "https://www.sciencedirect.com/science/article/pii/S1746809423012375",
+            "snippet": "… segments the lung nodule, and the CenterNet-based method extracts the texture and intensity attributes from the segmented image. … For this, in this paper, a lung cancer segmentation …",
+            "publication_info": {
+              "summary": "C Thangavel, J Palanichamy - Biomedical Signal Processing and Control, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "C Thangavel"
+                },
+                {
+                  "name": "J Palanichamy"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=_DZOkkTSBQ0J",
+              "cited_by": {
+                "total": 15,
+                "link": "https://scholar.google.com/scholar?cites=938387289330824956&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "938387289330824956",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=938387289330824956&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:_DZOkkTSBQ0J:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A_DZOkkTSBQ0J%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 8,
+            "title": "Deep learning techniques for lung cancer diagnosis with computed tomography imaging: A systematic review for detection, segmentation, and classification",
+            "result_id": "5wEUZ_bq1TMJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2078-2489/16/6/451",
+            "snippet": "… Lung nodule segmentation is a critical stage in CT scan processing, as … lung cancer. To comprehensively assess deep learning (DL) techniques in lung cancer detection, segmentation, …",
+            "publication_info": {
+              "summary": "K Abdullahi, K Ramakrishnan, AB Ali - Information, 2025 - mdpi.com",
+              "authors": [
+                {
+                  "name": "K Abdullahi",
+                  "link": "https://scholar.google.com/citations?user=PuoRlyYAAAAJ&hl=en&oi=sra",
+                  "author_id": "PuoRlyYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=PuoRlyYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Ramakrishnan",
+                  "link": "https://scholar.google.com/citations?user=HzoydUwAAAAJ&hl=en&oi=sra",
+                  "author_id": "HzoydUwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=HzoydUwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AB Ali",
+                  "link": "https://scholar.google.com/citations?user=rSEUe7IAAAAJ&hl=en&oi=sra",
+                  "author_id": "rSEUe7IAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=rSEUe7IAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2078-2489/16/6/451"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=5wEUZ_bq1TMJ",
+              "html_version": "https://www.mdpi.com/2078-2489/16/6/451",
+              "cited_by": {
+                "total": 51,
+                "link": "https://scholar.google.com/scholar?cites=3735149809985913319&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "3735149809985913319",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=3735149809985913319&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:5wEUZ_bq1TMJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A5wEUZ_bq1TMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=3735149809985913319&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "3735149809985913319",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=3735149809985913319&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:5wEUZ_bq1TMJ:scholar.google.com/+segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 9,
+            "title": "A 3D residual network-based approach for accurate lung nodule segmentation in CT images",
+            "result_id": "Ht2aZPd1kyAJ",
+            "type": "Html",
+            "link": "https://www.sciencedirect.com/science/article/pii/S1687850725001190",
+            "snippet": "… For lung segmentation, this research used an optimization technique in tandem with a 3D … a method for autonomously segmenting lung cancer tumors from CT scan pictures using …",
+            "publication_info": {
+              "summary": "VGAG Vincy, H Byeon, D Mahajan, A Tonk… - Journal of Radiation …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "VGAG Vincy"
+                },
+                {
+                  "name": "H Byeon",
+                  "link": "https://scholar.google.com/citations?user=RZTL-kMAAAAJ&hl=en&oi=sra",
+                  "author_id": "RZTL-kMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=RZTL-kMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "D Mahajan",
+                  "link": "https://scholar.google.com/citations?user=ktsdBmUAAAAJ&hl=en&oi=sra",
+                  "author_id": "ktsdBmUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ktsdBmUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Tonk",
+                  "link": "https://scholar.google.com/citations?user=bBXaAKoAAAAJ&hl=en&oi=sra",
+                  "author_id": "bBXaAKoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=bBXaAKoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "HTML",
+                "link": "https://www.sciencedirect.com/science/article/pii/S1687850725001190"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Ht2aZPd1kyAJ",
+              "html_version": "https://www.sciencedirect.com/science/article/pii/S1687850725001190",
+              "cited_by": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cites=2347349536195403038&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "2347349536195403038",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=2347349536195403038&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Ht2aZPd1kyAJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AHt2aZPd1kyAJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=2347349536195403038&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "2347349536195403038",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=2347349536195403038&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "Lung nodule analysis in ct images: Deep learning for segmentation and measurement",
+            "result_id": "xGbtrUGlOBYJ",
+            "link": "https://dl.acm.org/doi/abs/10.1145/3673971.3673994",
+            "snippet": "… method for analyzing lung nodules, leveraging dataset from Far Eastern Memorial Hospital (FEMH) comprising original CT images … stage in the diagnosis of lung cancer. Based on a …",
+            "publication_info": {
+              "summary": "AHA Li, CD Aruperes, YJ Lai, TY Chien… - Proceedings of the …, 2024 - dl.acm.org",
+              "authors": [
+                {
+                  "name": "AHA Li",
+                  "link": "https://scholar.google.com/citations?user=dsih3e4AAAAJ&hl=en&oi=sra",
+                  "author_id": "dsih3e4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=dsih3e4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "CD Aruperes"
+                },
+                {
+                  "name": "YJ Lai"
+                },
+                {
+                  "name": "TY Chien",
+                  "link": "https://scholar.google.com/citations?user=B7-bQ5YAAAAJ&hl=en&oi=sra",
+                  "author_id": "B7-bQ5YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=B7-bQ5YAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "acm.org",
+                "file_format": "PDF",
+                "link": "https://dl.acm.org/doi/pdf/10.1145/3673971.3673994"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=xGbtrUGlOBYJ",
+              "cited_by": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cites=1601211369039685316&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1601211369039685316",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1601211369039685316&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:xGbtrUGlOBYJ:scholar.google.com/&scioq=segmentation+of+cancer+nodules+in+CT+images+techniques&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AxGbtrUGlOBYJ%3Ascholar.google.com%2F&start=0"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=segmentation+of+cancer+nodules+in+CT+images+techniques&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

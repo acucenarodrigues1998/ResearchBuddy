@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cancer_nodules_ct",
+    "question": "Main techniques for segmenting cancer nodules in CT images",
+    "fixture": "fixtures/cancer_nodules_ct.json",
+    "notes": "Duplicate-references case: the answer once listed the same references more than once. Five Google Scholar results."
+  }
+]

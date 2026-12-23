@@ -36,11 +36,27 @@ logging.getLogger("urllib3.connectionpool").addFilter(_redact_api_key)
 class GoogleScholarToolSpec(BaseToolSpec):
     spec_functions = ["google_scholar_query"]
 
-    def __init__(self, api_key: str | None = None) -> None:
-        """Initialize with parameters."""
+    def __init__(self, api_key: str | None = None, replay=None, recorder=None) -> None:
+        """
+        Initialize with parameters.
+
+        replay: a SearchReplay. When given, the pages come from its fixture and SerpApi is never called.
+        recorder: a SearchRecorder that receives every live page, to save it as a fixture.
+        """
         self.api_key = api_key
+        self.replay = replay
+        self.recorder = recorder
 
     def _fetch_page(self, params: dict) -> dict:
+        """Return one page of results, from the replay fixture or from SerpApi."""
+        if self.replay is not None:
+            return self.replay.next_response(params)
+        data = self._fetch_live_page(params)
+        if self.recorder is not None:
+            self.recorder.add(params, data)
+        return data
+
+    def _fetch_live_page(self, params: dict) -> dict:
         """Return one page of results, or raise a SearchError that does not contain the API key."""
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
@@ -63,27 +79,37 @@ class GoogleScholarToolSpec(BaseToolSpec):
                 time.sleep(BACKOFF_SECONDS * 2 ** (attempt - 1))
         raise error_type(f"SerpApi request failed: {reason}")
 
-    def google_scholar_query(self, query: str, num_papers: int = 5) -> list[dict]:
+    def google_scholar_query(
+        self, query: str, num_papers: int = 5, year_from: int | None = None, year_to: int | None = None
+    ) -> list[dict]:
         """
         Make a query to Google Scholar to find papers with their titles, abstracts, authors, publication year, publication venue, and DOI.
-        Filters the results to only include papers from the last two years using as_ylo and as_yhi parameters.
+        Only papers published between year_from and year_to (both included) are returned.
+        Without years, the search covers the last two years. Put the years in year_from and year_to, not in the query.
 
         Example inputs:
-            "deep learning"
-            "quantum mechanics applications"
+            query="deep learning"
+            query="quantum mechanics applications", year_from=2020, year_to=2022
+            query="lung nodule segmentation", year_from=<current year>, year_to=<current year> for this year's papers
 
         Args:
             query (str): The query to be passed to Google Scholar.
             num_papers (int): The maximum number of papers to retrieve, up to 20.
+            year_from (int | None): First publication year. Defaults to two years before year_to.
+            year_to (int | None): Last publication year. Defaults to the current year.
         """
         num_papers = min(num_papers, MAX_PAPERS)
         current_year = datetime.now().year
+        year_to = min(year_to or current_year, current_year)  # no paper is published in the future
+        year_from = year_from or year_to - 2
+        if year_from > year_to:
+            raise ValueError(f"year_from ({year_from}) must not be after year_to ({year_to})")
         params = {
             "engine": "google_scholar",
             "q": query,
             "api_key": self.api_key,
-            "as_ylo": current_year - 2,
-            "as_yhi": current_year,
+            "as_ylo": year_from,
+            "as_yhi": year_to,
             "start": 0,
         }
         papers = []

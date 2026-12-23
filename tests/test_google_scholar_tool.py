@@ -2,6 +2,7 @@ import json
 import logging
 import threading
 import traceback
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import MagicMock
 
@@ -184,3 +185,33 @@ def test_api_key_is_not_logged_by_real_requests(monkeypatch, sleep, caplog, tool
     assert API_KEY not in "".join(traceback.format_exception(raised.value))
     assert "ConnectionError" in caplog.text
     assert API_KEY not in caplog.text
+
+
+CURRENT_YEAR = datetime.now().year
+
+
+@pytest.mark.parametrize("years, expected", [
+    ({}, (CURRENT_YEAR - 2, CURRENT_YEAR)),
+    ({"year_from": CURRENT_YEAR, "year_to": CURRENT_YEAR}, (CURRENT_YEAR, CURRENT_YEAR)),
+    ({"year_from": 2015, "year_to": 2018}, (2015, 2018)),
+    ({"year_to": 2020}, (2018, 2020)),
+    ({"year_from": 2010}, (2010, CURRENT_YEAR)),
+    ({"year_from": CURRENT_YEAR, "year_to": CURRENT_YEAR + 5}, (CURRENT_YEAR, CURRENT_YEAR)),
+])
+def test_the_agent_chooses_the_years(get, tool, years, expected):
+    get.return_value = page(5, has_next=False)
+    tool.google_scholar_query("q", **years)
+    params = get.call_args.kwargs["params"]
+    assert (params["as_ylo"], params["as_yhi"]) == expected
+
+
+def test_reversed_years_are_refused_before_searching(get, tool):
+    with pytest.raises(ValueError, match="year_from"):
+        tool.google_scholar_query("q", year_from=2024, year_to=2020)
+    assert not get.called
+
+
+def test_the_tool_tells_the_agent_about_the_years(tool):
+    schema = tool.to_tool_list()[0].metadata.get_parameters_dict()
+    assert {"year_from", "year_to"} <= set(schema["properties"])
+    assert schema["required"] == ["query"]

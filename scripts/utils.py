@@ -1,5 +1,6 @@
 import asyncio
 import os
+from datetime import date
 
 import anthropic
 from llama_index.core.agent import ReActAgent
@@ -20,8 +21,9 @@ def is_verbose():
 def create_memory():
     return Memory.from_defaults(token_limit=3900)
 
-def get_tools_list(serpapi_api_key, llm_api_key=None):
-    scholar_tool = GoogleScholarToolSpec(serpapi_api_key).to_tool_list()
+def get_tools_list(serpapi_api_key, llm_api_key=None, replay=None, recorder=None):
+    """With `replay`, the searches come from a fixture file. `recorder` saves the live searches."""
+    scholar_tool = GoogleScholarToolSpec(serpapi_api_key, replay=replay, recorder=recorder).to_tool_list()
     llm = gen_llm(llm_api_key)
     query_key = ThemeExtractorTool(llm).to_tool_list()
 
@@ -38,6 +40,8 @@ def create_agent(tools, llm_api_key=None):
     * The answer to the question asked by the user\n
     * And the references of all the articles found, including names, authors and access links
     """
+    # The model does not know today's date: it needs it to search for "this year's" papers
+    context += f"\n    Today's date is {date.today().isoformat()}.\n"
 
     llm = gen_llm(llm_api_key)
 

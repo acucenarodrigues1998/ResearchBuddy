@@ -1,3 +1,4 @@
+from datetime import date
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -60,3 +61,10 @@ def test_agent_runs_with_a_mocked_client(monkeypatch):
     response = utils.run_agent(agent, "Any question?", utils.create_memory())
     assert {tool.metadata.name for tool in tools} == {"google_scholar_query", "extract_theme"}
     assert str(response) == "mocked answer"
+
+
+def test_the_agent_knows_todays_date(monkeypatch):
+    """Without the date, the model cannot turn "this year" into a year for the search."""
+    monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: MockLLM())
+    agent = utils.create_agent([])
+    assert f"Today's date is {date.today().isoformat()}." in agent.system_prompt

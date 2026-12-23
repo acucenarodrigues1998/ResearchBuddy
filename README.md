@@ -100,6 +100,16 @@ python -m ruff check .
 python -m pytest
 ```
 
+### Replay a Golden-Set Question
+
+The golden set holds reference questions with their saved Google Scholar results. In replay mode, the agent reads those results instead of calling SerpAPI, so the same question always gets the same search results:
+
+```bash
+python -m scripts.golden_set replay cancer_nodules_ct
+```
+
+See [golden_set/README.md](golden_set/README.md) for recording new questions and for the fixture format.
+
 ## Usage
 
 Launch the application through your terminal using the command above, and input your query into the web interface. The tool processes your query using Anthropic's Claude and SerpAPI to provide a list of relevant articles, their summaries, and formatted references.
