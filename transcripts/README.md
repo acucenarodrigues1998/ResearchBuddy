@@ -20,6 +20,37 @@ Both modes run the full agent, so they call the Claude model and need `LLM_MODEL
 
 Each run writes one Markdown report per transcript to `transcript_runs/<date>-<set>-<mode>/`, a folder Git ignores. A report has every turn's question, the answer, and the criteria of a good answer as a checklist. To compare two versions, run `replay --all` on each and read the reports side by side. The criteria are checked by a person. The only automatic check is the optional `forbidden` field, used by the injection cases.
 
+## Run records
+
+Next to each report, a run writes a JSON run record: what exactly produced the answers. `python -m scripts.golden_set` writes one too. Compare two records field by field:
+
+```bash
+python -m scripts.run_records diff transcript_runs/<run A>/<id>.json transcript_runs/<run B>/<id>.json
+```
+
+It lists the fields that differ, apart from `run_id` and `timestamp`, and exits with status 1 if any does. Long values are shortened: give `--full` to print them whole.
+
+| Field | Description |
+|---|---|
+| `record_version` | Version of this format |
+| `run_id`, `timestamp` | The run's folder name, and when the record was written |
+| `set`, `case_id`, `mode` | `golden`, `regression` or `injection`, the case, and `record` or `replay` |
+| `model_requested` | The `LLM_MODEL` setting |
+| `models_returned` | The model IDs that the Anthropic API reported in its responses |
+| `model_calls` | How many requests were sent to the API |
+| `prompt_version`, `prompt_hash` | The version in `scripts/prompts.py`, and a hash of every prompt text: see below |
+| `prompt_date` | The date added to the agent's system prompt, which is not part of the hash |
+| `generation` | The distinct settings sent with the requests, such as `max_tokens`, read from the requests themselves |
+| `fixture_path`, `fixture_sha256` | The search fixture, and a hash of its content |
+| `code` | The Git commit, whether there were uncommitted changes, and the versions of `anthropic`, `llama-index-core` and `llama-index-llms-anthropic` |
+| `turns` | For each turn: `user`, the `output`, and its `searches` with their arguments and number of papers |
+
+The settings are read from the requests sent to the API because the library can change them. For example, llama-index does not send a temperature to models that do not accept one.
+
+### Prompt version
+
+Every prompt text lives in `scripts/prompts.py`: the agent's system prompt, the theme extractor's prompt, the tools' descriptions and the ReAct template from llama-index. `prompt_hash` covers all of them, so any change shows up in the record. When the prompt changes, `tests/test_prompts.py` fails until `PROMPT_VERSION` is bumped and the new hash is added to the test. An update of llama-index can change its template, and the test catches that too.
+
 ## Clean sessions
 
 Every transcript starts from a new, empty memory. The turns of a transcript share that memory, as the questions of one app session do, and nothing is carried over to the next transcript. As in the app, the agent and its tools are created again for each turn.

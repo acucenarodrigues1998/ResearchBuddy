@@ -36,16 +36,18 @@ logging.getLogger("urllib3.connectionpool").addFilter(_redact_api_key)
 class GoogleScholarToolSpec(BaseToolSpec):
     spec_functions = ["google_scholar_query"]
 
-    def __init__(self, api_key: str | None = None, replay=None, recorder=None) -> None:
+    def __init__(self, api_key: str | None = None, replay=None, recorder=None, search_log=None) -> None:
         """
         Initialize with parameters.
 
         replay: a SearchReplay. When given, the pages come from its fixture and SerpApi is never called.
         recorder: a SearchRecorder that receives every live page, to save it as a fixture.
+        search_log: a list that receives the arguments and the number of papers of every search, for run records.
         """
         self.api_key = api_key
         self.replay = replay
         self.recorder = recorder
+        self.search_log = search_log
 
     def _fetch_page(self, params: dict) -> dict:
         """Return one page of results, from the replay fixture or from SerpApi."""
@@ -113,6 +115,10 @@ class GoogleScholarToolSpec(BaseToolSpec):
             "start": 0,
         }
         papers = []
+        if self.search_log is not None:
+            entry = {"query": query, "num_papers": num_papers, "year_from": year_from, "year_to": year_to,
+                     "papers": None}
+            self.search_log.append(entry)
 
         while len(papers) < num_papers:
             try:
@@ -133,6 +139,8 @@ class GoogleScholarToolSpec(BaseToolSpec):
                 break
             params = {**params, "start": params["start"] + PAGE_SIZE}
 
+        if self.search_log is not None:
+            entry["papers"] = len(papers)
         return papers
 
 

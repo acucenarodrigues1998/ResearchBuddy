@@ -1,5 +1,7 @@
 from llama_index.core.tools.tool_spec.base import BaseToolSpec
 
+from scripts import prompts
+
 
 class ThemeExtractorTool(BaseToolSpec):
     spec_functions = ["extract_theme"]
@@ -18,14 +20,7 @@ class ThemeExtractorTool(BaseToolSpec):
         Returns:
             str: The main theme extracted from the query.
         """
-        prompt = f"""
-        You are an useful assistant that will receive a question and return the main theme of the question.
-        Example:
-        User: What are the limitations of large language models?
-        Model: limitations large language model  
-        User: {query}
-        Model:
-        """
+        prompt = prompts.THEME_EXTRACTOR_PROMPT.format(query=query)
         query_space = self.llm.complete(prompt).text.strip()
         return query_space
 

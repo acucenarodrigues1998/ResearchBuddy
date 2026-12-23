@@ -27,3 +27,14 @@ def no_external_network(monkeypatch):
         monkeypatch.setattr(socket.socket, method, guard(getattr(socket.socket, method), address_host))
     yield attempts
     assert not attempts, f"The test tried to access the network: {attempts}"
+
+
+@pytest.fixture(autouse=True)
+def runs_dir(tmp_path, monkeypatch):
+    """Keep the reports and run records of the tests out of the real transcript_runs/ folder."""
+    from scripts import run_records, transcripts
+
+    folder = tmp_path / "transcript_runs"
+    monkeypatch.setattr(run_records, "RUNS_DIR", folder)
+    monkeypatch.setattr(transcripts, "RUNS_DIR", folder)
+    return folder

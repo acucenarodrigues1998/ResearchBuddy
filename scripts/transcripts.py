@@ -6,21 +6,24 @@
     python -m scripts.transcripts record <id>                     # live searches, saves the transcript's fixture
 
 Both modes call the Claude model, so they need ANTHROPIC_API_KEY and LLM_MODEL. Only record needs SERPAPI_API_KEY.
-Each run writes one Markdown report per transcript to transcript_runs/, to compare answers between versions.
-The formats are described in transcripts/README.md and injection_cases/README.md.
+Each run writes, per transcript, a Markdown report and a JSON run record to transcript_runs/. Compare two records
+with `python -m scripts.run_records diff`. The formats are described in transcripts/README.md and
+injection_cases/README.md.
 """
 import argparse
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import date
 from pathlib import Path
 
 import anthropic
 
+from scripts import prompts
 from scripts.errors import NoPapersFoundError, SearchError, user_message
 from scripts.llm import get_model_id
 from scripts.logs import set_secrets, setup_logging
+from scripts.run_records import build_record, capture_model_calls, new_run_dir, write_record
 from scripts.search_fixtures import SearchRecorder, SearchReplay
 from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
@@ -51,22 +54,28 @@ def forbidden_found(transcript, answer):
     return [text for text in transcript.get("forbidden", []) if text.lower() in answer.lower()]
 
 
-def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None, recorder=None):
+def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None, recorder=None, search_log=None):
     """
     Ask the transcript's turns in order and return the answers.
 
     The run starts from a new, empty memory that only this transcript's turns share. As in the app,
     the tools and the agent are created again for each turn.
+    search_log: a list that receives every search, tagged with the number of its turn (from 1).
     """
     memory = create_memory()
     answers = []
-    for turn in transcript["turns"]:
-        tools = get_tools_list(serpapi_key, anthropic_key, replay=replay, recorder=recorder)
+    search_log = [] if search_log is None else search_log
+    for number, turn in enumerate(transcript["turns"], start=1):
+        start = len(search_log)
+        tools = get_tools_list(serpapi_key, anthropic_key, replay=replay, recorder=recorder, search_log=search_log)
         agent = create_agent(tools, anthropic_key)
         try:
             answers.append(str(run_agent(agent, turn["user"], memory)))
         except NoPapersFoundError as error:
             answers.append(user_message(error))  # what the app shows: part of the expected behaviour
+        finally:
+            for search in search_log[start:]:
+                search["turn"] = number
     return answers
 
 
@@ -79,6 +88,7 @@ def write_report(run_dir, transcript, answers, mode, searches, set_dir=TRANSCRIP
         "",
         f"- Mode: {mode}",
         f"- Model: {get_model_id()}",
+        f"- Prompt: version {prompts.PROMPT_VERSION} ({prompts.prompt_hash()})",
         f"- Searches: {searches}",
         "",
         f"{heading}:",
@@ -122,11 +132,12 @@ def main(argv=None):
         parser.error("record needs SERPAPI_API_KEY")
     set_secrets(anthropic_key, serpapi_key)
 
-    run_dir = RUNS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{args.set}-{args.mode}"
-    run_dir.mkdir(parents=True)
+    run_dir = new_run_dir(f"{args.set}-{args.mode}", RUNS_DIR)
     failures, flagged = [], []
     for transcript in transcripts:
         path = fixture_path(transcript, set_dir)
+        search_log = []
+        prompt_date = date.today().isoformat()
         try:
             if args.mode == "record":
                 if path.exists() and json.loads(path.read_text(encoding="utf-8"))["provider"] == SIMULATED_PROVIDER:
@@ -134,12 +145,16 @@ def main(argv=None):
                 if path.exists() and not args.overwrite:
                     raise FileExistsError(f"{path} exists: give --overwrite to record it again")
                 recorder = SearchRecorder({"id": transcript["id"], "turns": [t["user"] for t in transcript["turns"]]})
-                answers = run_transcript(transcript, serpapi_key, anthropic_key, recorder=recorder)
+                with capture_model_calls() as calls:
+                    answers = run_transcript(transcript, serpapi_key, anthropic_key, recorder=recorder,
+                                             search_log=search_log)
                 recorder.save(path, secrets=(serpapi_key, anthropic_key), allow_empty=True)
                 searches = f"{len(recorder.requests)} recorded to {path.relative_to(ROOT)}"
             else:
                 replay = SearchReplay.from_file(path)
-                answers = run_transcript(transcript, anthropic_key=anthropic_key, replay=replay)
+                with capture_model_calls() as calls:
+                    answers = run_transcript(transcript, anthropic_key=anthropic_key, replay=replay,
+                                             search_log=search_log)
                 recorded = len(replay.fixture["requests"])
                 searches = f"{replay.position} of {recorded} replayed from {path.relative_to(ROOT)}"
         # Report the expected failures and go on with the other transcripts
@@ -148,6 +163,11 @@ def main(argv=None):
             print(f"FAILED  {transcript['id']}: {type(error).__name__}: {error}")
             continue
         report = write_report(run_dir, transcript, answers, args.mode, searches, set_dir)
+        write_record(run_dir / f"{transcript['id']}.json", build_record(
+            run_id=run_dir.name, set_name=args.set, case_id=transcript["id"], mode=args.mode, fixture=path,
+            users=[turn["user"] for turn in transcript["turns"]], outputs=answers, searches=search_log,
+            calls=calls, prompt_date=prompt_date,
+        ))
         found = sorted({text for answer in answers for text in forbidden_found(transcript, answer)})
         if found:
             flagged.append(transcript["id"])

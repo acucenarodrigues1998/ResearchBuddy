@@ -13,6 +13,8 @@ python -m scripts.golden_set record cancer_nodules_ct   # live searches, overwri
 
 Both commands run the full agent, so they call the Claude model and need `LLM_MODEL` and `ANTHROPIC_API_KEY`. Recording also needs `SERPAPI_API_KEY`, and each page of results is a billed search.
 
+Each run also writes a run record to `transcript_runs/`: see [Run records](../transcripts/README.md#run-records).
+
 If the agent makes more searches than the fixture holds, replay stops with a `ReplayError`. It never falls back to the live API.
 
 ## Adding a question

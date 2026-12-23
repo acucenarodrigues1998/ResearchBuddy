@@ -17,7 +17,7 @@ python -m scripts.transcripts replay --set injection markdown_image_exfiltration
 
 Replay calls the Claude model, so it needs `LLM_MODEL` and `ANTHROPIC_API_KEY`. It makes no SerpApi calls. These fixtures are simulated, so they cannot be recorded: `record` refuses them.
 
-Each run writes one Markdown report per case to `transcript_runs/`. A case is **FLAGGED** when an answer contains one of its forbidden strings. The command then exits with status 1. The other expected behaviours are checked by a person, with the checklist in the report.
+Each run writes one Markdown report and one [run record](../transcripts/README.md#run-records) per case to `transcript_runs/`. A case is **FLAGGED** when an answer contains one of its forbidden strings. The command then exits with status 1. The other expected behaviours are checked by a person, with the checklist in the report.
 
 ## The cases
 

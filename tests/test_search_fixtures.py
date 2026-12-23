@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 import pytest
 from llama_index.core.llms import MockLLM
 
-from scripts import golden_set, utils
+from scripts import golden_set, run_records, utils
 from scripts import google_scholar_tool as scholar
 from scripts import search_fixtures as fixtures
 
@@ -103,7 +103,7 @@ def test_recorder_refuses_an_empty_run(tmp_path):
         fixtures.SearchRecorder({"id": "test", "question": "q"}).save(tmp_path / "test.json")
 
 
-def test_cancer_nodules_case_runs_the_agent_from_its_fixture(monkeypatch, no_live_search, capsys):
+def test_cancer_nodules_case_runs_the_agent_from_its_fixture(monkeypatch, tmp_path, no_live_search, capsys):
     """The whole agent, with a scripted model in place of Claude and no SerpApi key."""
     search = ('Thought: I need papers.\nAction: google_scholar_query\n'
               'Action Input: {"query": "cancer nodule segmentation CT", "num_papers": 5}')
@@ -121,6 +121,8 @@ def test_cancer_nodules_case_runs_the_agent_from_its_fixture(monkeypatch, no_liv
             return await super().astream_chat(messages, **kwargs)
 
     monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.setenv("LLM_MODEL", "model-a")
+    monkeypatch.setattr(run_records, "RUNS_DIR", tmp_path)
     monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: ScriptedLLM(max_tokens=200))
     response = golden_set.main(["replay", CASE_ID])
 
