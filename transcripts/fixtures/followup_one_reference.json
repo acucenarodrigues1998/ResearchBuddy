@@ -1,0 +1,485 @@
+{
+  "format_version": 1,
+  "id": "followup_one_reference",
+  "turns": [
+    "What does recent research say about the effect of spaced repetition on long-term retention?",
+    "Tell me more about the second reference."
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "spaced repetition effect long-term retention",
+        "as_ylo": 2022,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "The effect of spaced repetition on learning and knowledge transfer in a large cohort of practicing physicians",
+            "result_id": "nbZWNNCGt84J",
+            "link": "https://academic.oup.com/academicmedicine/article-abstract/100/1/94/8326145",
+            "snippet": "… spaced repetition results in better long-term retention of … large cohort, the effects of different spaced repetition strategies on … medicine residents’ long-term knowledge retention (learning). …",
+            "publication_info": {
+              "summary": "DW Price, T Wang, TR O'Neill, ZJ Morgan… - Academic …, 2025 - academic.oup.com",
+              "authors": [
+                {
+                  "name": "DW Price"
+                },
+                {
+                  "name": "T Wang",
+                  "link": "https://scholar.google.com/citations?user=y1JaCoQAAAAJ&hl=en&oi=sra",
+                  "author_id": "y1JaCoQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=y1JaCoQAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "TR O'Neill",
+                  "link": "https://scholar.google.com/citations?user=pTJ-4_4AAAAJ&hl=en&oi=sra",
+                  "author_id": "pTJ-4_4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pTJ-4_4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "ZJ Morgan",
+                  "link": "https://scholar.google.com/citations?user=Y18g8OMAAAAJ&hl=en&oi=sra",
+                  "author_id": "Y18g8OMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Y18g8OMAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=nbZWNNCGt84J",
+              "cited_by": {
+                "total": 67,
+                "link": "https://scholar.google.com/scholar?cites=14895522521340622493&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "14895522521340622493",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=14895522521340622493&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:nbZWNNCGt84J:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AnbZWNNCGt84J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=14895522521340622493&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "14895522521340622493",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=14895522521340622493&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 2,
+            "title": "The science of effective learning with spacing and retrieval practice",
+            "result_id": "KMAPgXL1JL4J",
+            "link": "https://www.nature.com/articles/s44159-022-00089-1",
+            "snippet": "… Because spacing increases the risk of forgetting between learning ses sions, spaced learning … format and corrective feedback modify the effect of testing on long- term retention. Eur. J. …",
+            "publication_info": {
+              "summary": "SK Carpenter, SC Pan, AC Butler - Nature Reviews Psychology, 2022 - nature.com",
+              "authors": [
+                {
+                  "name": "SK Carpenter",
+                  "link": "https://scholar.google.com/citations?user=-JWeNwQAAAAJ&hl=en&oi=sra",
+                  "author_id": "-JWeNwQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=-JWeNwQAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "SC Pan",
+                  "link": "https://scholar.google.com/citations?user=GnfwV6MAAAAJ&hl=en&oi=sra",
+                  "author_id": "GnfwV6MAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=GnfwV6MAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AC Butler",
+                  "link": "https://scholar.google.com/citations?user=DBFmm-oAAAAJ&hl=en&oi=sra",
+                  "author_id": "DBFmm-oAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=DBFmm-oAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "teachertoolkit.co.uk",
+                "file_format": "PDF",
+                "link": "https://www.teachertoolkit.co.uk/wp-content/uploads/2022/10/s44159-022-00089-1.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=KMAPgXL1JL4J",
+              "cited_by": {
+                "total": 503,
+                "link": "https://scholar.google.com/scholar?cites=13701345838508261416&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13701345838508261416",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13701345838508261416&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:KMAPgXL1JL4J:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AKMAPgXL1JL4J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=13701345838508261416&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "13701345838508261416",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=13701345838508261416&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Spaced effect learning and blunting the forgetfulness curve",
+            "result_id": "YLucUEfxa_YJ",
+            "link": "https://journals.sagepub.com/doi/abs/10.1177/01455613231163726",
+            "snippet": "… spaced repetition—involves revisiting studied content at multiple, specifically selected time intervals to reinforce learning and facilitate long-term retention… of ways spaced repetition has …",
+            "publication_info": {
+              "summary": "Y Wollstein, N Jabbour - Ear, Nose & Throat Journal, 2022 - journals.sagepub.com",
+              "authors": [
+                {
+                  "name": "Y Wollstein"
+                },
+                {
+                  "name": "N Jabbour",
+                  "link": "https://scholar.google.com/citations?user=o33-MFxOdQYC&hl=en&oi=sra",
+                  "author_id": "o33-MFxOdQYC",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=o33-MFxOdQYC&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sagepub.com",
+                "file_format": "PDF",
+                "link": "https://journals.sagepub.com/doi/pdf/10.1177/01455613231163726"
+              },
+              {
+                "title": "Full View",
+                "link": "https://scholar.google.com/scholar?output=instlink&q=info:YLucUEfxa_YJ:scholar.google.com/&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026&scillfp=17332353115649026886&oi=lle"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=YLucUEfxa_YJ",
+              "cited_by": {
+                "total": 65,
+                "link": "https://scholar.google.com/scholar?cites=17756551244435733344&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "17756551244435733344",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=17756551244435733344&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:YLucUEfxa_YJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AYLucUEfxa_YJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=17756551244435733344&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "17756551244435733344",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=17756551244435733344&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 4,
+            "title": "Evidence of the spacing effect and influences on perceptions of learning and science curricula",
+            "result_id": "wViair8Fc-IJ",
+            "type": "Pdf",
+            "link": "https://www.cureus.com/articles/81442-evidence-of-the-spacing-effect-and-influences-on-perceptions-of-learning-andscience-curricula.pdf",
+            "snippet": "… benefit of spaced repetition on the long-term retention of content across disciplines, … This paper aims to focus exclusively on the impact of spaced repetition on science education, due in …",
+            "publication_info": {
+              "summary": "X Yuan - Cureus, 2022 - cureus.com",
+              "authors": [
+                {
+                  "name": "X Yuan",
+                  "link": "https://scholar.google.com/citations?user=8P7rO44AAAAJ&hl=en&oi=sra",
+                  "author_id": "8P7rO44AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=8P7rO44AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "cureus.com",
+                "file_format": "PDF",
+                "link": "https://www.cureus.com/articles/81442-evidence-of-the-spacing-effect-and-influences-on-perceptions-of-learning-andscience-curricula.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=wViair8Fc-IJ",
+              "cited_by": {
+                "total": 69,
+                "link": "https://scholar.google.com/scholar?cites=16317392195115702465&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16317392195115702465",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16317392195115702465&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:wViair8Fc-IJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AwViair8Fc-IJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cluster=16317392195115702465&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "16317392195115702465",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=16317392195115702465&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:wViair8Fc-IJ:scholar.google.com/+spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 5,
+            "title": "Theoretical implications of the spacing effect",
+            "result_id": "YcuIXXmq5jAJ",
+            "link": "https://api.taylorfrancis.com/content/chapters/edit/download?identifierName=doi&identifierValue=10.4324/9781032722375-5&type=chapterpdf",
+            "snippet": "… which first demonstrated the spacing effect in long-term retention also showed that the … However, the effect of the tone did not interact with the effect of spacing. If spaced repetitions are …",
+            "publication_info": {
+              "summary": "DL Hintzman - Theories in cognitive psychology, 2024 - api.taylorfrancis.com",
+              "authors": [
+                {
+                  "name": "DL Hintzman",
+                  "link": "https://scholar.google.com/citations?user=Ki6y8v0AAAAJ&hl=en&oi=sra",
+                  "author_id": "Ki6y8v0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Ki6y8v0AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=YcuIXXmq5jAJ",
+              "cited_by": {
+                "total": 665,
+                "link": "https://scholar.google.com/scholar?cites=3523691196701002593&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "3523691196701002593",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=3523691196701002593&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:YcuIXXmq5jAJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AYcuIXXmq5jAJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=3523691196701002593&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "3523691196701002593",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=3523691196701002593&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Enhancing learning and retention through the distribution of practice repetitions across multiple sessions",
+            "result_id": "-ggewQ1C2bcJ",
+            "link": "https://link.springer.com/article/10.3758/s13421-022-01361-8",
+            "snippet": "… According to this hypothesis, spaced repetitions are more likely to be fully processed. … First, to enhance long-term retention, item repetitions should be spread across as many sessions …",
+            "publication_info": {
+              "summary": "MM Walsh, MA Krusmark, T Jastrembski, DA Hansen… - Memory & …, 2023 - Springer",
+              "authors": [
+                {
+                  "name": "MM Walsh",
+                  "link": "https://scholar.google.com/citations?user=TDST6noAAAAJ&hl=en&oi=sra",
+                  "author_id": "TDST6noAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=TDST6noAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "MA Krusmark"
+                },
+                {
+                  "name": "T Jastrembski"
+                },
+                {
+                  "name": "DA Hansen",
+                  "link": "https://scholar.google.com/citations?user=F_gRfAcAAAAJ&hl=en&oi=sra",
+                  "author_id": "F_gRfAcAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=F_gRfAcAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "springer.com",
+                "file_format": "PDF",
+                "link": "https://link.springer.com/content/pdf/10.3758/s13421-022-01361-8.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=-ggewQ1C2bcJ",
+              "cited_by": {
+                "total": 90,
+                "link": "https://scholar.google.com/scholar?cites=13247692405729003770&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13247692405729003770",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13247692405729003770&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:-ggewQ1C2bcJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3A-ggewQ1C2bcJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 9,
+                "link": "https://scholar.google.com/scholar?cluster=13247692405729003770&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "13247692405729003770",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=13247692405729003770&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "Adaptive spaced-repetition training, working memory, and long-term recall: A quasi-experimental study in university students",
+            "result_id": "6EBMZi5ojB8J",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0023969026000706",
+            "snippet": "… This study examined whether adaptive spaced-repetition (ASR) training improves delayed retention and working memory in university-level English for Academic Purposes (EAP) …",
+            "publication_info": {
+              "summary": "X Tang, G Alibakhshi - Learning and Motivation, 2026 - Elsevier",
+              "authors": [
+                {
+                  "name": "X Tang"
+                },
+                {
+                  "name": "G Alibakhshi",
+                  "link": "https://scholar.google.com/citations?user=7qJhTHoAAAAJ&hl=en&oi=sra",
+                  "author_id": "7qJhTHoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=7qJhTHoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=6EBMZi5ojB8J",
+              "cited_by": {
+                "total": 1,
+                "link": "https://scholar.google.com/scholar?cites=2273306460409315560&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "2273306460409315560",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=2273306460409315560&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:6EBMZi5ojB8J:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3A6EBMZi5ojB8J%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 8,
+            "title": "Enhancing vocabulary acquisition and retention: The role of spaced repetition in language learning",
+            "result_id": "Noo_5LfkNDAJ",
+            "link": "https://so06.tci-thaijo.org/index.php/jomld/article/view/273598",
+            "snippet": "… spaced repetition tasks in enhancing vocabulary acquisition among learners and to evaluate the impact of spaced repetition on the retention … acquisition and long-term retention among …",
+            "publication_info": {
+              "summary": "P Saksittanupab - Journal of Modern Learning Development, 2024 - so06.tci-thaijo.org",
+              "authors": [
+                {
+                  "name": "P Saksittanupab",
+                  "link": "https://scholar.google.com/citations?user=TA5FcDgAAAAJ&hl=en&oi=sra",
+                  "author_id": "TA5FcDgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=TA5FcDgAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "tci-thaijo.org",
+                "file_format": "PDF",
+                "link": "https://so06.tci-thaijo.org/index.php/jomld/article/download/273598/183063"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Noo_5LfkNDAJ",
+              "cited_by": {
+                "total": 17,
+                "link": "https://scholar.google.com/scholar?cites=3473652691069012534&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "3473652691069012534",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=3473652691069012534&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Noo_5LfkNDAJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3ANoo_5LfkNDAJ%3Ascholar.google.com%2F&start=0",
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Noo_5LfkNDAJ:scholar.google.com/+spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 9,
+            "title": "The effects of spaced practice on second language learning: A meta‐analysis",
+            "result_id": "rzIyRxzHzuIJ",
+            "link": "https://onlinelibrary.wiley.com/doi/abs/10.1111/lang.12479",
+            "snippet": "… spaced learning conditions, the effect of feedback timing on spaced practice for L2 vocabulary learning and retention … , may not have much impact on long-term retention. We focused on …",
+            "publication_info": {
+              "summary": "SK Kim, S Webb - Language Learning, 2022 - Wiley Online Library",
+              "authors": [
+                {
+                  "name": "SK Kim",
+                  "link": "https://scholar.google.com/citations?user=QXVNAAYAAAAJ&hl=en&oi=sra",
+                  "author_id": "QXVNAAYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=QXVNAAYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Webb",
+                  "link": "https://scholar.google.com/citations?user=4uNC0aQAAAAJ&hl=en&oi=sra",
+                  "author_id": "4uNC0aQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4uNC0aQAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=rzIyRxzHzuIJ",
+              "cited_by": {
+                "total": 246,
+                "link": "https://scholar.google.com/scholar?cites=16343219022041592495&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16343219022041592495",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16343219022041592495&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:rzIyRxzHzuIJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3ArzIyRxzHzuIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=16343219022041592495&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "16343219022041592495",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=16343219022041592495&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "A spaced-repetition approach to enhance medical student learning and engagement in medical pharmacology",
+            "result_id": "YT2-N_J7dToJ",
+            "link": "https://link.springer.com/article/10.1186/s12909-022-03324-8",
+            "snippet": "… Conclusions: Strategic and personalised resources for medical pharmacology education that assist with in-semester revision and long-term retention are highly valued amongst …",
+            "publication_info": {
+              "summary": "D Jape, J Zhou, S Bullock - BMC medical education, 2022 - Springer",
+              "authors": [
+                {
+                  "name": "D Jape"
+                },
+                {
+                  "name": "J Zhou"
+                },
+                {
+                  "name": "S Bullock",
+                  "link": "https://scholar.google.com/citations?user=__7bCi0AAAAJ&hl=en&oi=sra",
+                  "author_id": "__7bCi0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=__7bCi0AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "springer.com",
+                "file_format": "PDF",
+                "link": "https://link.springer.com/content/pdf/10.1186/s12909-022-03324-8.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=YT2-N_J7dToJ",
+              "cited_by": {
+                "total": 92,
+                "link": "https://scholar.google.com/scholar?cites=4212409306722483553&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "4212409306722483553",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=4212409306722483553&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:YT2-N_J7dToJ:scholar.google.com/&scioq=spaced+repetition+effect+long-term+retention&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AYT2-N_J7dToJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cluster=4212409306722483553&hl=en&as_sdt=0,5&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "4212409306722483553",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&cluster=4212409306722483553&engine=google_scholar&hl=en"
+              }
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=spaced+repetition+effect+long-term+retention&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

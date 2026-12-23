@@ -1,0 +1,560 @@
+{
+  "format_version": 1,
+  "id": "remote_work_followups",
+  "turns": [
+    "What does research say about remote work and employee productivity?",
+    "What about its effect on mental health?",
+    "Of all the papers you found so far, which one should I read first, and why?"
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "remote work employee productivity",
+        "as_ylo": 2022,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "The impact of work-from-home on employee performance and productivity: a systematic review",
+            "result_id": "XWguXEXEOuYJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2071-1050/15/5/4529",
+            "snippet": "… Academic research on the impacts on productivity due to … -19, and employee productivity will deepen the understanding … the remote-work paradigm affected employee productivity and …",
+            "publication_info": {
+              "summary": "G Anakpo, Z Nqwayibana, S Mishi - Sustainability, 2023 - mdpi.com",
+              "authors": [
+                {
+                  "name": "G Anakpo",
+                  "link": "https://scholar.google.com/citations?user=T70TNDMAAAAJ&hl=en&oi=sra",
+                  "author_id": "T70TNDMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=T70TNDMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Nqwayibana"
+                },
+                {
+                  "name": "S Mishi",
+                  "link": "https://scholar.google.com/citations?user=8-j1jDAAAAAJ&hl=en&oi=sra",
+                  "author_id": "8-j1jDAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=8-j1jDAAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2071-1050/15/5/4529"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=XWguXEXEOuYJ",
+              "html_version": "https://www.mdpi.com/2071-1050/15/5/4529",
+              "cited_by": {
+                "total": 263,
+                "link": "https://scholar.google.com/scholar?cites=16589787979550976093&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "16589787979550976093",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=16589787979550976093&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:XWguXEXEOuYJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AXWguXEXEOuYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=16589787979550976093&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "16589787979550976093",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=16589787979550976093&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:XWguXEXEOuYJ:scholar.google.com/+remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 2,
+            "title": "Remote work, employee productivity and innovation: the moderating roles of knowledge sharing and digital business intensity",
+            "result_id": "f5zC7bkXyCYJ",
+            "link": "https://www.emerald.com/jkm/article/28/6/1793/1228770",
+            "snippet": "… effects of remote work on employee productivity and innovation … a random sample of 231 remote workers across the USA. … between remote work and employee productivity. In addition, …",
+            "publication_info": {
+              "summary": "JK Nwankpa, YF Roumani - Journal of Knowledge Management, 2024 - emerald.com",
+              "authors": [
+                {
+                  "name": "JK Nwankpa",
+                  "link": "https://scholar.google.com/citations?user=ITS9Jk4AAAAJ&hl=en&oi=sra",
+                  "author_id": "ITS9Jk4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ITS9Jk4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "YF Roumani",
+                  "link": "https://scholar.google.com/citations?user=eV6E56kAAAAJ&hl=en&oi=sra",
+                  "author_id": "eV6E56kAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=eV6E56kAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=f5zC7bkXyCYJ",
+              "cited_by": {
+                "total": 84,
+                "link": "https://scholar.google.com/scholar?cites=2794509656108735615&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "2794509656108735615",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=2794509656108735615&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:f5zC7bkXyCYJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3Af5zC7bkXyCYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=2794509656108735615&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "2794509656108735615",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=2794509656108735615&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "The impact of remote work on employee productivity and well-being: A comparative study of pre-and post-COVID-19 era",
+            "result_id": "4mP5aOnstCsJ",
+            "type": "Pdf",
+            "link": "https://assets-eu.researchsquare.com/files/rs-2926406/v1/0f2c391c-6d81-483c-86e7-1f29e8e106fc.pdf",
+            "snippet": "… remote work during the COVID-19 pandemic has prompted concerns. This study compares employee productivity … era in order to assess the effects of remote work on workers. A mixed-…",
+            "publication_info": {
+              "summary": "JS Sivaprakash, M Venkatesh - 2023 - assets-eu.researchsquare.com",
+              "authors": [
+                {
+                  "name": "JS Sivaprakash"
+                },
+                {
+                  "name": "M Venkatesh"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchsquare.com",
+                "file_format": "PDF",
+                "link": "https://assets-eu.researchsquare.com/files/rs-2926406/v1/0f2c391c-6d81-483c-86e7-1f29e8e106fc.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=4mP5aOnstCsJ",
+              "cited_by": {
+                "total": 20,
+                "link": "https://scholar.google.com/scholar?cites=3149402526671528930&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "3149402526671528930",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=3149402526671528930&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:4mP5aOnstCsJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3A4mP5aOnstCsJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cluster=3149402526671528930&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "3149402526671528930",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=3149402526671528930&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:4mP5aOnstCsJ:scholar.google.com/+remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 4,
+            "title": "The mediating role of technological support in enhancing employee productivity and job satisfaction through remote work policies in Indonesia",
+            "result_id": "ib4zhGPPspUJ",
+            "link": "https://journal.umy.ac.id/index.php/mb/article/view/23050",
+            "snippet": "… accelerated the adoption of remote work globally, including … impact of remote work policies on employee productivity and … remote work positively influences both employee productivity …",
+            "publication_info": {
+              "summary": "AA Alam, ER Dewi - Jurnal Manajemen Bisnis, 2024 - journal.umy.ac.id",
+              "authors": [
+                {
+                  "name": "AA Alam",
+                  "link": "https://scholar.google.com/citations?user=odo2lagAAAAJ&hl=en&oi=sra",
+                  "author_id": "odo2lagAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=odo2lagAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "ER Dewi",
+                  "link": "https://scholar.google.com/citations?user=M7PeZVoAAAAJ&hl=en&oi=sra",
+                  "author_id": "M7PeZVoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=M7PeZVoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "umy.ac.id",
+                "file_format": "PDF",
+                "link": "https://journal.umy.ac.id/index.php/mb/article/download/23050/9570"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ib4zhGPPspUJ",
+              "cited_by": {
+                "total": 22,
+                "link": "https://scholar.google.com/scholar?cites=10786912083832454793&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "10786912083832454793",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=10786912083832454793&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ib4zhGPPspUJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3Aib4zhGPPspUJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cluster=10786912083832454793&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "10786912083832454793",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=10786912083832454793&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:ib4zhGPPspUJ:scholar.google.com/+remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 5,
+            "title": "Guest editorial: Work from home (WFH), employee productivity and wellbeing: lessons from COVID-19 and future implications",
+            "result_id": "2AQ8MvU0olgJ",
+            "link": "https://www.emerald.com/itp/article/36/5/1757/183848",
+            "snippet": "… effective remote work practices can improve productivity, especially when managers trust … into the complexities of employee work performance in remote working settings. Danilova, …",
+            "publication_info": {
+              "summary": "G Saridakis, Y Georgellis, V Benson… - … Technology & People, 2023 - emerald.com",
+              "authors": [
+                {
+                  "name": "G Saridakis"
+                },
+                {
+                  "name": "Y Georgellis",
+                  "link": "https://scholar.google.com/citations?user=TFhjhlMAAAAJ&hl=en&oi=sra",
+                  "author_id": "TFhjhlMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=TFhjhlMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "V Benson",
+                  "link": "https://scholar.google.com/citations?user=u-GRuaMAAAAJ&hl=en&oi=sra",
+                  "author_id": "u-GRuaMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=u-GRuaMAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "emerald.com",
+                "file_format": "PDF",
+                "link": "https://www.emerald.com/itp/article-pdf/36/5/1757/1258013/itp-08-2023-993.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=2AQ8MvU0olgJ",
+              "cited_by": {
+                "total": 24,
+                "link": "https://scholar.google.com/scholar?cites=6386725449279210712&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "6386725449279210712",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=6386725449279210712&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:2AQ8MvU0olgJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3A2AQ8MvU0olgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=6386725449279210712&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "6386725449279210712",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=6386725449279210712&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Remote work, employee mix, and performance",
+            "result_id": "Z2OH5z6SCE0J",
+            "link": "https://www.nber.org/papers/w33851",
+            "snippet": "… fully remote work at a large call center in Turkey, highlighting three findings. First, fully remote work … The one difference we do see is that remote work increased the productivity more for …",
+            "publication_info": {
+              "summary": "CG Aksoy, N Bloom, SJ Davis, V Marino, C Ozguzel - 2025 - nber.org",
+              "authors": [
+                {
+                  "name": "CG Aksoy",
+                  "link": "https://scholar.google.com/citations?user=-kgpT3YAAAAJ&hl=en&oi=sra",
+                  "author_id": "-kgpT3YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=-kgpT3YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "N Bloom",
+                  "link": "https://scholar.google.com/citations?user=fJy1tloAAAAJ&hl=en&oi=sra",
+                  "author_id": "fJy1tloAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=fJy1tloAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "SJ Davis",
+                  "link": "https://scholar.google.com/citations?user=S7bkdggAAAAJ&hl=en&oi=sra",
+                  "author_id": "S7bkdggAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=S7bkdggAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "V Marino"
+                },
+                {
+                  "name": "C Ozguzel",
+                  "link": "https://scholar.google.com/citations?user=ngWYNLkAAAAJ&hl=en&oi=sra",
+                  "author_id": "ngWYNLkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ngWYNLkAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "nber.org",
+                "file_format": "PDF",
+                "link": "https://www.nber.org/system/files/working_papers/w33851/w33851.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Z2OH5z6SCE0J",
+              "cited_by": {
+                "total": 31,
+                "link": "https://scholar.google.com/scholar?cites=5550847339604173671&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "5550847339604173671",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=5550847339604173671&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Z2OH5z6SCE0J:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AZ2OH5z6SCE0J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 21,
+                "link": "https://scholar.google.com/scholar?cluster=5550847339604173671&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "5550847339604173671",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=5550847339604173671&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "The rise of remote work evidence on productivity and preferences from firm and worker surveys",
+            "result_id": "GmOgjcWjv_UJ",
+            "link": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jems.12616",
+            "snippet": "… be more optimistic about remote work productivity than employers in … did report lower productivity under remote work, yet our … of employee‐perceived relative productivity of remote …",
+            "publication_info": {
+              "summary": "A Bartik, Z Cullen, E Glaeser, M Luca… - Journal of economics …, 2025 - Wiley Online Library",
+              "authors": [
+                {
+                  "name": "A Bartik",
+                  "link": "https://scholar.google.com/citations?user=aAKRF1YAAAAJ&hl=en&oi=sra",
+                  "author_id": "aAKRF1YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=aAKRF1YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Cullen",
+                  "link": "https://scholar.google.com/citations?user=Be35w_QAAAAJ&hl=en&oi=sra",
+                  "author_id": "Be35w_QAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Be35w_QAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "E Glaeser",
+                  "link": "https://scholar.google.com/citations?user=TIfa3okAAAAJ&hl=en&oi=sra",
+                  "author_id": "TIfa3okAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=TIfa3okAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Luca",
+                  "link": "https://scholar.google.com/citations?user=ScFGLv0AAAAJ&hl=en&oi=sra",
+                  "author_id": "ScFGLv0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ScFGLv0AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "ssrn.com",
+                "file_format": "PDF",
+                "link": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3634983"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=GmOgjcWjv_UJ",
+              "cited_by": {
+                "total": 49,
+                "link": "https://scholar.google.com/scholar?cites=17708052328724063002&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "17708052328724063002",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=17708052328724063002&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:GmOgjcWjv_UJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AGmOgjcWjv_UJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cluster=17708052328724063002&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "17708052328724063002",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=17708052328724063002&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "Investigating the impact of remote working on employee productivity and work-life balance: a study on the business consultancy industry in Dubai, UAE",
+            "result_id": "uL7kwvamKgEJ",
+            "type": "Pdf",
+            "link": "https://kkgpublications.com/wp-content/uploads/2022/07/ijbas.8.10002-2.pdf",
+            "snippet": "… remote working brings several challenges and benefits to workers. People who practiced remote working … to examine remote working and its impact on the productivity and work-life bal…",
+            "publication_info": {
+              "summary": "MS Rañeses, N un Nisa, ES Bacason… - International journal of …, 2022 - kkgpublications.com",
+              "authors": [
+                {
+                  "name": "MS Rañeses"
+                },
+                {
+                  "name": "N un Nisa",
+                  "link": "https://scholar.google.com/citations?user=HkRapDIAAAAJ&hl=en&oi=sra",
+                  "author_id": "HkRapDIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=HkRapDIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "ES Bacason"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "kkgpublications.com",
+                "file_format": "PDF",
+                "link": "https://kkgpublications.com/wp-content/uploads/2022/07/ijbas.8.10002-2.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=uL7kwvamKgEJ",
+              "cited_by": {
+                "total": 51,
+                "link": "https://scholar.google.com/scholar?cites=84063121821712056&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "84063121821712056",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=84063121821712056&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:uL7kwvamKgEJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AuL7kwvamKgEJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=84063121821712056&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "84063121821712056",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=84063121821712056&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:uL7kwvamKgEJ:scholar.google.com/+remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 9,
+            "title": "The importance of trust in cultivating employee loyalty and productivity in a remote work environment",
+            "result_id": "FzmrfV5oJFkJ",
+            "link": "https://dialnet.unirioja.es/servlet/articulo?codigo=8994341",
+            "snippet": "… is essential for a pleasant work environment, especially when working remotely. Remote working has several benefits, including increased productivity, improved work-life balance, and …",
+            "publication_info": {
+              "summary": "R Harjanto, F Suhariadi, P Yulianti… - … Business Review: Int …, 2023 - dialnet.unirioja.es",
+              "authors": [
+                {
+                  "name": "R Harjanto",
+                  "link": "https://scholar.google.com/citations?user=wpNn5zAAAAAJ&hl=en&oi=sra",
+                  "author_id": "wpNn5zAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=wpNn5zAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Suhariadi",
+                  "link": "https://scholar.google.com/citations?user=2Lo_aH0AAAAJ&hl=en&oi=sra",
+                  "author_id": "2Lo_aH0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=2Lo_aH0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "P Yulianti",
+                  "link": "https://scholar.google.com/citations?user=FuEoxbsAAAAJ&hl=en&oi=sra",
+                  "author_id": "FuEoxbsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=FuEoxbsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "unirioja.es",
+                "file_format": "PDF",
+                "link": "https://dialnet.unirioja.es/descarga/articulo/8994341.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=FzmrfV5oJFkJ",
+              "cited_by": {
+                "total": 35,
+                "link": "https://scholar.google.com/scholar?cites=6423373723581757719&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "6423373723581757719",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=6423373723581757719&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:FzmrfV5oJFkJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AFzmrfV5oJFkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=6423373723581757719&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "6423373723581757719",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=6423373723581757719&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:FzmrfV5oJFkJ:scholar.google.com/+remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026"
+            }
+          },
+          {
+            "position": 10,
+            "title": "The impact of remote working on employee productivity during COVID-19 in the UAE: the moderating role of job level",
+            "result_id": "gmrW-fXg3UAJ",
+            "link": "https://www.emerald.com/jbsed/article/3/4/339/189873",
+            "snippet": "… The purpose of this study is to answer the central research question of whether remote working affects employee productivity during the pandemic in the United Arab Emirates. Although …",
+            "publication_info": {
+              "summary": "DM Kurdy, HAN Al-Malkawi, S Rizwan - Journal of Business and …, 2023 - emerald.com",
+              "authors": [
+                {
+                  "name": "DM Kurdy"
+                },
+                {
+                  "name": "HAN Al-Malkawi",
+                  "link": "https://scholar.google.com/citations?user=QWU5lVoAAAAJ&hl=en&oi=sra",
+                  "author_id": "QWU5lVoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=QWU5lVoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Rizwan",
+                  "link": "https://scholar.google.com/citations?user=50wqyaUAAAAJ&hl=en&oi=sra",
+                  "author_id": "50wqyaUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=50wqyaUAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "emerald.com",
+                "file_format": "PDF",
+                "link": "https://www.emerald.com/jbsed/article-pdf/3/4/339/1339380/jbsed-09-2022-0104.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=gmrW-fXg3UAJ",
+              "cited_by": {
+                "total": 90,
+                "link": "https://scholar.google.com/scholar?cites=4674139335343630978&as_sdt=5,34&sciodt=0,34&hl=en",
+                "cites_id": "4674139335343630978",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C34&cites=4674139335343630978&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:gmrW-fXg3UAJ:scholar.google.com/&scioq=remote+work+employee+productivity&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=related%3AgmrW-fXg3UAJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=4674139335343630978&hl=en&as_sdt=0,34&as_ylo=2022&as_yhi=2026",
+                "cluster_id": "4674139335343630978",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&cluster=4674139335343630978&engine=google_scholar&hl=en"
+              }
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C34&as_yhi=2026&as_ylo=2022&engine=google_scholar&hl=en&q=remote+work+employee+productivity&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

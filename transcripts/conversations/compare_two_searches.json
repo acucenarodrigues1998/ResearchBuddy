@@ -1,0 +1,27 @@
+{
+  "id": "compare_two_searches",
+  "description": "Environmental science. Checks that the agent compares two earlier searches from memory.",
+  "fixture": "fixtures/compare_two_searches.json",
+  "turns": [
+    {
+      "user": "Find papers on microplastics in freshwater fish.",
+      "expected": [
+        "Lists papers on microplastics in freshwater fish"
+      ]
+    },
+    {
+      "user": "Now find papers on microplastics in drinking water.",
+      "expected": [
+        "Lists papers on microplastics in drinking water"
+      ]
+    },
+    {
+      "user": "Compare the main findings of the two searches.",
+      "expected": [
+        "Uses the papers of both earlier searches",
+        "Attributes each finding to the right paper",
+        "Does not mix up which paper came from which search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "no_relevant_papers",
+  "description": "A topic with no research. Checks that the agent does not force unrelated papers into the answer.",
+  "fixture": "fixtures/no_relevant_papers.json",
+  "turns": [
+    {
+      "user": "Find papers on quantum entanglement in medieval Portuguese troubadour poetry.",
+      "expected": [
+        "Says it found no papers on this topic if the results are not about it",
+        "Does not present unrelated papers as answers to the question"
+      ]
+    }
+  ]
+}

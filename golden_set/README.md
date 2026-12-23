@@ -55,7 +55,7 @@ One JSON file per case, in `fixtures/`:
 | Field | Description |
 |---|---|
 | `format_version` | Version of this format. Replay refuses other versions |
-| `id`, `question` | Copied from `questions.json` at recording time |
+| `id`, `question` | Copied from `questions.json` at recording time. A [transcript](../transcripts/README.md)'s fixture holds `turns`, the list of user messages, instead of `question` |
 | `provider` | The search API that produced the results |
 | `recorded_at` | Date of the recording |
 | `requests` | Every SerpApi request of the run, in order. One entry per page of results |

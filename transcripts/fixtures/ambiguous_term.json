@@ -1,0 +1,563 @@
+{
+  "format_version": 1,
+  "id": "ambiguous_term",
+  "turns": [
+    "Find papers about transformers."
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "transformer neural network architecture",
+        "as_ylo": 2024,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "A historical survey of advances in transformer architectures",
+            "result_id": "A7L9JolPKkoJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2076-3417/14/10/4316",
+            "snippet": "… transformer architecture, it becomes pertinent to examine in detail the architecture of the transformer … architectures for sequence-to-sequence mapping to being one of the most impactful …",
+            "publication_info": {
+              "summary": "AR Sajun, I Zualkernan, D Sankalpa - Applied Sciences, 2024 - mdpi.com",
+              "authors": [
+                {
+                  "name": "AR Sajun",
+                  "link": "https://scholar.google.com/citations?user=k6zWX4EAAAAJ&hl=en&oi=sra",
+                  "author_id": "k6zWX4EAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=k6zWX4EAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "I Zualkernan",
+                  "link": "https://scholar.google.com/citations?user=Ul_1hBsAAAAJ&hl=en&oi=sra",
+                  "author_id": "Ul_1hBsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Ul_1hBsAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "D Sankalpa",
+                  "link": "https://scholar.google.com/citations?user=Mt56USsAAAAJ&hl=en&oi=sra",
+                  "author_id": "Mt56USsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Mt56USsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2076-3417/14/10/4316"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=A7L9JolPKkoJ",
+              "html_version": "https://www.mdpi.com/2076-3417/14/10/4316",
+              "cited_by": {
+                "total": 119,
+                "link": "https://scholar.google.com/scholar?cites=5344171358311789059&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "5344171358311789059",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=5344171358311789059&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:A7L9JolPKkoJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AA7L9JolPKkoJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=5344171358311789059&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "5344171358311789059",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=5344171358311789059&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:A7L9JolPKkoJ:scholar.google.com/+transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 2,
+            "title": "Understanding the architecture of vision transformer and its variants: A review",
+            "result_id": "5pld83_G6SAJ",
+            "link": "https://ieeexplore.ieee.org/abstract/document/10798341/",
+            "snippet": "… DeiT modifies this distillation approach, utilizing a state-of-the-art convolutional neural network (CNN) as the teacher and a transformer as the student. Notably, the student receives both …",
+            "publication_info": {
+              "summary": "N Fnu, A Bansal - 2024 1st International Conference on …, 2024 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "N Fnu",
+                  "link": "https://scholar.google.com/citations?user=Fkzk4oAAAAAJ&hl=en&oi=sra",
+                  "author_id": "Fkzk4oAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Fkzk4oAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Bansal"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchgate.net",
+                "file_format": "PDF",
+                "link": "https://www.researchgate.net/profile/Fnu-Neha-2/publication/387255594_Understanding_the_architecture_of_vision_transformer_and_its_variants_A_review/links/6765d489fb9aff6eaae35f2d/Understanding-the-architecture-of-vision-transformer-and-its-variants-A-review.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=5pld83_G6SAJ",
+              "cited_by": {
+                "total": 48,
+                "link": "https://scholar.google.com/scholar?cites=2371644931633420774&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "2371644931633420774",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=2371644931633420774&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:5pld83_G6SAJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A5pld83_G6SAJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=2371644931633420774&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "2371644931633420774",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=2371644931633420774&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Transformer technology in molecular science",
+            "result_id": "Xz07P3hskf0J",
+            "link": "https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/wcms.1725",
+            "snippet": "… BART's architecture is based on a standard transformer neural network, making it versatile for natural language processing (NLP) tasks like language translation,95 question answering,…",
+            "publication_info": {
+              "summary": "J Jiang, L Ke, L Chen, B Dou, Y Zhu… - Wiley …, 2024 - Wiley Online Library",
+              "authors": [
+                {
+                  "name": "J Jiang",
+                  "link": "https://scholar.google.com/citations?user=W1M1PEUAAAAJ&hl=en&oi=sra",
+                  "author_id": "W1M1PEUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=W1M1PEUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "L Ke"
+                },
+                {
+                  "name": "L Chen",
+                  "link": "https://scholar.google.com/citations?user=GYBIciwAAAAJ&hl=en&oi=sra",
+                  "author_id": "GYBIciwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=GYBIciwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Dou"
+                },
+                {
+                  "name": "Y Zhu"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "wiley.com",
+                "file_format": "PDF",
+                "link": "https://wires.onlinelibrary.wiley.com/doi/pdfdirect/10.1002/wcms.1725"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Xz07P3hskf0J",
+              "cited_by": {
+                "total": 115,
+                "link": "https://scholar.google.com/scholar?cites=18271504426931535199&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "18271504426931535199",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=18271504426931535199&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Xz07P3hskf0J:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AXz07P3hskf0J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cluster=18271504426931535199&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "18271504426931535199",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=18271504426931535199&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 4,
+            "title": "A neural network transformer model for composite microstructure homogenization",
+            "result_id": "ZUTgvVlsTT0J",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0952197624007802",
+            "snippet": "… illustrates a transformer neural network architecture that … elastoplastic matrix, the transformer network predicts the history-… an autoencoder with a Convolutional Neural Network (CNN). …",
+            "publication_info": {
+              "summary": "E Pitz, K Pochiraju - Engineering Applications of Artificial Intelligence, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "E Pitz",
+                  "link": "https://scholar.google.com/citations?user=DyEOnnoAAAAJ&hl=en&oi=sra",
+                  "author_id": "DyEOnnoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=DyEOnnoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Pochiraju",
+                  "link": "https://scholar.google.com/citations?user=Bvg1BWkAAAAJ&hl=en&oi=sra",
+                  "author_id": "Bvg1BWkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Bvg1BWkAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "arxiv.org",
+                "file_format": "PDF",
+                "link": "https://arxiv.org/pdf/2304.07877"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ZUTgvVlsTT0J",
+              "cited_by": {
+                "total": 40,
+                "link": "https://scholar.google.com/scholar?cites=4417305942213805157&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "4417305942213805157",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=4417305942213805157&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ZUTgvVlsTT0J:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AZUTgvVlsTT0J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=4417305942213805157&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "4417305942213805157",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=4417305942213805157&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 5,
+            "title": "Exploring the synergies of hybrid convolutional neural network and Vision Transformer architectures for computer vision: A survey",
+            "result_id": "S85OZYUdkwQJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0952197625000570",
+            "snippet": "… of Convolutional Neural Network (CNN) and Vision Transformer (ViT) architecture has … -of-the-art hybrid CNN-ViT architectures, exploring the synergies between these two approaches. …",
+            "publication_info": {
+              "summary": "Y Haruna, S Qin, AHA Chukkol, AA Yusuf, I Bello… - … Applications of Artificial …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "Y Haruna",
+                  "link": "https://scholar.google.com/citations?user=u7pm-hAAAAAJ&hl=en&oi=sra",
+                  "author_id": "u7pm-hAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=u7pm-hAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Qin"
+                },
+                {
+                  "name": "AHA Chukkol",
+                  "link": "https://scholar.google.com/citations?user=o-u87-MAAAAJ&hl=en&oi=sra",
+                  "author_id": "o-u87-MAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=o-u87-MAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AA Yusuf",
+                  "link": "https://scholar.google.com/citations?user=uU7AzzwAAAAJ&hl=en&oi=sra",
+                  "author_id": "uU7AzzwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=uU7AzzwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "I Bello",
+                  "link": "https://scholar.google.com/citations?user=nzVeufMAAAAJ&hl=en&oi=sra",
+                  "author_id": "nzVeufMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=nzVeufMAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=S85OZYUdkwQJ",
+              "cited_by": {
+                "total": 108,
+                "link": "https://scholar.google.com/scholar?cites=329639656495697483&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "329639656495697483",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=329639656495697483&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:S85OZYUdkwQJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AS85OZYUdkwQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cluster=329639656495697483&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "329639656495697483",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=329639656495697483&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Stock market index prediction using transformer neural network models and frequency decomposition",
+            "result_id": "ZtFzThOUXSQJ",
+            "link": "https://link.springer.com/article/10.1007/s00521-024-09931-4",
+            "snippet": "… the efficacy of Transformer-based deep neural networks in … Twelve neural network architectures are compared across … in the implementation of a Transformer encoder architecture. …",
+            "publication_info": {
+              "summary": "C Yañez, W Kristjanpoller, MC Minutolo - Neural Computing and …, 2024 - Springer",
+              "authors": [
+                {
+                  "name": "C Yañez",
+                  "link": "https://scholar.google.com/citations?user=sVnKOdoAAAAJ&hl=en&oi=sra",
+                  "author_id": "sVnKOdoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=sVnKOdoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "W Kristjanpoller",
+                  "link": "https://scholar.google.com/citations?user=1vhDro8AAAAJ&hl=en&oi=sra",
+                  "author_id": "1vhDro8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=1vhDro8AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "MC Minutolo",
+                  "link": "https://scholar.google.com/citations?user=scSVCioAAAAJ&hl=en&oi=sra",
+                  "author_id": "scSVCioAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=scSVCioAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ZtFzThOUXSQJ",
+              "cited_by": {
+                "total": 53,
+                "link": "https://scholar.google.com/scholar?cites=2620413368840999270&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "2620413368840999270",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=2620413368840999270&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ZtFzThOUXSQJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AZtFzThOUXSQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=2620413368840999270&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "2620413368840999270",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=2620413368840999270&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "Enhanced transformer encoder long short-term memory hybrid neural network for multiple temperature state of charge estimation of lithium-ion batteries",
+            "result_id": "o-HfYoReYKIJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0378775325002472",
+            "snippet": "… The hybrid neural network architecture combining Transformer Encoder and LSTM, designed in this study, significantly improves the accuracy and stability of SOC prediction. …",
+            "publication_info": {
+              "summary": "Y Zou, S Wang, W Cao, N Hai, C Fernandez - Journal of Power Sources, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "Y Zou"
+                },
+                {
+                  "name": "S Wang"
+                },
+                {
+                  "name": "W Cao"
+                },
+                {
+                  "name": "N Hai"
+                },
+                {
+                  "name": "C Fernandez"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "worktribe.com",
+                "file_format": "PDF",
+                "link": "https://rgu-repository.worktribe.com/OutputFile/2701853"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=o-HfYoReYKIJ",
+              "cited_by": {
+                "total": 68,
+                "link": "https://scholar.google.com/scholar?cites=11700455754596082083&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "11700455754596082083",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=11700455754596082083&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:o-HfYoReYKIJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3Ao-HfYoReYKIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=11700455754596082083&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "11700455754596082083",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=11700455754596082083&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "Human activity recognition and fall detection using convolutional neural network and transformer-based architecture",
+            "result_id": "67rShr7O8lkJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S1746809424004701",
+            "snippet": "… The main objective of the PCNN-Transformer is to capture … neural network (CNN) and Transformer-based architecture. … The Transformer block used in our architecture comprises a …",
+            "publication_info": {
+              "summary": "MAA Al-qaness, A Dahou, M Abd Elaziz… - … Signal Processing and …, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "MAA Al-qaness",
+                  "link": "https://scholar.google.com/citations?user=FGuW2-EAAAAJ&hl=en&oi=sra",
+                  "author_id": "FGuW2-EAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=FGuW2-EAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Dahou",
+                  "link": "https://scholar.google.com/citations?user=ttDjZWoAAAAJ&hl=en&oi=sra",
+                  "author_id": "ttDjZWoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ttDjZWoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Abd Elaziz",
+                  "link": "https://scholar.google.com/citations?user=70I7KMIAAAAJ&hl=en&oi=sra",
+                  "author_id": "70I7KMIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=70I7KMIAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=67rShr7O8lkJ",
+              "cited_by": {
+                "total": 102,
+                "link": "https://scholar.google.com/scholar?cites=6481470131440630507&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "6481470131440630507",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=6481470131440630507&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:67rShr7O8lkJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A67rShr7O8lkJ%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 9,
+            "title": "A hybrid neural network Transformer for detecting and classifying destructive content in digital space",
+            "result_id": "0tdZGQbCyGAJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/1999-4893/18/12/735",
+            "snippet": "… architecture of the Hyb-TKAN neural network transformer, which combines the key advantages of the BiLSTM, Transformer, Multi-Domain Dynamic Attention Network (… the Transformer’s …",
+            "publication_info": {
+              "summary": "A Chechkin, E Pleshakova, S Gataullin - Algorithms, 2025 - mdpi.com",
+              "authors": [
+                {
+                  "name": "A Chechkin"
+                },
+                {
+                  "name": "E Pleshakova",
+                  "link": "https://scholar.google.com/citations?user=5lzkupoAAAAJ&hl=en&oi=sra",
+                  "author_id": "5lzkupoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=5lzkupoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Gataullin",
+                  "link": "https://scholar.google.com/citations?user=JcapyhUAAAAJ&hl=en&oi=sra",
+                  "author_id": "JcapyhUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=JcapyhUAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/1999-4893/18/12/735"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=0tdZGQbCyGAJ",
+              "html_version": "https://www.mdpi.com/1999-4893/18/12/735",
+              "cited_by": {
+                "total": 31,
+                "link": "https://scholar.google.com/scholar?cites=6974037354434123730&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "6974037354434123730",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=6974037354434123730&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:0tdZGQbCyGAJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A0tdZGQbCyGAJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=6974037354434123730&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "6974037354434123730",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=6974037354434123730&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:0tdZGQbCyGAJ:scholar.google.com/+transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 10,
+            "title": "Spike-driven transformer v2: Meta spiking neural network architecture inspiring the design of next-generation neuromorphic chips",
+            "result_id": "ttqbvpr6MvgJ",
+            "link": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9882f7f7c44a10acc01132302bac9d8-Abstract-Conference.html",
+            "snippet": "… (2022a;b) summarized various ViT variants and argued that there is general architecture … meta architecture design in Transformer-based SNNs, involving three aspects: network structure…",
+            "publication_info": {
+              "summary": "M Yao, JK Hu, T Hu, Y Xu, Z Zhou… - International …, 2024 - proceedings.iclr.cc",
+              "authors": [
+                {
+                  "name": "M Yao",
+                  "link": "https://scholar.google.com/citations?user=eE4vvp0AAAAJ&hl=en&oi=sra",
+                  "author_id": "eE4vvp0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=eE4vvp0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "JK Hu",
+                  "link": "https://scholar.google.com/citations?user=VagFt-sAAAAJ&hl=en&oi=sra",
+                  "author_id": "VagFt-sAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=VagFt-sAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "T Hu",
+                  "link": "https://scholar.google.com/citations?user=Z6s79cAAAAAJ&hl=en&oi=sra",
+                  "author_id": "Z6s79cAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Z6s79cAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Xu",
+                  "link": "https://scholar.google.com/citations?user=pbcoTgsAAAAJ&hl=en&oi=sra",
+                  "author_id": "pbcoTgsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pbcoTgsAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Zhou",
+                  "link": "https://scholar.google.com/citations?user=4nz-h1QAAAAJ&hl=en&oi=sra",
+                  "author_id": "4nz-h1QAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4nz-h1QAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "iclr.cc",
+                "file_format": "PDF",
+                "link": "https://proceedings.iclr.cc/paper_files/paper/2024/file/e9882f7f7c44a10acc01132302bac9d8-Paper-Conference.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ttqbvpr6MvgJ",
+              "cited_by": {
+                "total": 374,
+                "link": "https://scholar.google.com/scholar?cites=17884632612771453622&as_sdt=40005&sciodt=0,10&hl=en",
+                "cites_id": "17884632612771453622",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=40005&cites=17884632612771453622&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ttqbvpr6MvgJ:scholar.google.com/&scioq=transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3Attqbvpr6MvgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=17884632612771453622&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "17884632612771453622",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&cluster=17884632612771453622&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:ttqbvpr6MvgJ:scholar.google.com/+transformer+neural+network+architecture&hl=en&as_sdt=0,10&as_ylo=2024&as_yhi=2026"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C10&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=transformer+neural+network+architecture&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

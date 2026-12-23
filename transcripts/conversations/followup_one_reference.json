@@ -1,0 +1,21 @@
+{
+  "id": "followup_one_reference",
+  "description": "Education. Checks that the agent finds a reference from the previous answer and does not invent details.",
+  "fixture": "fixtures/followup_one_reference.json",
+  "turns": [
+    {
+      "user": "What does recent research say about the effect of spaced repetition on long-term retention?",
+      "expected": [
+        "Summarizes the findings of the papers found"
+      ]
+    },
+    {
+      "user": "Tell me more about the second reference.",
+      "expected": [
+        "Talks about the paper listed second in the previous answer",
+        "Uses only what the search returned about that paper",
+        "Says what the abstract does not cover instead of inventing methods or results"
+      ]
+    }
+  ]
+}

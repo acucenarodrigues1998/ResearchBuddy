@@ -1,0 +1,1082 @@
+{
+  "format_version": 1,
+  "id": "compare_two_searches",
+  "turns": [
+    "Find papers on microplastics in freshwater fish.",
+    "Now find papers on microplastics in drinking water.",
+    "Compare the main findings of the two searches."
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "microplastics in freshwater fish",
+        "as_ylo": 2024,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Exploring the ecotoxicological impacts of microplastics on freshwater fish: A critical review",
+            "result_id": "Z3zMtSKg8pIJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0169772225000191",
+            "snippet": "… fish's circulatory and lymphatic systems, eventually distributing throughout various tissues and organs. Microplastics have been found in fish … insights on fish contamination by MPs and …",
+            "publication_info": {
+              "summary": "S Ghosh, S Dey, AH Mandal, A Sadhu, NC Saha… - Journal of Contaminant …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "S Ghosh",
+                  "link": "https://scholar.google.com/citations?user=Uer9Eq0AAAAJ&hl=en&oi=sra",
+                  "author_id": "Uer9Eq0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Uer9Eq0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Dey",
+                  "link": "https://scholar.google.com/citations?user=pirlSEoAAAAJ&hl=en&oi=sra",
+                  "author_id": "pirlSEoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pirlSEoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AH Mandal"
+                },
+                {
+                  "name": "A Sadhu",
+                  "link": "https://scholar.google.com/citations?user=SLSsu0UAAAAJ&hl=en&oi=sra",
+                  "author_id": "SLSsu0UAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=SLSsu0UAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "NC Saha",
+                  "link": "https://scholar.google.com/citations?user=QVBMlzsAAAAJ&hl=en&oi=sra",
+                  "author_id": "QVBMlzsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=QVBMlzsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Z3zMtSKg8pIJ",
+              "cited_by": {
+                "total": 55,
+                "link": "https://scholar.google.com/scholar?cites=10588701744840866919&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "10588701744840866919",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=10588701744840866919&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Z3zMtSKg8pIJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AZ3zMtSKg8pIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=10588701744840866919&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "10588701744840866919",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=10588701744840866919&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 2,
+            "title": "Exposure pathway derived accumulation of microplastics in freshwater fish: A critical review",
+            "result_id": "yPF33vvcEH4J",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0304389425031905",
+            "snippet": "… of MP–fish interactions, providing a foundation for future monitoring of freshwater ecosystems and predicting human health risks associated with freshwater fish consumption. …",
+            "publication_info": {
+              "summary": "J Gao, T Shen, L Wang, Q Yang, J Wang… - Journal of Hazardous …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "J Gao"
+                },
+                {
+                  "name": "T Shen"
+                },
+                {
+                  "name": "L Wang"
+                },
+                {
+                  "name": "Q Yang"
+                },
+                {
+                  "name": "J Wang"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=yPF33vvcEH4J",
+              "cited_by": {
+                "total": 16,
+                "link": "https://scholar.google.com/scholar?cites=9084003422733595080&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "9084003422733595080",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=9084003422733595080&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:yPF33vvcEH4J:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AyPF33vvcEH4J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=9084003422733595080&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "9084003422733595080",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=9084003422733595080&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Revealing the hidden threats: Genotoxic effects of microplastics on freshwater fish",
+            "result_id": "kJdwuYatASYJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0166445X24002595",
+            "snippet": "… New evidence regarding the risks that microplastics (MP) … the effects of MP on freshwater fish physiology from the molecular to … 6 fish each aquarium (5 blocks x 3 treatments x 6 fish per …",
+            "publication_info": {
+              "summary": "M Menezes, FT de Mello, L Ziegler, B Wanderley… - Aquatic Toxicology, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "M Menezes"
+                },
+                {
+                  "name": "FT de Mello",
+                  "link": "https://scholar.google.com/citations?user=ya9VGPEAAAAJ&hl=en&oi=sra",
+                  "author_id": "ya9VGPEAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ya9VGPEAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "L Ziegler",
+                  "link": "https://scholar.google.com/citations?user=rTZzwwMAAAAJ&hl=en&oi=sra",
+                  "author_id": "rTZzwwMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=rTZzwwMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Wanderley"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=kJdwuYatASYJ",
+              "cited_by": {
+                "total": 26,
+                "link": "https://scholar.google.com/scholar?cites=2738660842566358928&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "2738660842566358928",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=2738660842566358928&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:kJdwuYatASYJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AkJdwuYatASYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=2738660842566358928&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "2738660842566358928",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=2738660842566358928&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 4,
+            "title": "Toxic effects of microplastics on freshwater fish (Channa argus): Mechanisms of inflammation, apoptosis, and autophagy",
+            "result_id": "lLzJnwUtmDQJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0166445X25002140",
+            "snippet": "… This study examined the impact of Polystyrene microplastics (PS-… In summary, current research indicates that microplastics in … The adverse effects of microplastics on tissues may be due …",
+            "publication_info": {
+              "summary": "S Jiao, Z Shen, Q Fang, X Liu, Y Hao, Y Kong, S Peng… - Aquatic Toxicology, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "S Jiao"
+                },
+                {
+                  "name": "Z Shen"
+                },
+                {
+                  "name": "Q Fang"
+                },
+                {
+                  "name": "X Liu"
+                },
+                {
+                  "name": "Y Hao"
+                },
+                {
+                  "name": "Y Kong"
+                },
+                {
+                  "name": "S Peng"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=lLzJnwUtmDQJ",
+              "cited_by": {
+                "total": 24,
+                "link": "https://scholar.google.com/scholar?cites=3789828588611157140&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "3789828588611157140",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=3789828588611157140&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:lLzJnwUtmDQJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AlLzJnwUtmDQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=3789828588611157140&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "3789828588611157140",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=3789828588611157140&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 5,
+            "title": "Microplastics and heavy metals in freshwater fish: A comprehensive study of contamination and health risks",
+            "result_id": "1vzKUtcjQ7cJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0013935125028233",
+            "snippet": "… microplastic (MP) and heavy metal contamination in two fish species, Cyprinion macrostomus and Barbus grypus, from the Kashkan River in southwestern Iran. A total of 48 fish …",
+            "publication_info": {
+              "summary": "M Najibzadeh, A Ansari - Environmental Research, 2026 - Elsevier",
+              "authors": [
+                {
+                  "name": "M Najibzadeh",
+                  "link": "https://scholar.google.com/citations?user=O1JJMMEAAAAJ&hl=en&oi=sra",
+                  "author_id": "O1JJMMEAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=O1JJMMEAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Ansari",
+                  "link": "https://scholar.google.com/citations?user=9JfncMsAAAAJ&hl=en&oi=sra",
+                  "author_id": "9JfncMsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=9JfncMsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=1vzKUtcjQ7cJ",
+              "cited_by": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cites=13205437940094401750&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13205437940094401750",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13205437940094401750&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:1vzKUtcjQ7cJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A1vzKUtcjQ7cJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=13205437940094401750&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "13205437940094401750",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=13205437940094401750&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "From plankton to fish: The multifaceted threat of microplastics in freshwater environments",
+            "result_id": "TmhEsKejd9UJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0166445X25000062",
+            "snippet": "… , specifically microplastics (MPs), on the ecological environment are receiving increasing attention. Freshwater ecosystems serve as both repositories for terrestrial microplastic (MP) …",
+            "publication_info": {
+              "summary": "C Gao, B Xu, Z Li, Z Wang, S Huang, Z Jiang, X Gong… - Aquatic Toxicology, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "C Gao"
+                },
+                {
+                  "name": "B Xu"
+                },
+                {
+                  "name": "Z Li"
+                },
+                {
+                  "name": "Z Wang"
+                },
+                {
+                  "name": "S Huang"
+                },
+                {
+                  "name": "Z Jiang"
+                },
+                {
+                  "name": "X Gong"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=TmhEsKejd9UJ",
+              "cited_by": {
+                "total": 43,
+                "link": "https://scholar.google.com/scholar?cites=15381942992919357518&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "15381942992919357518",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=15381942992919357518&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:TmhEsKejd9UJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ATmhEsKejd9UJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=15381942992919357518&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "15381942992919357518",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=15381942992919357518&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "Investigating the toxicity of polylactic acid microplastics on the health and physiology of freshwater fish, Cirrhinus mrigala",
+            "result_id": "IEpX9NhpfzgJ",
+            "link": "https://link.springer.com/article/10.1007/s10646-024-02813-4",
+            "snippet": "The widespread presence of microplastics (MPs) in aquatic ecosystems has raised growing concerns among ecotoxicologists regarding their potential toxicity. This study explored the …",
+            "publication_info": {
+              "summary": "E Rashid, SM Hussain, S Ali, PK Sarker, MA Farah - Ecotoxicology, 2024 - Springer",
+              "authors": [
+                {
+                  "name": "E Rashid",
+                  "link": "https://scholar.google.com/citations?user=CZqCwzoAAAAJ&hl=en&oi=sra",
+                  "author_id": "CZqCwzoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=CZqCwzoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "SM Hussain",
+                  "link": "https://scholar.google.com/citations?user=eNP2I-YAAAAJ&hl=en&oi=sra",
+                  "author_id": "eNP2I-YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=eNP2I-YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Ali",
+                  "link": "https://scholar.google.com/citations?user=F2sgZZYAAAAJ&hl=en&oi=sra",
+                  "author_id": "F2sgZZYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=F2sgZZYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "PK Sarker"
+                },
+                {
+                  "name": "MA Farah",
+                  "link": "https://scholar.google.com/citations?user=pwnDDiwAAAAJ&hl=en&oi=sra",
+                  "author_id": "pwnDDiwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pwnDDiwAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=IEpX9NhpfzgJ",
+              "cited_by": {
+                "total": 13,
+                "link": "https://scholar.google.com/scholar?cites=4071088968699431456&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "4071088968699431456",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=4071088968699431456&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:IEpX9NhpfzgJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AIEpX9NhpfzgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 9,
+                "link": "https://scholar.google.com/scholar?cluster=4071088968699431456&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "4071088968699431456",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=4071088968699431456&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "Uptake, removal and trophic transfer of fluorescent polyethylene microplastics by freshwater model organisms: the impact of particle size and food availability",
+            "result_id": "qnr-HqFg0nQJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0166445X24003357",
+            "snippet": "… As an emerging contaminant, microplastics (MPs) are widely distributed in freshwater ecosystems and pose potential threats to aquatic organisms, attracting significant attention from …",
+            "publication_info": {
+              "summary": "N Gong, Z Wang, X Wang, K Shao - Aquatic Toxicology, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "N Gong"
+                },
+                {
+                  "name": "Z Wang"
+                },
+                {
+                  "name": "X Wang"
+                },
+                {
+                  "name": "K Shao"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=qnr-HqFg0nQJ",
+              "cited_by": {
+                "total": 22,
+                "link": "https://scholar.google.com/scholar?cites=8417896898634873514&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "8417896898634873514",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=8417896898634873514&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:qnr-HqFg0nQJ:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3Aqnr-HqFg0nQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=8417896898634873514&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "8417896898634873514",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=8417896898634873514&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 9,
+            "title": "Evaluation of microplastic pollution in gills of freshwater fish in a neotropical hydrographic Basin, Brazil",
+            "result_id": "QM7t9pHt778J",
+            "link": "https://link.springer.com/article/10.1007/s11270-024-07492-9",
+            "snippet": "… freshwater aquatic environments and their biota. This study aimed to analyze the presence of microplastics in the gills of fish … The presence of microplastics was verified in all individuals …",
+            "publication_info": {
+              "summary": "FC de Paiva, J da Silva Oliveira, B Rani-Borges… - Water, Air, & Soil …, 2024 - Springer",
+              "authors": [
+                {
+                  "name": "FC de Paiva",
+                  "link": "https://scholar.google.com/citations?user=dAdXdRoAAAAJ&hl=en&oi=sra",
+                  "author_id": "dAdXdRoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=dAdXdRoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J da Silva Oliveira"
+                },
+                {
+                  "name": "B Rani-Borges",
+                  "link": "https://scholar.google.com/citations?user=v9di64AAAAAJ&hl=en&oi=sra",
+                  "author_id": "v9di64AAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=v9di64AAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchgate.net",
+                "file_format": "PDF",
+                "link": "https://www.researchgate.net/profile/Welber-Smith-2/publication/383979254_Evaluation_of_Microplastic_Pollution_in_Gills_of_Freshwater_Fish_in_a_Neotropical_Hydrographic_Basin_Brazil/links/66e30295fa5e11512cb51058/Evaluation-of-Microplastic-Pollution-in-Gills-of-Freshwater-Fish-in-a-Neotropical-Hydrographic-Basin-Brazil.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=QM7t9pHt778J",
+              "cited_by": {
+                "total": 16,
+                "link": "https://scholar.google.com/scholar?cites=13830534191846903360&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13830534191846903360",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13830534191846903360&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:QM7t9pHt778J:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AQM7t9pHt778J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=13830534191846903360&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "13830534191846903360",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=13830534191846903360&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "New Insights into the Effects of Polystyrene Microplastics on Freshwater Fish, Labeo rohita: Assessment on Histopathology, Mineral Composition, Bioaccumulation …",
+            "result_id": "NO5-7lMXJd8J",
+            "link": "https://link.springer.com/article/10.1007/s11270-024-07643-y",
+            "snippet": "Microplastics (MPs) have become a pressing concern due to their pervasive presence in the environment and bioaccumulation in fish organs, potentially threatening ecosystem health. …",
+            "publication_info": {
+              "summary": "E Rashid, SM Hussain, S Ali, PK Sarker, S Nasir… - Water, Air, & Soil …, 2025 - Springer",
+              "authors": [
+                {
+                  "name": "E Rashid",
+                  "link": "https://scholar.google.com/citations?user=CZqCwzoAAAAJ&hl=en&oi=sra",
+                  "author_id": "CZqCwzoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=CZqCwzoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "SM Hussain",
+                  "link": "https://scholar.google.com/citations?user=eNP2I-YAAAAJ&hl=en&oi=sra",
+                  "author_id": "eNP2I-YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=eNP2I-YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Ali",
+                  "link": "https://scholar.google.com/citations?user=F2sgZZYAAAAJ&hl=en&oi=sra",
+                  "author_id": "F2sgZZYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=F2sgZZYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "PK Sarker"
+                },
+                {
+                  "name": "S Nasir",
+                  "link": "https://scholar.google.com/citations?user=9N-XStMAAAAJ&hl=en&oi=sra",
+                  "author_id": "9N-XStMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=9N-XStMAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=NO5-7lMXJd8J",
+              "cited_by": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cites=16079283693847244340&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16079283693847244340",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16079283693847244340&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:NO5-7lMXJd8J:scholar.google.com/&scioq=microplastics+in+freshwater+fish&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ANO5-7lMXJd8J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cluster=16079283693847244340&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "16079283693847244340",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=16079283693847244340&engine=google_scholar&hl=en"
+              }
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+freshwater+fish&start=90"
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "microplastics in drinking water",
+        "as_ylo": 2024,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Insights into human exposure to microplastics through drinking water: Current state of the science",
+            "result_id": "ZOffapiMtLsJ",
+            "link": "https://www.tandfonline.com/doi/abs/10.1080/10643389.2024.2371622",
+            "snippet": "… profiles of microplastics in drinking water and explored their … The outcomes showed that microplastics in drinking water … microplastic fractions (<300 μm) dominated all microplastics, …",
+            "publication_info": {
+              "summary": "L Zhu, W Pan, X Zhao, F Wang, C Wang… - CritiCal reviews in …, 2024 - Taylor & Francis",
+              "authors": [
+                {
+                  "name": "L Zhu"
+                },
+                {
+                  "name": "W Pan"
+                },
+                {
+                  "name": "X Zhao"
+                },
+                {
+                  "name": "F Wang"
+                },
+                {
+                  "name": "C Wang",
+                  "link": "https://scholar.google.com/citations?user=VsCA3oQAAAAJ&hl=en&oi=sra",
+                  "author_id": "VsCA3oQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=VsCA3oQAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ZOffapiMtLsJ",
+              "cited_by": {
+                "total": 44,
+                "link": "https://scholar.google.com/scholar?cites=13525590167156418404&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13525590167156418404",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13525590167156418404&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ZOffapiMtLsJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AZOffapiMtLsJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=13525590167156418404&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "13525590167156418404",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=13525590167156418404&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 2,
+            "title": "Microplastics in drinking water: A review on methods, occurrence, sources, and potential risks assessment",
+            "result_id": "siqPu4QQJzkJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0269749124005712",
+            "snippet": "… adverse effects of microplastics in drinking water on human health… of studies on microplastics in drinking water, their evidence, … show that microplastics are widespread in drinking water, …",
+            "publication_info": {
+              "summary": "L Yang, S Kang, X Luo, Z Wang - Environmental Pollution, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "L Yang",
+                  "link": "https://scholar.google.com/citations?user=Xla20jMAAAAJ&hl=en&oi=sra",
+                  "author_id": "Xla20jMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Xla20jMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Kang",
+                  "link": "https://scholar.google.com/citations?user=Ym0BfsAAAAAJ&hl=en&oi=sra",
+                  "author_id": "Ym0BfsAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Ym0BfsAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "X Luo",
+                  "link": "https://scholar.google.com/citations?user=EwnjQ70AAAAJ&hl=en&oi=sra",
+                  "author_id": "EwnjQ70AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=EwnjQ70AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Wang"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=siqPu4QQJzkJ",
+              "cited_by": {
+                "total": 130,
+                "link": "https://scholar.google.com/scholar?cites=4118278546522057394&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "4118278546522057394",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=4118278546522057394&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:siqPu4QQJzkJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AsiqPu4QQJzkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=4118278546522057394&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "4118278546522057394",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=4118278546522057394&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Microplastics in our waters: Insights from a configurative systematic review of water bodies and drinking water sources",
+            "result_id": "Y_yNcuDqjgQJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2673-8929/4/2/24",
+            "snippet": "Microplastics (MPs), defined as plastic particles smaller than 5 mm, are an emerging global environmental and health concern due to their pervasive presence in aquatic ecosystems. …",
+            "publication_info": {
+              "summary": "A Bhowmik, G Saha - Microplastics, 2025 - mdpi.com",
+              "authors": [
+                {
+                  "name": "A Bhowmik",
+                  "link": "https://scholar.google.com/citations?user=nEdZAFkAAAAJ&hl=en&oi=sra",
+                  "author_id": "nEdZAFkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=nEdZAFkAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "G Saha",
+                  "link": "https://scholar.google.com/citations?user=ZnVBkrsAAAAJ&hl=en&oi=sra",
+                  "author_id": "ZnVBkrsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ZnVBkrsAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2673-8929/4/2/24"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Y_yNcuDqjgQJ",
+              "html_version": "https://www.mdpi.com/2673-8929/4/2/24",
+              "cited_by": {
+                "total": 57,
+                "link": "https://scholar.google.com/scholar?cites=328458072560106595&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "328458072560106595",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=328458072560106595&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Y_yNcuDqjgQJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AY_yNcuDqjgQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=328458072560106595&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "328458072560106595",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=328458072560106595&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Y_yNcuDqjgQJ:scholar.google.com/+microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 4,
+            "title": "Microplastics in drinking water: a review of sources, removal, detection, occurrence, and potential risks",
+            "result_id": "-Hi6MsX24kwJ",
+            "link": "https://www.mdpi.com/2305-6304/13/9/782",
+            "snippet": "… state of knowledge on MPs in drinking water. Specifically, we (1) … drinking water, from the source water to point-of-use; (2) assess the performance of conventional and advanced water …",
+            "publication_info": {
+              "summary": "T Cai, Z Tang, T Gu, K Tong, X Wang, H Chen, X Zhou… - Toxics, 2025 - mdpi.com",
+              "authors": [
+                {
+                  "name": "T Cai"
+                },
+                {
+                  "name": "Z Tang"
+                },
+                {
+                  "name": "T Gu"
+                },
+                {
+                  "name": "K Tong"
+                },
+                {
+                  "name": "X Wang"
+                },
+                {
+                  "name": "H Chen"
+                },
+                {
+                  "name": "X Zhou"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "PDF",
+                "link": "https://www.mdpi.com/2305-6304/13/9/782/pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=-Hi6MsX24kwJ",
+              "cited_by": {
+                "total": 35,
+                "link": "https://scholar.google.com/scholar?cites=5540261818439203064&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "5540261818439203064",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=5540261818439203064&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:-Hi6MsX24kwJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A-Hi6MsX24kwJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cluster=5540261818439203064&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "5540261818439203064",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=5540261818439203064&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:-Hi6MsX24kwJ:scholar.google.com/+microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 5,
+            "title": "Identification and occurrence of microplastics in drinking water bottles and milk packaging consumed by humans daily",
+            "result_id": "fQDPC31ehH8J",
+            "link": "https://link.springer.com/article/10.1007/s10661-025-13721-3",
+            "snippet": "… In conclusion, this study offers a thorough assessment of microplastics found in drinking water and milk. It highlights their various shapes, sizes, polymer types, and colors. The identified …",
+            "publication_info": {
+              "summary": "AGB Dileepan, S Jeyaram, N Arumugam… - Environmental …, 2025 - Springer",
+              "authors": [
+                {
+                  "name": "AGB Dileepan",
+                  "link": "https://scholar.google.com/citations?user=i_ItRD0AAAAJ&hl=en&oi=sra",
+                  "author_id": "i_ItRD0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=i_ItRD0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "S Jeyaram",
+                  "link": "https://scholar.google.com/citations?user=eTqWq_cAAAAJ&hl=en&oi=sra",
+                  "author_id": "eTqWq_cAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=eTqWq_cAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "N Arumugam"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=fQDPC31ehH8J",
+              "cited_by": {
+                "total": 24,
+                "link": "https://scholar.google.com/scholar?cites=9188573030904692861&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "9188573030904692861",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=9188573030904692861&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:fQDPC31ehH8J:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AfQDPC31ehH8J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=9188573030904692861&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "9188573030904692861",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=9188573030904692861&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Microplastic in drinking water: a pilot study",
+            "result_id": "-gqUIkQ1GgIJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2673-8929/3/1/3",
+            "snippet": "… of microplastics in drinking water by analysing real samples in order to estimate the possible exposure through drinking water consumption. In this pilot study, drinking water from …",
+            "publication_info": {
+              "summary": "E Brancaleone, D Mattei, V Fuscoletti, L Lucentini… - Microplastics, 2024 - mdpi.com",
+              "authors": [
+                {
+                  "name": "E Brancaleone"
+                },
+                {
+                  "name": "D Mattei"
+                },
+                {
+                  "name": "V Fuscoletti"
+                },
+                {
+                  "name": "L Lucentini"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2673-8929/3/1/3"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=-gqUIkQ1GgIJ",
+              "html_version": "https://www.mdpi.com/2673-8929/3/1/3",
+              "cited_by": {
+                "total": 45,
+                "link": "https://scholar.google.com/scholar?cites=151492104224508666&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "151492104224508666",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=151492104224508666&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:-gqUIkQ1GgIJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A-gqUIkQ1GgIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 9,
+                "link": "https://scholar.google.com/scholar?cluster=151492104224508666&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "151492104224508666",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=151492104224508666&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:-gqUIkQ1GgIJ:scholar.google.com/+microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 7,
+            "title": "Microplastics in drinking water: quantitative analysis of microplastics from source to tap by pyrolysis–gas chromatography-mass spectrometry",
+            "result_id": "wOBKoNhAzKcJ",
+            "link": "https://link.springer.com/article/10.1007/s11356-025-37130-8",
+            "snippet": "… tap water consumption. By providing valuable data on mass concentrations of MPs in the drinking water … strategies to mitigate microplastic contamination in drinking water systems. …",
+            "publication_info": {
+              "summary": "FÖ Sefiloglu, M Brits, MJM van Velzen… - … Science and Pollution …, 2025 - Springer",
+              "authors": [
+                {
+                  "name": "FÖ Sefiloglu",
+                  "link": "https://scholar.google.com/citations?user=MHLdT6YAAAAJ&hl=en&oi=sra",
+                  "author_id": "MHLdT6YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=MHLdT6YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Brits",
+                  "link": "https://scholar.google.com/citations?user=m9a4MQUAAAAJ&hl=en&oi=sra",
+                  "author_id": "m9a4MQUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=m9a4MQUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "MJM van Velzen"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "springer.com",
+                "file_format": "PDF",
+                "link": "https://link.springer.com/content/pdf/10.1007/s11356-025-37130-8.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=wOBKoNhAzKcJ",
+              "cited_by": {
+                "total": 16,
+                "link": "https://scholar.google.com/scholar?cites=12091110398729314496&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "12091110398729314496",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=12091110398729314496&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:wOBKoNhAzKcJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AwOBKoNhAzKcJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=12091110398729314496&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "12091110398729314496",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=12091110398729314496&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "A systematic review on the presence of microplastics in drinking water in South American countries with a special emphasis on health risk assessment",
+            "result_id": "NhQ658BLWfMJ",
+            "link": "https://link.springer.com/article/10.1007/s43832-025-00291-1",
+            "snippet": "… on microplastics (MPs) in South American countries to assess the current status of microplastic contamination in drinking water, … a greater risk of MPs in drinking water with respect to the …",
+            "publication_info": {
+              "summary": "D Deepika, D Dimple, R Ruby, A Giri - Discover Water, 2025 - Springer",
+              "authors": [
+                {
+                  "name": "D Deepika"
+                },
+                {
+                  "name": "D Dimple",
+                  "link": "https://scholar.google.com/citations?user=w_JurOMAAAAJ&hl=en&oi=sra",
+                  "author_id": "w_JurOMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=w_JurOMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "R Ruby",
+                  "link": "https://scholar.google.com/citations?user=woVQXQIAAAAJ&hl=en&oi=sra",
+                  "author_id": "woVQXQIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=woVQXQIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Giri",
+                  "link": "https://scholar.google.com/citations?user=hMvFttkAAAAJ&hl=en&oi=sra",
+                  "author_id": "hMvFttkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=hMvFttkAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "springer.com",
+                "file_format": "PDF",
+                "link": "https://link.springer.com/content/pdf/10.1007/s43832-025-00291-1.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=NhQ658BLWfMJ",
+              "cited_by": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cites=17535129916028884022&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "17535129916028884022",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=17535129916028884022&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:NhQ658BLWfMJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ANhQ658BLWfMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=17535129916028884022&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "17535129916028884022",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=17535129916028884022&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 9,
+            "title": "Determination of microplastics in drinking water treatment plants and tap water in Kocaeli, Turkey",
+            "result_id": "pkpRJ73_cLMJ",
+            "link": "https://www.tandfonline.com/doi/abs/10.1080/1573062X.2024.2395814",
+            "snippet": "… Microplastic pollution in water samples from Kartepe Avluburun and Gebze Denizli drinking water treatment plants in Kocaeli, Turkey, was investigated for the first time. In Kartepe …",
+            "publication_info": {
+              "summary": "İÇ Erdem, M Yurtsever, F Şahin - Urban Water Journal, 2024 - Taylor & Francis",
+              "authors": [
+                {
+                  "name": "İÇ Erdem",
+                  "link": "https://scholar.google.com/citations?user=hE7WdGsAAAAJ&hl=en&oi=sra",
+                  "author_id": "hE7WdGsAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=hE7WdGsAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Yurtsever",
+                  "link": "https://scholar.google.com/citations?user=tuiq3_sAAAAJ&hl=en&oi=sra",
+                  "author_id": "tuiq3_sAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=tuiq3_sAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Şahin",
+                  "link": "https://scholar.google.com/citations?user=q7dSCWoAAAAJ&hl=en&oi=sra",
+                  "author_id": "q7dSCWoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=q7dSCWoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchgate.net",
+                "file_format": "PDF",
+                "link": "https://www.researchgate.net/profile/Ipek-Celen/publication/383802283_Determination_of_microplastics_in_drinking_water_treatment_plants_and_tap_water_in_Kocaeli_Turkey/links/67090610dc91726ad38a9983/Determination-of-microplastics-in-drinking-water-treatment-plants-and-tap-water-in-Kocaeli-Turkey.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=pkpRJ73_cLMJ",
+              "cited_by": {
+                "total": 11,
+                "link": "https://scholar.google.com/scholar?cites=12930115718054234790&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "12930115718054234790",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=12930115718054234790&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:pkpRJ73_cLMJ:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ApkpRJ73_cLMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=12930115718054234790&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "12930115718054234790",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=12930115718054234790&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "Analytical methods to measure microplastics in drinking water",
+            "result_id": "_CEC9M0-R_8J",
+            "type": "Pdf",
+            "link": "https://watercoolerseurope.eu/wp-content/uploads/download-manager-files/JRC_analytical-methods-to-measure-microplastics-in-drinking-water_2024.pdf",
+            "snippet": "… on the quality of water intended for human consumption (… methodology to measure microplastics in drinking water. To support … and quantities of microplastics in drinking water. From …",
+            "publication_info": {
+              "summary": "S Belz, C Cella, O Geiss, D Gilliland… - … Office of the …, 2024 - watercoolerseurope.eu",
+              "authors": [
+                {
+                  "name": "S Belz"
+                },
+                {
+                  "name": "C Cella",
+                  "link": "https://scholar.google.com/citations?user=C-McK8MAAAAJ&hl=en&oi=sra",
+                  "author_id": "C-McK8MAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=C-McK8MAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "O Geiss",
+                  "link": "https://scholar.google.com/citations?user=y3slTGAAAAAJ&hl=en&oi=sra",
+                  "author_id": "y3slTGAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=y3slTGAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "D Gilliland"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "watercoolerseurope.eu",
+                "file_format": "PDF",
+                "link": "https://watercoolerseurope.eu/wp-content/uploads/download-manager-files/JRC_analytical-methods-to-measure-microplastics-in-drinking-water_2024.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=_CEC9M0-R_8J",
+              "cited_by": {
+                "total": 34,
+                "link": "https://scholar.google.com/scholar?cites=18394740257301078524&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "18394740257301078524",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=18394740257301078524&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:_CEC9M0-R_8J:scholar.google.com/&scioq=microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3A_CEC9M0-R_8J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=18394740257301078524&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "18394740257301078524",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=18394740257301078524&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:_CEC9M0-R_8J:scholar.google.com/+microplastics+in+drinking+water&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=microplastics+in+drinking+water&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

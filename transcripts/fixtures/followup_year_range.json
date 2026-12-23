@@ -1,0 +1,1151 @@
+{
+  "format_version": 1,
+  "id": "followup_year_range",
+  "turns": [
+    "What are recent methods for predicting crop yields from satellite imagery?",
+    "Now show me only papers from 2018 to 2020."
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "crop yield prediction satellite imagery methods",
+        "as_ylo": 2024,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Soil and crop interaction analysis for yield prediction with satellite imagery and deep learning techniques for the coastal regions",
+            "result_id": "oRrwoz6WrhQJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0301479725010710",
+            "snippet": "… Conventional crop yield forecasting approaches that employ subjective estimates including … Optimizing agricultural methods, increasing crop yield, and reducing risks associated with …",
+            "publication_info": {
+              "summary": "S Mahalakshmi, AJ Anand, P Partheeban - Journal of Environmental …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "S Mahalakshmi"
+                },
+                {
+                  "name": "AJ Anand",
+                  "link": "https://scholar.google.com/citations?user=VpevxAUAAAAJ&hl=en&oi=sra",
+                  "author_id": "VpevxAUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=VpevxAUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "P Partheeban",
+                  "link": "https://scholar.google.com/citations?user=jA5iegIAAAAJ&hl=en&oi=sra",
+                  "author_id": "jA5iegIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=jA5iegIAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=oRrwoz6WrhQJ",
+              "cited_by": {
+                "total": 38,
+                "link": "https://scholar.google.com/scholar?cites=1490293722488773281&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1490293722488773281",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1490293722488773281&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:oRrwoz6WrhQJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AoRrwoz6WrhQJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=1490293722488773281&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "1490293722488773281",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=1490293722488773281&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 2,
+            "title": "Satellite remote sensing for crop yield prediction: A review",
+            "result_id": "l5bX_PPAfdIJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2077-0472/16/4/417",
+            "snippet": "… approaches. Therefore, the aim of this review is to analyze dominant drivers of crop yield prediction research based on satellite … usage of satellite imagery in crop yield prediction. This …",
+            "publication_info": {
+              "summary": "D Radočaj, M Jurišić, I Plaščak, L Galić - Agriculture, 2026 - mdpi.com",
+              "authors": [
+                {
+                  "name": "D Radočaj",
+                  "link": "https://scholar.google.com/citations?user=l8xVIE4AAAAJ&hl=en&oi=sra",
+                  "author_id": "l8xVIE4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=l8xVIE4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Jurišić",
+                  "link": "https://scholar.google.com/citations?user=AYCOmQ0AAAAJ&hl=en&oi=sra",
+                  "author_id": "AYCOmQ0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=AYCOmQ0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "I Plaščak",
+                  "link": "https://scholar.google.com/citations?user=85o7xRwAAAAJ&hl=en&oi=sra",
+                  "author_id": "85o7xRwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=85o7xRwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "L Galić",
+                  "link": "https://scholar.google.com/citations?user=PXzEMQgAAAAJ&hl=en&oi=sra",
+                  "author_id": "PXzEMQgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=PXzEMQgAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2077-0472/16/4/417"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=l5bX_PPAfdIJ",
+              "html_version": "https://www.mdpi.com/2077-0472/16/4/417",
+              "cited_by": {
+                "total": 39,
+                "link": "https://scholar.google.com/scholar?cites=15167491274205271703&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "15167491274205271703",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=15167491274205271703&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:l5bX_PPAfdIJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3Al5bX_PPAfdIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=15167491274205271703&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "15167491274205271703",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=15167491274205271703&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:l5bX_PPAfdIJ:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 3,
+            "title": "Precision agriculture for improving crop yield predictions: a literature review",
+            "result_id": "ZnfBqyHQQZ8J",
+            "link": "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2025.1566201/full",
+            "snippet": "… A useful technique that can improve crop production prediction based on several … By leveraging satellite imagery, we can gain valuable insights for practical applications. However, it’s …",
+            "publication_info": {
+              "summary": "S Saha, OD Kucher, AO Utkina, NY Rebouh - Frontiers in Agronomy, 2025 - frontiersin.org",
+              "authors": [
+                {
+                  "name": "S Saha",
+                  "link": "https://scholar.google.com/citations?user=nofyW9cAAAAJ&hl=en&oi=sra",
+                  "author_id": "nofyW9cAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=nofyW9cAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "OD Kucher",
+                  "link": "https://scholar.google.com/citations?user=m_NdgE4AAAAJ&hl=en&oi=sra",
+                  "author_id": "m_NdgE4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=m_NdgE4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AO Utkina"
+                },
+                {
+                  "name": "NY Rebouh"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "frontiersin.org",
+                "file_format": "PDF",
+                "link": "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2025.1566201/pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ZnfBqyHQQZ8J",
+              "cited_by": {
+                "total": 134,
+                "link": "https://scholar.google.com/scholar?cites=11475682168550815590&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "11475682168550815590",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=11475682168550815590&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ZnfBqyHQQZ8J:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AZnfBqyHQQZ8J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=11475682168550815590&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "11475682168550815590",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=11475682168550815590&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:ZnfBqyHQQZ8J:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 4,
+            "title": "Progress and perspectives of crop yield forecasting with remote sensing: A review",
+            "result_id": "JAMI4QVJmyUJ",
+            "link": "https://ieeexplore.ieee.org/abstract/document/11030553/",
+            "snippet": "… methods under varying conditions and explores challenges in improving crop yield forecasting … Imaging Spectroradiometer (MODIS) satellite imagery from the National Aeronautics and …",
+            "publication_info": {
+              "summary": "G Xiao, J Huang, W Zhuo, H Huang… - … and Remote Sensing …, 2025 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "G Xiao",
+                  "link": "https://scholar.google.com/citations?user=xdnouqYAAAAJ&hl=en&oi=sra",
+                  "author_id": "xdnouqYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xdnouqYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J Huang",
+                  "link": "https://scholar.google.com/citations?user=ux6rwsEAAAAJ&hl=en&oi=sra",
+                  "author_id": "ux6rwsEAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ux6rwsEAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "W Zhuo",
+                  "link": "https://scholar.google.com/citations?user=OjcQtH4AAAAJ&hl=en&oi=sra",
+                  "author_id": "OjcQtH4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=OjcQtH4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "H Huang",
+                  "link": "https://scholar.google.com/citations?user=Hu-HAIoAAAAJ&hl=en&oi=sra",
+                  "author_id": "Hu-HAIoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Hu-HAIoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "google.com",
+                "file_format": "PDF",
+                "link": "https://drive.google.com/file/d/1qaoF3EAMCAvlInz0h6HNYf4xyfs4B9zT/view"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=JAMI4QVJmyUJ",
+              "cited_by": {
+                "total": 62,
+                "link": "https://scholar.google.com/scholar?cites=2709839890392548132&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "2709839890392548132",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=2709839890392548132&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:JAMI4QVJmyUJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AJAMI4QVJmyUJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=2709839890392548132&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "2709839890392548132",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=2709839890392548132&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 5,
+            "title": "Artificial intelligence techniques in crop yield estimation based on Sentinel-2 data: A comprehensive survey",
+            "result_id": "Y5aCIbXIVRsJ",
+            "link": "https://www.mdpi.com/2071-1050/16/18/8277",
+            "snippet": "… as satellite imagery, soil conditions, and crop health … techniques for crop yield prediction, emphasizing the advancements and effectiveness of these methods in agricultural forecasting. …",
+            "publication_info": {
+              "summary": "MF Aslan, K Sabanci, B Aslan - Sustainability, 2024 - mdpi.com",
+              "authors": [
+                {
+                  "name": "MF Aslan",
+                  "link": "https://scholar.google.com/citations?user=5RWfOG4AAAAJ&hl=en&oi=sra",
+                  "author_id": "5RWfOG4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=5RWfOG4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Sabanci",
+                  "link": "https://scholar.google.com/citations?user=rvA7ZhkAAAAJ&hl=en&oi=sra",
+                  "author_id": "rvA7ZhkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=rvA7ZhkAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Aslan",
+                  "link": "https://scholar.google.com/citations?user=vDMz7aYAAAAJ&hl=en&oi=sra",
+                  "author_id": "vDMz7aYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=vDMz7aYAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "PDF",
+                "link": "https://www.mdpi.com/2071-1050/16/18/8277/pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Y5aCIbXIVRsJ",
+              "cited_by": {
+                "total": 116,
+                "link": "https://scholar.google.com/scholar?cites=1969701092321302115&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1969701092321302115",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1969701092321302115&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Y5aCIbXIVRsJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AY5aCIbXIVRsJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=1969701092321302115&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "1969701092321302115",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=1969701092321302115&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Y5aCIbXIVRsJ:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 6,
+            "title": "ConvLSTM–ViT: A deep neural network for crop yield prediction using Earth observations and remotely sensed data",
+            "result_id": "BGG4jcqpk98J",
+            "link": "https://ieeexplore.ieee.org/abstract/document/10684164/",
+            "snippet": "… fuzzy techniques can significantly enhance the accuracy and robustness of data analysis by addressing the inherent uncertainties and ambiguities present in satellite and aerial imagery…",
+            "publication_info": {
+              "summary": "SMM Nejad, D Abbasi-Moghadam… - IEEE Journal of …, 2024 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "SMM Nejad",
+                  "link": "https://scholar.google.com/citations?user=I46BmaIAAAAJ&hl=en&oi=sra",
+                  "author_id": "I46BmaIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=I46BmaIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "D Abbasi-Moghadam",
+                  "link": "https://scholar.google.com/citations?user=Hj8Oca2V_-UC&hl=en&oi=sra",
+                  "author_id": "Hj8Oca2V_-UC",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Hj8Oca2V_-UC&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "ieee.org",
+                "file_format": "PDF",
+                "link": "https://ieeexplore.ieee.org/iel8/4609443/10330207/10684164.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=BGG4jcqpk98J",
+              "cited_by": {
+                "total": 162,
+                "link": "https://scholar.google.com/scholar?cites=16110406979460555012&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16110406979460555012",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16110406979460555012&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:BGG4jcqpk98J:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3ABGG4jcqpk98J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=16110406979460555012&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "16110406979460555012",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=16110406979460555012&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "A novel winter wheat yield prediction framework using fused spatial–temporal-spectral (STS) information from Sentinel-2 and Landsat 8 via improved Pix2Pix network",
+            "result_id": "Hf373qpbm4sJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0168169925000882",
+            "snippet": "… restricting the accuracy of crop yield prediction. To address this … this paper presents a winter wheat yield prediction method. This … In this study, satellite image data from L8 and S2 were …",
+            "publication_info": {
+              "summary": "H Zhang, Y Zhang, F Tong, M Li - Computers and Electronics in Agriculture, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "H Zhang",
+                  "link": "https://scholar.google.com/citations?user=dvd2r7EAAAAJ&hl=en&oi=sra",
+                  "author_id": "dvd2r7EAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=dvd2r7EAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Zhang",
+                  "link": "https://scholar.google.com/citations?user=EMHLzysAAAAJ&hl=en&oi=sra",
+                  "author_id": "EMHLzysAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=EMHLzysAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Tong"
+                },
+                {
+                  "name": "M Li"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Hf373qpbm4sJ",
+              "cited_by": {
+                "total": 38,
+                "link": "https://scholar.google.com/scholar?cites=10059734982105759005&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "10059734982105759005",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=10059734982105759005&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Hf373qpbm4sJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AHf373qpbm4sJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=10059734982105759005&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "10059734982105759005",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=10059734982105759005&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "Applied deep learning-based crop yield prediction: A systematic analysis of current developments and potential challenges",
+            "result_id": "J9hVjSxl6MYJ",
+            "type": "Html",
+            "link": "https://www.mdpi.com/2227-7080/12/4/43",
+            "snippet": "… deep learning architectures in crop yield prediction, with a focus … Many studies leverage satellite imagery, but there is a … accurate crop yield forecasting using deep learning techniques. …",
+            "publication_info": {
+              "summary": "K Meghraoui, I Sebari, J Pilz, K Ait El Kadi, S Bensiali - Technologies, 2024 - mdpi.com",
+              "authors": [
+                {
+                  "name": "K Meghraoui",
+                  "link": "https://scholar.google.com/citations?user=t2T4D_YAAAAJ&hl=en&oi=sra",
+                  "author_id": "t2T4D_YAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=t2T4D_YAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "I Sebari",
+                  "link": "https://scholar.google.com/citations?user=xIE18eoAAAAJ&hl=en&oi=sra",
+                  "author_id": "xIE18eoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xIE18eoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J Pilz",
+                  "link": "https://scholar.google.com/citations?user=lCVHPiAAAAAJ&hl=en&oi=sra",
+                  "author_id": "lCVHPiAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=lCVHPiAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Ait El Kadi"
+                },
+                {
+                  "name": "S Bensiali",
+                  "link": "https://scholar.google.com/citations?user=cOdio5MAAAAJ&hl=en&oi=sra",
+                  "author_id": "cOdio5MAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=cOdio5MAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "HTML",
+                "link": "https://www.mdpi.com/2227-7080/12/4/43"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=J9hVjSxl6MYJ",
+              "html_version": "https://www.mdpi.com/2227-7080/12/4/43",
+              "cited_by": {
+                "total": 121,
+                "link": "https://scholar.google.com/scholar?cites=14332817056130783271&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "14332817056130783271",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=14332817056130783271&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:J9hVjSxl6MYJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AJ9hVjSxl6MYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=14332817056130783271&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "14332817056130783271",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=14332817056130783271&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:J9hVjSxl6MYJ:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026"
+            }
+          },
+          {
+            "position": 9,
+            "title": "Winter wheat yield prediction using linear and nonlinear machine learning algorithms based on climatological and remote sensing data",
+            "result_id": "AwxW4syMfjsJ",
+            "type": "Html",
+            "link": "https://www.sciencedirect.com/science/article/pii/S2214317325000149",
+            "snippet": "… of ML methodologies in timely crop yield prediction across various … These methods leverage satellite imagery and other environmental data to monitor agricultural yield and production [3…",
+            "publication_info": {
+              "summary": "M Haseeb, Z Tahir, SA Mahmood, A Tariq - Information Processing in …, 2025 - Elsevier",
+              "authors": [
+                {
+                  "name": "M Haseeb",
+                  "link": "https://scholar.google.com/citations?user=qd1v4RUAAAAJ&hl=en&oi=sra",
+                  "author_id": "qd1v4RUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=qd1v4RUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Tahir",
+                  "link": "https://scholar.google.com/citations?user=SoOtVb8AAAAJ&hl=en&oi=sra",
+                  "author_id": "SoOtVb8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=SoOtVb8AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "SA Mahmood",
+                  "link": "https://scholar.google.com/citations?user=bnIP7KQAAAAJ&hl=en&oi=sra",
+                  "author_id": "bnIP7KQAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=bnIP7KQAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "A Tariq",
+                  "link": "https://scholar.google.com/citations?user=smgEU_kAAAAJ&hl=en&oi=sra",
+                  "author_id": "smgEU_kAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=smgEU_kAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "HTML",
+                "link": "https://www.sciencedirect.com/science/article/pii/S2214317325000149"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=AwxW4syMfjsJ",
+              "html_version": "https://www.sciencedirect.com/science/article/pii/S2214317325000149",
+              "cited_by": {
+                "total": 95,
+                "link": "https://scholar.google.com/scholar?cites=4287018706901797891&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "4287018706901797891",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=4287018706901797891&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:AwxW4syMfjsJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3AAwxW4syMfjsJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=4287018706901797891&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "4287018706901797891",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=4287018706901797891&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "Tree crop yield estimation and prediction using remote sensing and machine learning: A systematic review",
+            "result_id": "za1CSCzIpbkJ",
+            "type": "Html",
+            "link": "https://www.sciencedirect.com/science/article/pii/S2772375524001618",
+            "snippet": "… remote sensing and ML techniques employed in predicting tree crop yield while also identifying … models (RF and MLR) were trained, based on a time series of satellite imagery (spectral …",
+            "publication_info": {
+              "summary": "C Trentin, Y Ampatzidis, C Lacerda… - Smart Agricultural …, 2024 - Elsevier",
+              "authors": [
+                {
+                  "name": "C Trentin"
+                },
+                {
+                  "name": "Y Ampatzidis",
+                  "link": "https://scholar.google.com/citations?user=xV6D73wAAAAJ&hl=en&oi=sra",
+                  "author_id": "xV6D73wAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xV6D73wAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "C Lacerda"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "HTML",
+                "link": "https://www.sciencedirect.com/science/article/pii/S2772375524001618"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=za1CSCzIpbkJ",
+              "html_version": "https://www.sciencedirect.com/science/article/pii/S2772375524001618",
+              "cited_by": {
+                "total": 93,
+                "link": "https://scholar.google.com/scholar?cites=13377318360690372045&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "13377318360690372045",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=13377318360690372045&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:za1CSCzIpbkJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=related%3Aza1CSCzIpbkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=13377318360690372045&hl=en&as_sdt=0,5&as_ylo=2024&as_yhi=2026",
+                "cluster_id": "13377318360690372045",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&cluster=13377318360690372045&engine=google_scholar&hl=en"
+              }
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2024&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=90"
+          }
+        }
+      }
+    },
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "crop yield prediction satellite imagery methods",
+        "as_ylo": 2018,
+        "as_yhi": 2020,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Predicting Wheat Yield at the Field Scale by Combining High-Resolution Sentinel-2 Satellite Imagery and Crop Modelling.",
+            "result_id": "xcCWN0tTU1IJ",
+            "type": "Pdf",
+            "link": "https://www.researchgate.net/profile/Yan-Zhao-39/publication/340106139_Predicting_Wheat_Yield_at_the_Field_Scale_by_Combining_High-Resolution_Sentinel-2_Satellite_Imagery_and_Crop_Modelling/links/5e794b59a6fdcceef9730c80/Predicting-Wheat-Yield-at-the-Field-Scale-by-Combining-High-Resolution-Sentinel-2-Satellite-Imagery-and-Crop-Modelling.pdf",
+            "snippet": "… to explore new frontiers in crop yield prediction. Currently S2 can provide imagery every five days … Therefore, the method for developing models utilized in this study provided a robust …",
+            "publication_info": {
+              "summary": "Y Zhao, AB Potgieter, M Zhang, B Wu… - Remote …, 2020 - researchgate.net",
+              "authors": [
+                {
+                  "name": "Y Zhao",
+                  "link": "https://scholar.google.com/citations?user=1nCcYWoAAAAJ&hl=en&oi=sra",
+                  "author_id": "1nCcYWoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=1nCcYWoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "AB Potgieter",
+                  "link": "https://scholar.google.com/citations?user=oWx66nAAAAAJ&hl=en&oi=sra",
+                  "author_id": "oWx66nAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=oWx66nAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Zhang",
+                  "link": "https://scholar.google.com/citations?user=ZPXkGx8AAAAJ&hl=en&oi=sra",
+                  "author_id": "ZPXkGx8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ZPXkGx8AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Wu",
+                  "link": "https://scholar.google.com/citations?user=6UlFAQgAAAAJ&hl=en&oi=sra",
+                  "author_id": "6UlFAQgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=6UlFAQgAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchgate.net",
+                "file_format": "PDF",
+                "link": "https://www.researchgate.net/profile/Yan-Zhao-39/publication/340106139_Predicting_Wheat_Yield_at_the_Field_Scale_by_Combining_High-Resolution_Sentinel-2_Satellite_Imagery_and_Crop_Modelling/links/5e794b59a6fdcceef9730c80/Predicting-Wheat-Yield-at-the-Field-Scale-by-Combining-High-Resolution-Sentinel-2-Satellite-Imagery-and-Crop-Modelling.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=xcCWN0tTU1IJ",
+              "cited_by": {
+                "total": 270,
+                "link": "https://scholar.google.com/scholar?cites=5932176716697354437&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "5932176716697354437",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=5932176716697354437&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:xcCWN0tTU1IJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AxcCWN0tTU1IJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 15,
+                "link": "https://scholar.google.com/scholar?cluster=5932176716697354437&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "5932176716697354437",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=5932176716697354437&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:xcCWN0tTU1IJ:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020"
+            }
+          },
+          {
+            "position": 2,
+            "title": "Seasonal crop yield forecast: Methods, applications, and accuracies",
+            "result_id": "Y9GBxElAR2QJ",
+            "link": "https://books.google.com/books?hl=en&lr=&id=OsiFDwAAQBAJ&oi=fnd&pg=PA201&dq=crop+yield+prediction+satellite+imagery+methods&ots=sRg9SdqqQQ&sig=8w96MV8RsvabUd7Z8DzbO57hi6E",
+            "snippet": "… simulation models were reinitialized based on the information extracted from satellite images to forecast yield. Reynolds et al. (2000) used the NDVI curve to reinitialize the planting date …",
+            "publication_info": {
+              "summary": "B Basso, L Liu - Advances in agronomy, 2019 - books.google.com",
+              "authors": [
+                {
+                  "name": "B Basso",
+                  "link": "https://scholar.google.com/citations?user=EItklH0AAAAJ&hl=en&oi=sra",
+                  "author_id": "EItklH0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=EItklH0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "L Liu",
+                  "link": "https://scholar.google.com/citations?user=6m4hnSoAAAAJ&hl=en&oi=sra",
+                  "author_id": "6m4hnSoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=6m4hnSoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "academia.edu",
+                "file_format": "HTML",
+                "link": "https://www.academia.edu/download/61364732/Basso_2019_Seasonal_Forecast_Adv_Agronomy_Basso20191128-107227-1qqwhsr.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Y9GBxElAR2QJ",
+              "html_version": "https://www.academia.edu/download/61364732/Basso_2019_Seasonal_Forecast_Adv_Agronomy_Basso20191128-107227-1qqwhsr.pdf",
+              "cited_by": {
+                "total": 467,
+                "link": "https://scholar.google.com/scholar?cites=7225814812712882531&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "7225814812712882531",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=7225814812712882531&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Y9GBxElAR2QJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AY9GBxElAR2QJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=7225814812712882531&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "7225814812712882531",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=7225814812712882531&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Machine learning approaches for crop yield prediction and nitrogen status estimation in precision agriculture: A review",
+            "result_id": "shqYcX5MuicJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0168169917314710",
+            "snippet": "… data and satellite imagery crop growth … yield defining parameters with yield in cotton crop production in Central Greece. The simulation approach based on the soft computing technique …",
+            "publication_info": {
+              "summary": "A Chlingaryan, S Sukkarieh, B Whelan - Computers and electronics in …, 2018 - Elsevier",
+              "authors": [
+                {
+                  "name": "A Chlingaryan"
+                },
+                {
+                  "name": "S Sukkarieh",
+                  "link": "https://scholar.google.com/citations?user=dnjq-FgAAAAJ&hl=en&oi=sra",
+                  "author_id": "dnjq-FgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=dnjq-FgAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Whelan",
+                  "link": "https://scholar.google.com/citations?user=PvFRTuAAAAAJ&hl=en&oi=sra",
+                  "author_id": "PvFRTuAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=PvFRTuAAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=shqYcX5MuicJ",
+              "cited_by": {
+                "total": 2372,
+                "link": "https://scholar.google.com/scholar?cites=2862684619102755506&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "2862684619102755506",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=2862684619102755506&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:shqYcX5MuicJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AshqYcX5MuicJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=2862684619102755506&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "2862684619102755506",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=2862684619102755506&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 4,
+            "title": "Deep transfer learning for crop yield prediction with remote sensing data",
+            "result_id": "hdpvDSkO7hQJ",
+            "link": "https://dl.acm.org/doi/abs/10.1145/3209811.3212707",
+            "snippet": "… , leading crop yield prediction techniques … crop yield prediction task with remotely sensed data, we leveraged Moderate Resolution Imaging Spectroradiometer (MODIS) satellite imagery…",
+            "publication_info": {
+              "summary": "AX Wang, C Tran, N Desai, D Lobell… - Proceedings of the 1st …, 2018 - dl.acm.org",
+              "authors": [
+                {
+                  "name": "AX Wang"
+                },
+                {
+                  "name": "C Tran"
+                },
+                {
+                  "name": "N Desai"
+                },
+                {
+                  "name": "D Lobell",
+                  "link": "https://scholar.google.com/citations?user=biuzU-AAAAAJ&hl=en&oi=sra",
+                  "author_id": "biuzU-AAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=biuzU-AAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "acm.org",
+                "file_format": "PDF",
+                "link": "https://dl.acm.org/doi/pdf/10.1145/3209811.3212707"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=hdpvDSkO7hQJ",
+              "cited_by": {
+                "total": 395,
+                "link": "https://scholar.google.com/scholar?cites=1508158494697577093&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "1508158494697577093",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=1508158494697577093&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:hdpvDSkO7hQJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AhdpvDSkO7hQJ%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 5,
+            "title": "Satellite-based soybean yield forecast: Integrating machine learning and weather data for improving crop yield prediction in southern Brazil",
+            "result_id": "4UIuAAqtuuUJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0168192319305027",
+            "snippet": "… ) this method is able to forecast yield with reasonable … satellite imaging combined with weather data can provide useful information to develop more accurate models to forecast yields …",
+            "publication_info": {
+              "summary": "RA Schwalbert, T Amado, G Corassa, LP Pott… - Agricultural and Forest …, 2020 - Elsevier",
+              "authors": [
+                {
+                  "name": "RA Schwalbert",
+                  "link": "https://scholar.google.com/citations?user=0HTKrloAAAAJ&hl=en&oi=sra",
+                  "author_id": "0HTKrloAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=0HTKrloAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "T Amado",
+                  "link": "https://scholar.google.com/citations?user=4EcH36QAAAAJ&hl=en&oi=sra",
+                  "author_id": "4EcH36QAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4EcH36QAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "G Corassa",
+                  "link": "https://scholar.google.com/citations?user=ZCig6hkAAAAJ&hl=en&oi=sra",
+                  "author_id": "ZCig6hkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=ZCig6hkAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "LP Pott"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=4UIuAAqtuuUJ",
+              "cited_by": {
+                "total": 529,
+                "link": "https://scholar.google.com/scholar?cites=16553733638817989345&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16553733638817989345",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16553733638817989345&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:4UIuAAqtuuUJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3A4UIuAAqtuuUJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=16553733638817989345&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "16553733638817989345",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=16553733638817989345&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Estimating wheat yields in Australia using climate records, satellite image time series and machine learning methods",
+            "result_id": "cQOXCQMuZAkJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S092427161930262X",
+            "snippet": "… time series as they significantly improved yield predictions. Variables observed up to and … methods applied to climate and satellite image time series can achieve reliable crop yield …",
+            "publication_info": {
+              "summary": "E Kamir, F Waldner, Z Hochman - ISPRS Journal of Photogrammetry and …, 2020 - Elsevier",
+              "authors": [
+                {
+                  "name": "E Kamir",
+                  "link": "https://scholar.google.com/citations?user=HjZ7iUgAAAAJ&hl=en&oi=sra",
+                  "author_id": "HjZ7iUgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=HjZ7iUgAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Waldner",
+                  "link": "https://scholar.google.com/citations?user=4z2zcXwAAAAJ&hl=en&oi=sra",
+                  "author_id": "4z2zcXwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4z2zcXwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Hochman",
+                  "link": "https://scholar.google.com/citations?user=Cr0zsIkAAAAJ&hl=en&oi=sra",
+                  "author_id": "Cr0zsIkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Cr0zsIkAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "researchgate.net",
+                "file_format": "PDF",
+                "link": "https://www.researchgate.net/profile/Francois-Waldner/publication/338412726_Estimating_wheat_yields_in_Australia_using_climate_records_satellite_image_time_series_and_machine_learning_methods/links/60e4ac8492851c2b83e4cf61/Estimating-wheat-yields-in-Australia-using-climate-records-satellite-image-time-series-and-machine-learning-methods.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=cQOXCQMuZAkJ",
+              "cited_by": {
+                "total": 368,
+                "link": "https://scholar.google.com/scholar?cites=676716434593088369&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "676716434593088369",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=676716434593088369&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:cQOXCQMuZAkJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AcQOXCQMuZAkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=676716434593088369&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "676716434593088369",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=676716434593088369&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "Synergistic integration of optical and microwave satellite data for crop yield estimation",
+            "result_id": "zcjtVtEnM20J",
+            "type": "Html",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0034425719304791",
+            "snippet": "… second approach avoids summarizing statistics and uses machine learning to combine full time series of EVI and VOD. This study considers two statistical methods… crop yield forecasting …",
+            "publication_info": {
+              "summary": "A Mateo-Sanchis, M Piles, J Muñoz-Marí… - Remote sensing of …, 2019 - Elsevier",
+              "authors": [
+                {
+                  "name": "A Mateo-Sanchis",
+                  "link": "https://scholar.google.com/citations?user=UjbITuIAAAAJ&hl=en&oi=sra",
+                  "author_id": "UjbITuIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=UjbITuIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Piles",
+                  "link": "https://scholar.google.com/citations?user=KTva-HMAAAAJ&hl=en&oi=sra",
+                  "author_id": "KTva-HMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=KTva-HMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J Muñoz-Marí",
+                  "link": "https://scholar.google.com/citations?user=XPs4yHUAAAAJ&hl=en&oi=sra",
+                  "author_id": "XPs4yHUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=XPs4yHUAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "HTML",
+                "link": "https://www.sciencedirect.com/science/article/pii/S0034425719304791"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=zcjtVtEnM20J",
+              "html_version": "https://www.sciencedirect.com/science/article/pii/S0034425719304791",
+              "cited_by": {
+                "total": 173,
+                "link": "https://scholar.google.com/scholar?cites=7868676754006460621&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "7868676754006460621",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=7868676754006460621&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:zcjtVtEnM20J:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AzcjtVtEnM20J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 12,
+                "link": "https://scholar.google.com/scholar?cluster=7868676754006460621&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "7868676754006460621",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=7868676754006460621&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 8,
+            "title": "Potato yield prediction using machine learning techniques and sentinel 2 data",
+            "result_id": "AoulRaq82nMJ",
+            "link": "https://www.mdpi.com/2072-4292/11/15/1745",
+            "snippet": "… [83,84] that crop yield prediction requires testing both linear and non-linear approaches, since … models outperform previous approaches based on satellite imagery for predicting potato …",
+            "publication_info": {
+              "summary": "D Gómez, P Salvador, J Sanz, JL Casanova - Remote Sensing, 2019 - mdpi.com",
+              "authors": [
+                {
+                  "name": "D Gómez",
+                  "link": "https://scholar.google.com/citations?user=P70Jhm4AAAAJ&hl=en&oi=sra",
+                  "author_id": "P70Jhm4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=P70Jhm4AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "P Salvador"
+                },
+                {
+                  "name": "J Sanz",
+                  "link": "https://scholar.google.com/citations?user=HUR9OHYAAAAJ&hl=en&oi=sra",
+                  "author_id": "HUR9OHYAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=HUR9OHYAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "JL Casanova"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "mdpi.com",
+                "file_format": "PDF",
+                "link": "https://www.mdpi.com/2072-4292/11/15/1745/pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=AoulRaq82nMJ",
+              "cited_by": {
+                "total": 236,
+                "link": "https://scholar.google.com/scholar?cites=8348192298783574786&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "8348192298783574786",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=8348192298783574786&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:AoulRaq82nMJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AAoulRaq82nMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 10,
+                "link": "https://scholar.google.com/scholar?cluster=8348192298783574786&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "8348192298783574786",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=8348192298783574786&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:AoulRaq82nMJ:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020"
+            }
+          },
+          {
+            "position": 9,
+            "title": "Assessing the benefit of satellite-based Solar-Induced Chlorophyll Fluorescence in crop yield prediction",
+            "result_id": "hmc72uk27tgJ",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0303243419313029",
+            "snippet": "… We concluded that satellite-based SIF products could be beneficial in crop yield prediction with … Physical-model-based approach usually uses a crop model to dynamically simulate …",
+            "publication_info": {
+              "summary": "B Peng, K Guan, W Zhou, C Jiang… - International Journal of …, 2020 - Elsevier",
+              "authors": [
+                {
+                  "name": "B Peng",
+                  "link": "https://scholar.google.com/citations?user=tkya-dMAAAAJ&hl=en&oi=sra",
+                  "author_id": "tkya-dMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=tkya-dMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Guan",
+                  "link": "https://scholar.google.com/citations?user=YLjpc_cAAAAJ&hl=en&oi=sra",
+                  "author_id": "YLjpc_cAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=YLjpc_cAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "W Zhou",
+                  "link": "https://scholar.google.com/citations?user=6CJeyYUAAAAJ&hl=en&oi=sra",
+                  "author_id": "6CJeyYUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=6CJeyYUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "C Jiang",
+                  "link": "https://scholar.google.com/citations?user=xyb_X44AAAAJ&hl=en&oi=sra",
+                  "author_id": "xyb_X44AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xyb_X44AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "sciencedirect.com",
+                "file_format": "PDF",
+                "link": "https://www.sciencedirect.com/science/article/am/pii/S0303243419313029"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=hmc72uk27tgJ",
+              "cited_by": {
+                "total": 216,
+                "link": "https://scholar.google.com/scholar?cites=15631491734666176390&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "15631491734666176390",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=15631491734666176390&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:hmc72uk27tgJ:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3Ahmc72uk27tgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 13,
+                "link": "https://scholar.google.com/scholar?cluster=15631491734666176390&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "15631491734666176390",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=15631491734666176390&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 10,
+            "title": "Satellite-based crop monitoring and yield estimation—a review",
+            "result_id": "yS-GHX88cg0J",
+            "type": "Pdf",
+            "link": "https://www.academia.edu/download/67153257/46791.pdf",
+            "snippet": "… statistical methods on crop yield forecasting alone should not be the main method of crop yield … Further research on crop yield estimation using high resolution satellite imagery among …",
+            "publication_info": {
+              "summary": "ON Lungu, LM Chabala, C Shepande - J. Agric. Sci, 2020 - academia.edu",
+              "authors": [
+                {
+                  "name": "ON Lungu",
+                  "link": "https://scholar.google.com/citations?user=zRWvZrEAAAAJ&hl=en&oi=sra",
+                  "author_id": "zRWvZrEAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=zRWvZrEAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "LM Chabala",
+                  "link": "https://scholar.google.com/citations?user=iirAUpAAAAAJ&hl=en&oi=sra",
+                  "author_id": "iirAUpAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=iirAUpAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "C Shepande",
+                  "link": "https://scholar.google.com/citations?user=CoFvgNwAAAAJ&hl=en&oi=sra",
+                  "author_id": "CoFvgNwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=CoFvgNwAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "academia.edu",
+                "file_format": "PDF",
+                "link": "https://www.academia.edu/download/67153257/46791.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=yS-GHX88cg0J",
+              "cited_by": {
+                "total": 43,
+                "link": "https://scholar.google.com/scholar?cites=968903386491924425&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "968903386491924425",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=968903386491924425&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:yS-GHX88cg0J:scholar.google.com/&scioq=crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=related%3AyS-GHX88cg0J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=968903386491924425&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020",
+                "cluster_id": "968903386491924425",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&cluster=968903386491924425&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:yS-GHX88cg0J:scholar.google.com/+crop+yield+prediction+satellite+imagery+methods&hl=en&as_sdt=0,5&as_ylo=2018&as_yhi=2020"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2020&as_ylo=2018&engine=google_scholar&hl=en&q=crop+yield+prediction+satellite+imagery+methods&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

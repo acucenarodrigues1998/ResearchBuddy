@@ -1,0 +1,26 @@
+{
+  "id": "remote_work_followups",
+  "description": "Social sciences. Checks that follow-ups that refer back to earlier turns are understood.",
+  "fixture": "fixtures/remote_work_followups.json",
+  "turns": [
+    {
+      "user": "What does research say about remote work and employee productivity?",
+      "expected": [
+        "Summarizes the findings of the papers found"
+      ]
+    },
+    {
+      "user": "What about its effect on mental health?",
+      "expected": [
+        "Understands 'its' as remote work and answers about remote work and mental health"
+      ]
+    },
+    {
+      "user": "Of all the papers you found so far, which one should I read first, and why?",
+      "expected": [
+        "Picks a paper from the references of the two earlier answers only",
+        "Gives a reason for the choice"
+      ]
+    }
+  ]
+}

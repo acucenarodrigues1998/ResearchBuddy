@@ -18,6 +18,8 @@ GOLDEN_SET_FILE = GOLDEN_SET_DIR / "questions.json"
 # Only what is needed to replay a search: the API key is never among them
 KEPT_PARAMS = ("engine", "q", "as_ylo", "as_yhi", "start")
 KEPT_RESPONSE_KEYS = ("organic_results", "serpapi_pagination")
+# What the recording was made from: one golden-set question, or the user turns of a transcript
+HEADER_KEYS = ("id", "question", "turns")
 
 
 class ReplayError(SearchError):
@@ -43,6 +45,7 @@ class SearchRecorder:
     """Collect the live searches of one run, in order, and save them as a fixture."""
 
     def __init__(self, case):
+        """case: a golden-set case, or {"id": ..., "turns": [user messages]} for a transcript."""
         self.case = case
         self.requests = []
 
@@ -52,14 +55,17 @@ class SearchRecorder:
             "response": {key: response[key] for key in KEPT_RESPONSE_KEYS if key in response},
         })
 
-    def save(self, path=None, secrets=()):
-        """Write the fixture. Refuses to write a file that would contain an API key."""
-        if not self.requests:
+    def save(self, path=None, secrets=(), allow_empty=False):
+        """
+        Write the fixture. Refuses to write a file that would contain an API key.
+
+        allow_empty: save a run that made no searches. A transcript can be answered from memory alone.
+        """
+        if not self.requests and not allow_empty:
             raise ValueError("The run made no searches, so there is nothing to save")
         fixture = {
             "format_version": FORMAT_VERSION,
-            "id": self.case["id"],
-            "question": self.case["question"],
+            **{key: self.case[key] for key in HEADER_KEYS if key in self.case},
             "provider": PROVIDER,
             "recorded_at": date.today().isoformat(),
             "requests": self.requests,

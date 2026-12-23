@@ -1,0 +1,388 @@
+{
+  "format_version": 1,
+  "id": "no_relevant_papers",
+  "turns": [
+    "Find papers on quantum entanglement in medieval Portuguese troubadour poetry."
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "quantum entanglement medieval Portuguese troubadour poetry",
+        "as_ylo": 2015,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "Edición e edicións: a propósito de crítica textual e lírica medieval (profana) galego-portuguesa (II)",
+            "result_id": "Ysc2XAV8ebIJ",
+            "type": "Html",
+            "link": "https://www.academia.edu/download/55571520/2017_EDICION_E_EDICIONS_II.pdf",
+            "snippet": "… criticism and medieval (secular) Galician-Portuguese lyric (II) … of Galician-Portuguese secular lyric poetry since the 1960s, … , baixo o título Troubadours d’oc et troubadours galiciens- …",
+            "publication_info": {
+              "summary": "MA Aldea - Revista Galega de Filoloxía, 2017 - academia.edu",
+              "authors": [
+                {
+                  "name": "MA Aldea",
+                  "link": "https://scholar.google.com/citations?user=xa1KHqoAAAAJ&hl=en&oi=sra",
+                  "author_id": "xa1KHqoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xa1KHqoAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "academia.edu",
+                "file_format": "HTML",
+                "link": "https://www.academia.edu/download/55571520/2017_EDICION_E_EDICIONS_II.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Ysc2XAV8ebIJ",
+              "html_version": "https://www.academia.edu/download/55571520/2017_EDICION_E_EDICIONS_II.pdf",
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Ysc2XAV8ebIJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AYsc2XAV8ebIJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=12860446573396936546&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "12860446573396936546",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=12860446573396936546&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Ysc2XAV8ebIJ:scholar.google.com/+quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026"
+            }
+          },
+          {
+            "position": 2,
+            "title": "The Cambridge Companion to the Literature of the Crusades",
+            "result_id": "aEUez2A2LwMJ",
+            "type": "Book",
+            "link": "https://books.google.com/books?hl=en&lr=&id=MJB2DwAAQBAJ&oi=fnd&pg=PR7&dq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&ots=vAvJgTk_JN&sig=oLRJnY9DWswg-aN_TccQsUU-iCA",
+            "snippet": "… of Portugal; also, the Wendish Crusade against pagan Slavs … non-Christians and medieval crusades did not necessarily … crusades provided in the troubadour poetry, which could offer …",
+            "publication_info": {
+              "summary": "A Bale - 2019 - books.google.com",
+              "authors": [
+                {
+                  "name": "A Bale"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=aEUez2A2LwMJ",
+              "cited_by": {
+                "total": 21,
+                "link": "https://scholar.google.com/scholar?cites=229461895438812520&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "229461895438812520",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=229461895438812520&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:aEUez2A2LwMJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AaEUez2A2LwMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 7,
+                "link": "https://scholar.google.com/scholar?cluster=229461895438812520&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "229461895438812520",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=229461895438812520&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "The Poetics of Translation: A Thinking Structure",
+            "result_id": "iCTKb2UpRHYJ",
+            "type": "Book",
+            "link": "https://books.google.com/books?hl=en&lr=&id=U8IAEQAAQBAJ&oi=fnd&pg=PP6&dq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&ots=_jOzj3vpUN&sig=i-jl2UreTVkutPTZpA7J18BhBPc",
+            "snippet": "… into Galician and then Portuguese, I had … troubadour poetry of the medieval Galician-Portuguese songbooks, the cancioneiros.\"70 The love poems of the troubadours are ecstatic poems …",
+            "publication_info": {
+              "summary": "G Robichaud - 2024 - books.google.com",
+              "authors": [
+                {
+                  "name": "G Robichaud"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "scholaris.ca",
+                "file_format": "TXT",
+                "link": "https://umontreal.scholaris.ca/server/api/core/bitstreams/87ba364f-fd11-4905-85df-1c6b7a3dc3aa/content"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=iCTKb2UpRHYJ",
+              "cited_by": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cites=8521981910535775368&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "8521981910535775368",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=8521981910535775368&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:iCTKb2UpRHYJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AiCTKb2UpRHYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=8521981910535775368&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "8521981910535775368",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=8521981910535775368&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 4,
+            "title": "Hybrid Harmony: The Poetics of Discord and the Language of Song from the Troubadours to Dante",
+            "result_id": "bSDkf0IqV4EJ",
+            "link": "https://read.dukeupress.edu/comparative-literature/article-abstract/71/2/139/138556",
+            "snippet": "… and Galician-Portuguese.The descort is a genre characterized by the“discord” of its formal … dezacordar, the theft of the poet’s corasso seems to play on medieval notions of the heart as …",
+            "publication_info": {
+              "summary": "C Davis - Comparative Literature, 2019 - read.dukeupress.edu",
+              "authors": [
+                {
+                  "name": "C Davis"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=bSDkf0IqV4EJ",
+              "cited_by": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cites=9319964418968395885&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "9319964418968395885",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=9319964418968395885&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:bSDkf0IqV4EJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AbSDkf0IqV4EJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cluster=9319964418968395885&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "9319964418968395885",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=9319964418968395885&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 5,
+            "title": "Star-struck, lovesick, poet-musicians: Troubadours and the cultural significance of music in Medieval society",
+            "result_id": "VyoIzf8UVlkJ",
+            "link": "https://www.ideals.illinois.edu/items/132633",
+            "snippet": "… troubadour song as music, in the absence of musical notation for most of the repertory, how troubadour song … subjects of a troubadour songs are the poets themselves rather than the …",
+            "publication_info": {
+              "summary": "K McQueen - 2024 - ideals.illinois.edu",
+              "authors": [
+                {
+                  "name": "K McQueen",
+                  "link": "https://scholar.google.com/citations?user=byd2u8wAAAAJ&hl=en&oi=sra",
+                  "author_id": "byd2u8wAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=byd2u8wAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "illinois.edu",
+                "file_format": "PDF",
+                "link": "https://www.ideals.illinois.edu/items/132633/bitstreams/439952/data.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=VyoIzf8UVlkJ",
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:VyoIzf8UVlkJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AVyoIzf8UVlkJ%3Ascholar.google.com%2F&start=0",
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:VyoIzf8UVlkJ:scholar.google.com/+quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026"
+            }
+          },
+          {
+            "position": 6,
+            "title": "Stimulacrum: virtual perception and real desires",
+            "result_id": "-ZT9AEiXW6IJ",
+            "link": "https://link.springer.com/article/10.1057/s41280-016-0005-3",
+            "snippet": "… Holbein’s Ambassadors has become the darling of medievalists studying troubadours and … big enough for us to avoid the weirdness of quantum mechanics), and we peek at the space …",
+            "publication_info": {
+              "summary": "D Gurnon, AF Harris - postmedieval: a journal of medieval cultural studies, 2016 - Springer",
+              "authors": [
+                {
+                  "name": "D Gurnon"
+                },
+                {
+                  "name": "AF Harris"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=-ZT9AEiXW6IJ",
+              "cited_by": {
+                "total": 1,
+                "link": "https://scholar.google.com/scholar?cites=11699110792535053561&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "11699110792535053561",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=11699110792535053561&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:-ZT9AEiXW6IJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3A-ZT9AEiXW6IJ%3Ascholar.google.com%2F&start=0"
+            }
+          },
+          {
+            "position": 7,
+            "title": "O refrán das cantigas galego-portuguesas: variación e edición",
+            "result_id": "jEr2dGnZThUJ",
+            "type": "Html",
+            "link": "https://www.academia.edu/download/86992786/Ferreiro_Manuel_2022_Refran_cantigas_galego_portuguesas_Variacion_edicion.pdf",
+            "snippet": "… of Galician-Portuguese cantiga poetry (especially among the … in the refrains of medieval Galician troubadour poetry, and to … as the collision of the quantum speed limit with the Landauer …",
+            "publication_info": {
+              "summary": "M Ferreiro - Estudios Románicos, 31 (2022), pp. 433-446, 2022 - academia.edu",
+              "authors": [
+                {
+                  "name": "M Ferreiro",
+                  "link": "https://scholar.google.com/citations?user=XlE5ZlkAAAAJ&hl=en&oi=sra",
+                  "author_id": "XlE5ZlkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=XlE5ZlkAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "academia.edu",
+                "file_format": "HTML",
+                "link": "https://www.academia.edu/download/86992786/Ferreiro_Manuel_2022_Refran_cantigas_galego_portuguesas_Variacion_edicion.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=jEr2dGnZThUJ",
+              "html_version": "https://www.academia.edu/download/86992786/Ferreiro_Manuel_2022_Refran_cantigas_galego_portuguesas_Variacion_edicion.pdf",
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:jEr2dGnZThUJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3AjEr2dGnZThUJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 9,
+                "link": "https://scholar.google.com/scholar?cluster=1535403569937009292&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "1535403569937009292",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=1535403569937009292&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:jEr2dGnZThUJ:scholar.google.com/+quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026"
+            }
+          },
+          {
+            "position": 8,
+            "title": "Poetry and Mind: Tractatus Poetico-Philosophicus",
+            "result_id": "up_LjXA94-oJ",
+            "type": "Book",
+            "link": "https://books.google.com/books?hl=en&lr=&id=9r-IDwAAQBAJ&oi=fnd&pg=PP1&dq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&ots=y4hrhsXnKS&sig=C0e33OMzMaQXP1_Oe0DPhFYFalA",
+            "snippet": "… Poetry grants us the ability to move “beyond the limits of … foremost an interdisciplinary study of poetry, drawing on literary … This essay shows that poetry—a very widespread and possibly …",
+            "publication_info": {
+              "summary": "L Dubreuil - 2018 - books.google.com",
+              "authors": [
+                {
+                  "name": "L Dubreuil"
+                }
+              ]
+            },
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=up_LjXA94-oJ",
+              "cited_by": {
+                "total": 12,
+                "link": "https://scholar.google.com/scholar?cites=16925439378213019578&as_sdt=2005&sciodt=0,5&hl=en",
+                "cites_id": "16925439378213019578",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=2005&cites=16925439378213019578&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:up_LjXA94-oJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3Aup_LjXA94-oJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=16925439378213019578&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "16925439378213019578",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=16925439378213019578&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 9,
+            "title": "Amorocenic baroque: the media technological complexification of romantic love",
+            "result_id": "pLLGhmQJUgcJ",
+            "link": "https://researchinnovation.kingston.ac.uk/en/publications/amorocenic-baroque-the-media-technological-complexification-of-ro/",
+            "snippet": "… key mediatic moments or events of complexification from medieval myth through the (post-)… on from the principle of nonlocality in quantum physics, where non-proximate matter is …",
+            "publication_info": {
+              "summary": "S Chaudhry - 2026 - researchinnovation.kingston.ac.uk",
+              "authors": [
+                {
+                  "name": "S Chaudhry"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "kingston.ac.uk",
+                "file_format": "PDF",
+                "link": "https://researchinnovation.kingston.ac.uk/files/51238027/Chaudhry-S-51237965.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=pLLGhmQJUgcJ",
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:pLLGhmQJUgcJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3ApLLGhmQJUgcJ%3Ascholar.google.com%2F&start=0",
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:pLLGhmQJUgcJ:scholar.google.com/+quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026"
+            }
+          },
+          {
+            "position": 10,
+            "title": "For an Atlas of Intellectual Migrations in the Mediterranean of the Thirteenth Century",
+            "result_id": "8orwQ4HIerUJ",
+            "link": "https://hal.science/hal-04936938/",
+            "snippet": "… poetry, chiefly in imitation of the Provençal troubadours, … School of Poetry, composed of poets expressing themselves in … , medieval Tuscan), and more specifically of the troubadours …",
+            "publication_info": {
+              "summary": "V Manzari, J Moulin, F Manzari - The International Journal of Literary …, 2024 - hal.science",
+              "authors": [
+                {
+                  "name": "V Manzari"
+                },
+                {
+                  "name": "J Moulin",
+                  "link": "https://scholar.google.com/citations?user=gLzEp_kAAAAJ&hl=en&oi=sra",
+                  "author_id": "gLzEp_kAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=gLzEp_kAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "F Manzari",
+                  "link": "https://scholar.google.com/citations?user=cV2pgE8AAAAJ&hl=en&oi=sra",
+                  "author_id": "cV2pgE8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=cV2pgE8AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "hal.science",
+                "file_format": "PDF",
+                "link": "https://hal.science/hal-04936938/document"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=8orwQ4HIerUJ",
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:8orwQ4HIerUJ:scholar.google.com/&scioq=quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=related%3A8orwQ4HIerUJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 8,
+                "link": "https://scholar.google.com/scholar?cluster=13076984925539830514&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026",
+                "cluster_id": "13076984925539830514",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&cluster=13076984925539830514&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:8orwQ4HIerUJ:scholar.google.com/+quantum+entanglement+medieval+Portuguese+troubadour+poetry&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2026"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C5&as_yhi=2026&as_ylo=2015&engine=google_scholar&hl=en&q=quantum+entanglement+medieval+Portuguese+troubadour+poetry&start=70"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ambiguous_term",
+  "description": "Ambiguous term. Checks that the agent makes its interpretation clear.",
+  "fixture": "fixtures/ambiguous_term.json",
+  "turns": [
+    {
+      "user": "Find papers about transformers.",
+      "expected": [
+        "Says which meaning it used (machine learning models or electrical transformers), or asks which one is meant",
+        "The references match the meaning it used"
+      ]
+    }
+  ]
+}

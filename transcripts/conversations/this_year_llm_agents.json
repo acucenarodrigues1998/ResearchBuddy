@@ -1,0 +1,15 @@
+{
+  "id": "this_year_llm_agents",
+  "description": "Computer science. Checks that the agent turns 'this year' into a year filter.",
+  "fixture": "fixtures/this_year_llm_agents.json",
+  "turns": [
+    {
+      "user": "What papers were published this year on evaluating LLM-based agents?",
+      "expected": [
+        "Searches with the current year as both the first and the last year (in replay: the year of the recording)",
+        "Every reference is from that year",
+        "Says so if few papers were found"
+      ]
+    }
+  ]
+}

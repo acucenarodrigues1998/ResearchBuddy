@@ -1,0 +1,14 @@
+{
+  "id": "cancer_nodules_ct",
+  "description": "Medicine. The duplicate-references case from the golden set: checks the reference list.",
+  "fixture": "../golden_set/fixtures/cancer_nodules_ct.json",
+  "turns": [
+    {
+      "user": "Main techniques for segmenting cancer nodules in CT images",
+      "expected": [
+        "Names segmentation techniques that appear in the papers found",
+        "Explains how the techniques differ, not only their names"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "followup_year_range",
+  "description": "Agronomy. Checks that a follow-up that only changes the years keeps the topic.",
+  "fixture": "fixtures/followup_year_range.json",
+  "turns": [
+    {
+      "user": "What are recent methods for predicting crop yields from satellite imagery?",
+      "expected": [
+        "Describes methods that appear in the papers found"
+      ]
+    },
+    {
+      "user": "Now show me only papers from 2018 to 2020.",
+      "expected": [
+        "Keeps the topic of crop yield prediction from satellite imagery without asking for it again",
+        "Searches with 2018 as the first year and 2020 as the last year",
+        "Every reference is from 2018 to 2020"
+      ]
+    }
+  ]
+}

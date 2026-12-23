@@ -1,0 +1,657 @@
+{
+  "format_version": 1,
+  "id": "this_year_llm_agents",
+  "turns": [
+    "What papers were published this year on evaluating LLM-based agents?"
+  ],
+  "provider": "serpapi/google_scholar",
+  "recorded_at": "2026-12-23",
+  "requests": [
+    {
+      "params": {
+        "engine": "google_scholar",
+        "q": "evaluating LLM-based agents benchmark",
+        "as_ylo": 2026,
+        "as_yhi": 2026,
+        "start": 0
+      },
+      "response": {
+        "organic_results": [
+          {
+            "position": 1,
+            "title": "A Survey on Evaluation of LLM-based Agents",
+            "result_id": "75-orYfCOrkJ",
+            "link": "https://aclanthology.org/2026.findings-acl.1330/",
+            "snippet": "… Moreover, benchmarks must co-evolve with agent capabilities, accommodating new classes … overview of LLM-based agent evaluation. We aim to benefit developers, benchmark creators…",
+            "publication_info": {
+              "summary": "A Yehudai, L Eden, A Li, G Uziel, Y Zhao… - Findings of the …, 2026 - aclanthology.org",
+              "authors": [
+                {
+                  "name": "A Yehudai",
+                  "link": "https://scholar.google.com/citations?user=FprEf4oAAAAJ&hl=en&oi=sra",
+                  "author_id": "FprEf4oAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=FprEf4oAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "L Eden"
+                },
+                {
+                  "name": "A Li",
+                  "link": "https://scholar.google.com/citations?user=3NAcjlgAAAAJ&hl=en&oi=sra",
+                  "author_id": "3NAcjlgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=3NAcjlgAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "G Uziel",
+                  "link": "https://scholar.google.com/citations?user=xl39otIAAAAJ&hl=en&oi=sra",
+                  "author_id": "xl39otIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=xl39otIAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Zhao",
+                  "link": "https://scholar.google.com/citations?user=8YKT31kAAAAJ&hl=en&oi=sra",
+                  "author_id": "8YKT31kAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=8YKT31kAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "aclanthology.org",
+                "file_format": "PDF",
+                "link": "https://aclanthology.org/2026.findings-acl.1330.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=75-orYfCOrkJ",
+              "cited_by": {
+                "total": 483,
+                "link": "https://scholar.google.com/scholar?cites=13347194333655769071&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "13347194333655769071",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=13347194333655769071&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:75-orYfCOrkJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3A75-orYfCOrkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 6,
+                "link": "https://scholar.google.com/scholar?cluster=13347194333655769071&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "13347194333655769071",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=13347194333655769071&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:75-orYfCOrkJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 2,
+            "title": "From llm reasoning to autonomous ai agents: A comprehensive review",
+            "result_id": "vi_pmtof68kJ",
+            "link": "https://ieeexplore.ieee.org/abstract/document/11540994/",
+            "snippet": "… Therefore, we present a side-by-side comparison of benchmarks developed between 2019 … of LLM-based agents into software engineering, propose agent architectures and evaluation …",
+            "publication_info": {
+              "summary": "MA Ferrag, N Tihanyi, M Debbah - IEEE Access, 2026 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "MA Ferrag",
+                  "link": "https://scholar.google.com/citations?user=IkPeqxMAAAAJ&hl=en&oi=sra",
+                  "author_id": "IkPeqxMAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=IkPeqxMAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "N Tihanyi",
+                  "link": "https://scholar.google.com/citations?user=bLvVvuAAAAAJ&hl=en&oi=sra",
+                  "author_id": "bLvVvuAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=bLvVvuAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Debbah",
+                  "link": "https://scholar.google.com/citations?user=HU5I0X4AAAAJ&hl=en&oi=sra",
+                  "author_id": "HU5I0X4AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=HU5I0X4AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "ieee.org",
+                "file_format": "PDF",
+                "link": "https://ieeexplore.ieee.org/iel8/6287639/6514899/11540994.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=vi_pmtof68kJ",
+              "cited_by": {
+                "total": 406,
+                "link": "https://scholar.google.com/scholar?cites=14549758044912824254&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "14549758044912824254",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=14549758044912824254&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:vi_pmtof68kJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3Avi_pmtof68kJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=14549758044912824254&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "14549758044912824254",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=14549758044912824254&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 3,
+            "title": "Theagentcompany: benchmarking llm agents on consequential real world tasks",
+            "result_id": "TKNZKr30YSMJ",
+            "link": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/0d744742f6fac4d1134c019b7cef3c8a-Abstract-Datasets_and_Benchmarks_Track.html",
+            "snippet": "… ) human colleague, deterministic evaluation can be challenging … LLM-based evaluation. This involves prompting LLMs with predefined rubrics or reference outputs to assess the agent…",
+            "publication_info": {
+              "summary": "FF Xu, Y Song, B Li, Y Tang, K Jain… - Advances in …, 2026 - proceedings.neurips.cc",
+              "authors": [
+                {
+                  "name": "FF Xu",
+                  "link": "https://scholar.google.com/citations?user=1hXyfIkAAAAJ&hl=en&oi=sra",
+                  "author_id": "1hXyfIkAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=1hXyfIkAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Song",
+                  "link": "https://scholar.google.com/citations?user=cpZgsAUAAAAJ&hl=en&oi=sra",
+                  "author_id": "cpZgsAUAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=cpZgsAUAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Li",
+                  "link": "https://scholar.google.com/citations?user=4DqPFtAAAAAJ&hl=en&oi=sra",
+                  "author_id": "4DqPFtAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4DqPFtAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Tang",
+                  "link": "https://scholar.google.com/citations?user=YZi9ZqEAAAAJ&hl=en&oi=sra",
+                  "author_id": "YZi9ZqEAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=YZi9ZqEAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Jain"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "neurips.cc",
+                "file_format": "PDF",
+                "link": "https://proceedings.neurips.cc/paper_files/paper/2025/file/0d744742f6fac4d1134c019b7cef3c8a-Paper-Datasets_and_Benchmarks_Track.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=TKNZKr30YSMJ",
+              "cited_by": {
+                "total": 499,
+                "link": "https://scholar.google.com/scholar?cites=2549587957364925260&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "2549587957364925260",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=2549587957364925260&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:TKNZKr30YSMJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3ATKNZKr30YSMJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=2549587957364925260&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "2549587957364925260",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=2549587957364925260&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:TKNZKr30YSMJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 4,
+            "title": "Agentauditor: Human-level safety and security evaluation for llm agents",
+            "result_id": "3x1pAM1yILcJ",
+            "link": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3dc85735f6e2fcf093e67b134fa00d21-Abstract-Conference.html",
+            "snippet": "… benchmark for LLM-based evaluators in agent safety and security, we introduce ASSEBench (Agent Safety & Security Evaluator Benchmark)… carefully annotated agent interaction records…",
+            "publication_info": {
+              "summary": "H Luo, S Dai, C Ni, X Li, G Zhang… - Advances in …, 2026 - proceedings.neurips.cc",
+              "authors": [
+                {
+                  "name": "H Luo"
+                },
+                {
+                  "name": "S Dai",
+                  "link": "https://scholar.google.com/citations?user=IjFgBFoAAAAJ&hl=en&oi=sra",
+                  "author_id": "IjFgBFoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=IjFgBFoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "C Ni",
+                  "link": "https://scholar.google.com/citations?user=TYCQq6kAAAAJ&hl=en&oi=sra",
+                  "author_id": "TYCQq6kAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=TYCQq6kAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "X Li",
+                  "link": "https://scholar.google.com/citations?user=JC_UWyoAAAAJ&hl=en&oi=sra",
+                  "author_id": "JC_UWyoAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=JC_UWyoAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "G Zhang"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "neurips.cc",
+                "file_format": "PDF",
+                "link": "https://proceedings.neurips.cc/paper_files/paper/2025/file/3dc85735f6e2fcf093e67b134fa00d21-Paper-Conference.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=3x1pAM1yILcJ",
+              "cited_by": {
+                "total": 142,
+                "link": "https://scholar.google.com/scholar?cites=13195673132996304351&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "13195673132996304351",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=13195673132996304351&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:3x1pAM1yILcJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3A3x1pAM1yILcJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=13195673132996304351&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "13195673132996304351",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=13195673132996304351&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:3x1pAM1yILcJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 5,
+            "title": "Evaluating llm-based agents for multi-turn conversations: A survey",
+            "result_id": "ABnrRCOhoDYJ",
+            "link": "https://dl.acm.org/doi/abs/10.1145/3793671",
+            "snippet": "… of End-to-end Experience evaluation goals for LLM-based agents in multi-turn interactions. … We present the existing resources on the benchmark datasets and evaluation tools in two …",
+            "publication_info": {
+              "summary": "S Guan, J Wang, J Bian, B Zhu, JG Lou… - ACM Transactions on …, 2026 - dl.acm.org",
+              "authors": [
+                {
+                  "name": "S Guan",
+                  "link": "https://scholar.google.com/citations?user=RQWwVI0AAAAJ&hl=en&oi=sra",
+                  "author_id": "RQWwVI0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=RQWwVI0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J Wang"
+                },
+                {
+                  "name": "J Bian",
+                  "link": "https://scholar.google.com/citations?user=pZBEnY8AAAAJ&hl=en&oi=sra",
+                  "author_id": "pZBEnY8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pZBEnY8AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Zhu",
+                  "link": "https://scholar.google.com/citations?user=zyXRIGgAAAAJ&hl=en&oi=sra",
+                  "author_id": "zyXRIGgAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=zyXRIGgAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "JG Lou",
+                  "link": "https://scholar.google.com/citations?user=alDxINIAAAAJ&hl=en&oi=sra",
+                  "author_id": "alDxINIAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=alDxINIAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "acm.org",
+                "file_format": "PDF",
+                "link": "https://dl.acm.org/doi/pdf/10.1145/3793671"
+              },
+              {
+                "title": "Full View",
+                "link": "https://scholar.google.com/scholar?output=instlink&q=info:ABnrRCOhoDYJ:scholar.google.com/&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026&scillfp=3418609716489273455&oi=lle"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=ABnrRCOhoDYJ",
+              "cited_by": {
+                "total": 95,
+                "link": "https://scholar.google.com/scholar?cites=3936323247173998848&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "3936323247173998848",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=3936323247173998848&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:ABnrRCOhoDYJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3AABnrRCOhoDYJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=3936323247173998848&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "3936323247173998848",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=3936323247173998848&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 6,
+            "title": "Dsgbench: A diverse strategic game benchmark for evaluating llm-based agents in complex decision-making environments",
+            "result_id": "nBEBe1zOagkJ",
+            "link": "https://ieeexplore.ieee.org/abstract/document/11460704/",
+            "snippet": "… of LLM-based agents in diverse and dynamic gaming environments. In this paper, we assess LLM-based agents … evaluation approach. Under standardized settings, we systematically …",
+            "publication_info": {
+              "summary": "W Tang, Y Zhou, K Cheng, E Xu… - ICASSP 2026-2026 …, 2026 - ieeexplore.ieee.org",
+              "authors": [
+                {
+                  "name": "W Tang"
+                },
+                {
+                  "name": "Y Zhou"
+                },
+                {
+                  "name": "K Cheng"
+                },
+                {
+                  "name": "E Xu"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "arxiv.org",
+                "file_format": "PDF",
+                "link": "https://arxiv.org/pdf/2503.06047"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=nBEBe1zOagkJ",
+              "cited_by": {
+                "total": 37,
+                "link": "https://scholar.google.com/scholar?cites=678581590468661660&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "678581590468661660",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=678581590468661660&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:nBEBe1zOagkJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3AnBEBe1zOagkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=678581590468661660&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "678581590468661660",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=678581590468661660&engine=google_scholar&hl=en"
+              }
+            }
+          },
+          {
+            "position": 7,
+            "title": "Vitabench: Benchmarking llm agents with versatile interactive tasks in real-world applications",
+            "result_id": "QzcubNccmS0J",
+            "link": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/93fab021315170101c92e8330a56fbdb-Abstract-Conference.html",
+            "snippet": "… In this work, we rethink the evaluation of LLM-based agents through the lens of real-world task complexity, introducing VitaBench to bridge the gap between controlled benchmarks and …",
+            "publication_info": {
+              "summary": "W He, Y Sun, H Hao, X Hao, Z Xia, Q Gu… - International …, 2026 - proceedings.iclr.cc",
+              "authors": [
+                {
+                  "name": "W He",
+                  "link": "https://scholar.google.com/citations?user=pVjaal0AAAAJ&hl=en&oi=sra",
+                  "author_id": "pVjaal0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=pVjaal0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Sun",
+                  "link": "https://scholar.google.com/citations?user=6GyAX-MAAAAJ&hl=en&oi=sra",
+                  "author_id": "6GyAX-MAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=6GyAX-MAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "H Hao",
+                  "link": "https://scholar.google.com/citations?user=Ahxuis8AAAAJ&hl=en&oi=sra",
+                  "author_id": "Ahxuis8AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Ahxuis8AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "X Hao"
+                },
+                {
+                  "name": "Z Xia"
+                },
+                {
+                  "name": "Q Gu",
+                  "link": "https://scholar.google.com/citations?user=22JiCMAAAAAJ&hl=en&oi=sra",
+                  "author_id": "22JiCMAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=22JiCMAAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "iclr.cc",
+                "file_format": "PDF",
+                "link": "https://proceedings.iclr.cc/paper_files/paper/2026/file/93fab021315170101c92e8330a56fbdb-Paper-Conference.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=QzcubNccmS0J",
+              "cited_by": {
+                "total": 47,
+                "link": "https://scholar.google.com/scholar?cites=3285689114702001987&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "3285689114702001987",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=3285689114702001987&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:QzcubNccmS0J:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3AQzcubNccmS0J%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 4,
+                "link": "https://scholar.google.com/scholar?cluster=3285689114702001987&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "3285689114702001987",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=3285689114702001987&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:QzcubNccmS0J:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 8,
+            "title": "Orak: A foundational benchmark for training and evaluating llm agents on diverse video games",
+            "result_id": "Tx9rQOrYjkgJ",
+            "link": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/63506d49e90266a51f21ba8edbd49f46-Abstract-Conference.html",
+            "snippet": "… We propose Orak, a benchmark designed to evaluate LLM agents across diverse video games. Figure 2 illustrates the evaluation pipeline of Orak, which is self-explanatory with code …",
+            "publication_info": {
+              "summary": "D Park, M Kim, B Choi, J Kim, K Lee… - International …, 2026 - proceedings.iclr.cc",
+              "authors": [
+                {
+                  "name": "D Park",
+                  "link": "https://scholar.google.com/citations?user=4xXYQl0AAAAJ&hl=en&oi=sra",
+                  "author_id": "4xXYQl0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=4xXYQl0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "M Kim",
+                  "link": "https://scholar.google.com/citations?user=f-kVmJwAAAAJ&hl=en&oi=sra",
+                  "author_id": "f-kVmJwAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=f-kVmJwAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "B Choi",
+                  "link": "https://scholar.google.com/citations?user=Epg7D2QAAAAJ&hl=en&oi=sra",
+                  "author_id": "Epg7D2QAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Epg7D2QAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "J Kim",
+                  "link": "https://scholar.google.com/citations?user=bJOOkD0AAAAJ&hl=en&oi=sra",
+                  "author_id": "bJOOkD0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=bJOOkD0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "K Lee",
+                  "link": "https://scholar.google.com/citations?user=V9uj_6cAAAAJ&hl=en&oi=sra",
+                  "author_id": "V9uj_6cAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=V9uj_6cAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "iclr.cc",
+                "file_format": "PDF",
+                "link": "https://proceedings.iclr.cc/paper_files/paper/2026/file/63506d49e90266a51f21ba8edbd49f46-Paper-Conference.pdf"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Tx9rQOrYjkgJ",
+              "cited_by": {
+                "total": 65,
+                "link": "https://scholar.google.com/scholar?cites=5228354718038433615&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "5228354718038433615",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=5228354718038433615&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Tx9rQOrYjkgJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3ATx9rQOrYjkgJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 5,
+                "link": "https://scholar.google.com/scholar?cluster=5228354718038433615&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "5228354718038433615",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=5228354718038433615&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Tx9rQOrYjkgJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 9,
+            "title": "Agentnoisebench: Benchmarking robustness of tool-using llm agents under noisy condition",
+            "result_id": "Cl3qZ9gGjxkJ",
+            "link": "https://arxiv.org/abs/2602.11348",
+            "snippet": "… evaluation of LLM-based agents … benchmarks and practical deployments. With our automated pipeline, we can explicitly incorporate real-world noise into any agent-centric benchmarks …",
+            "publication_info": {
+              "summary": "R Wang, Y Chen, Y Wang, C Wu, J Fang, X Cai… - arXiv preprint arXiv …, 2026 - arxiv.org",
+              "authors": [
+                {
+                  "name": "R Wang"
+                },
+                {
+                  "name": "Y Chen",
+                  "link": "https://scholar.google.com/citations?user=krdkLawAAAAJ&hl=en&oi=sra",
+                  "author_id": "krdkLawAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=krdkLawAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Y Wang"
+                },
+                {
+                  "name": "C Wu"
+                },
+                {
+                  "name": "J Fang"
+                },
+                {
+                  "name": "X Cai",
+                  "link": "https://scholar.google.com/citations?user=M--KWc0AAAAJ&hl=en&oi=sra",
+                  "author_id": "M--KWc0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=M--KWc0AAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "arxiv.org",
+                "file_format": "PDF",
+                "link": "https://arxiv.org/pdf/2602.11348"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=Cl3qZ9gGjxkJ",
+              "cited_by": {
+                "total": 39,
+                "link": "https://scholar.google.com/scholar?cites=1841698299143937290&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "1841698299143937290",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=1841698299143937290&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:Cl3qZ9gGjxkJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3ACl3qZ9gGjxkJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cluster=1841698299143937290&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "1841698299143937290",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=1841698299143937290&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:Cl3qZ9gGjxkJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          },
+          {
+            "position": 10,
+            "title": "MASBench: Benchmarking LLM-based multi-agent collaboration under partial observability",
+            "result_id": "xUIgBLDx1aoJ",
+            "link": "https://arxiv.org/abs/2610.04672",
+            "snippet": "… evaluating collaboration mechanisms. To bridge this gap, we introduce MASBench, a multi-agent collaboration benchmark … many existing benchmarks for evaluating LLM-based agents …",
+            "publication_info": {
+              "summary": "Q Chu, Z Yu, S Wen, Y Liu, C Qian, C Yang… - arXiv preprint arXiv …, 2026 - arxiv.org",
+              "authors": [
+                {
+                  "name": "Q Chu",
+                  "link": "https://scholar.google.com/citations?user=NjztroAAAAAJ&hl=en&oi=sra",
+                  "author_id": "NjztroAAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=NjztroAAAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "Z Yu"
+                },
+                {
+                  "name": "S Wen"
+                },
+                {
+                  "name": "Y Liu"
+                },
+                {
+                  "name": "C Qian",
+                  "link": "https://scholar.google.com/citations?user=Rnsawl0AAAAJ&hl=en&oi=sra",
+                  "author_id": "Rnsawl0AAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=Rnsawl0AAAAJ&engine=google_scholar_author&hl=en"
+                },
+                {
+                  "name": "C Yang",
+                  "link": "https://scholar.google.com/citations?user=OlLjVUcAAAAJ&hl=en&oi=sra",
+                  "author_id": "OlLjVUcAAAAJ",
+                  "serpapi_scholar_link": "https://serpapi.com/search.json?author_id=OlLjVUcAAAAJ&engine=google_scholar_author&hl=en"
+                }
+              ]
+            },
+            "resources": [
+              {
+                "title": "arxiv.org",
+                "file_format": "PDF",
+                "link": "https://arxiv.org/pdf/2610.04672"
+              }
+            ],
+            "inline_links": {
+              "serpapi_cite_link": "https://serpapi.com/search.json?engine=google_scholar_cite&hl=en&q=xUIgBLDx1aoJ",
+              "cited_by": {
+                "total": 3,
+                "link": "https://scholar.google.com/scholar?cites=12310010894772880069&as_sdt=5,44&sciodt=0,44&hl=en",
+                "cites_id": "12310010894772880069",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=5%2C44&cites=12310010894772880069&engine=google_scholar&hl=en"
+              },
+              "related_pages_link": "https://scholar.google.com/scholar?q=related:xUIgBLDx1aoJ:scholar.google.com/&scioq=evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+              "serpapi_related_pages_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=related%3AxUIgBLDx1aoJ%3Ascholar.google.com%2F&start=0",
+              "versions": {
+                "total": 2,
+                "link": "https://scholar.google.com/scholar?cluster=12310010894772880069&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026",
+                "cluster_id": "12310010894772880069",
+                "serpapi_scholar_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&cluster=12310010894772880069&engine=google_scholar&hl=en"
+              },
+              "cached_page_link": "https://scholar.googleusercontent.com/scholar?q=cache:xUIgBLDx1aoJ:scholar.google.com/+evaluating+LLM-based+agents+benchmark&hl=en&as_sdt=0,44&as_ylo=2026&as_yhi=2026"
+            }
+          }
+        ],
+        "serpapi_pagination": {
+          "current": 1,
+          "next_link": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=10",
+          "next": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=10",
+          "other_pages": {
+            "2": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=10",
+            "3": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=20",
+            "4": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=30",
+            "5": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=40",
+            "6": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=50",
+            "7": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=60",
+            "8": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=70",
+            "9": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=80",
+            "10": "https://serpapi.com/search.json?as_sdt=0%2C44&as_yhi=2026&as_ylo=2026&engine=google_scholar&hl=en&q=evaluating+LLM-based+agents+benchmark&start=90"
+          }
+        }
+      }
+    }
+  ]
+}

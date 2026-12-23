@@ -134,3 +134,6 @@ celerybeat-schedule
 
 # dotenv
 .env
+
+# Reports of the regression transcripts
+transcript_runs/
