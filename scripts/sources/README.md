@@ -10,6 +10,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 | [arxiv.py](arxiv.py) | `ArxivSource`: preprints from the arXiv API |
 | [semantic_scholar.py](semantic_scholar.py) | `SemanticScholarSource`: papers from the Semantic Scholar API |
 | [openalex.py](openalex.py) | `OpenAlexSource`: works from the OpenAlex catalog |
+| [pubmed.py](pubmed.py) | `PubMedSource`: biomedical papers through the NCBI E-utilities |
 | [fake.py](fake.py) | `FakeSource`, an in-memory source for tests |
 | [../../tests/source_contract.py](../../tests/source_contract.py) | The contract test that every adapter must pass |
 
@@ -55,6 +56,7 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 | `arxiv` | `SEARCH_SOURCES` names it. No key needed | Not on by default, because the agent has no tool for it yet. Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
 | `semantic_scholar` | `SEARCH_SOURCES` names it. `SEMANTIC_SCHOLAR_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search. Hyphens in the query become spaces, because the API finds nothing for terms with a hyphen. `abstract` is often empty, for legal reasons |
 | `openalex` | `SEARCH_SOURCES` names it. `OPENALEX_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search, and at most 100 authors per paper. Searches titles, abstracts, keywords and some full texts; `"quoted phrases"` stay together, and other search syntax is removed. OpenAlex returns each abstract as an index of words and positions, and the adapter puts the words back in order. `abstract` is empty when OpenAlex has none, which is common |
+| `pubmed` | `SEARCH_SOURCES` names it. `NCBI_API_KEY` and `NCBI_EMAIL` are optional | Not on by default, because the agent has no tool for it yet. Each search takes two requests: one for the IDs, one for the records. At most 100 papers per search. `"quoted phrases"` stay together; other search syntax and the words and, or and not are removed, because PubMed reads them as operators. Structured abstracts keep their section labels. Results can include book chapters |
 
 arXiv's [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. The adapter enforces this inside one process only.
 
@@ -70,6 +72,8 @@ Metadata is CC0; link to the abstract page instead of serving the PDFs.
 Semantic Scholar works without a key, but all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The adapter starts at most one request per second in each process, and retries 429, 5xx, timeouts and connection errors with growing waits, within 30 seconds for the whole search. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, and not to share the key.
 
 OpenAlex gives each [free key](https://help.openalex.org/api/authentication/) $1 of use per day. Without a key, everyone on the same network shares $0.10 per day. One search costs $0.001, so that is about 1,000 or 100 searches. When the daily limit is reached, the adapter fails at once and tells the user to try again tomorrow. It retries other 429s, 5xx, timeouts and connection errors, within 30 seconds for the whole search. The data is CC0: attribution is welcome, but not required.
+
+NCBI allows 3 requests per second without a key, and 10 with a [free key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317). The adapter respects this inside one process, and retries 429, 5xx, timeouts and connection errors, within about 30 seconds for the whole search. The [usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) asks distributed software to send a tool name and a contact email: set `NCBI_EMAIL` to send yours. It also asks you to show NCBI's disclaimer and copyright notice to your users, and says that publishers or authors may hold the copyright of the abstracts.
 
 ## The registry
 
