@@ -85,16 +85,22 @@ class SearchSource(Protocol):
     """A research source, such as Google Scholar or OpenAlex, behind one interface.
 
     name: a short identifier, such as "google_scholar". It is the name used in the registry and in Paper.source.
+    label: the name that people read, such as "Google Scholar".
+    good_for: one or two sentences that tell the agent what the source covers and when to use it.
 
-    search(query, limit) returns at most `limit` papers for `query`, best match first:
+    search(query, limit, year_from, year_to) returns at most `limit` papers for `query`, best match first, published
+    between the two years, both included. Without a year, there is no limit on that side (Google Scholar has its own rule):
     - an empty list when nothing matches. No match is not an error;
     - ValueError when the query is blank or the limit is below 1;
     - a scripts.errors.SearchError (or a subclass) when the source fails. The message must never contain an API key.
     """
 
     name: str
+    label: str
+    good_for: str
 
-    def search(self, query: str, limit: int) -> list[Paper]: ...
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]: ...
 
 
 def check_search_args(query: str, limit: int) -> str:
@@ -104,3 +110,13 @@ def check_search_args(query: str, limit: int) -> str:
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
         raise ValueError(f"The limit must be a positive integer, not {limit!r}")
     return query.strip()
+
+
+def resolve_years(year_from: int | None, year_to: int | None) -> tuple[int, int]:
+    """Fill in the missing years of a search, which covers the last two years by default. Raises ValueError."""
+    current_year = datetime.now().year
+    year_to = min(year_to or current_year, current_year)  # no paper is published in the future
+    year_from = year_from or year_to - 2
+    if year_from > year_to:
+        raise ValueError(f"year_from ({year_from}) must not be after year_to ({year_to})")
+    return year_from, year_to

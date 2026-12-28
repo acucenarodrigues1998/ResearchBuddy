@@ -37,15 +37,19 @@ A frozen dataclass. Each adapter turns its provider's results into `Paper` objec
 
 ```python
 class SearchSource(Protocol):
-    name: str
-    def search(self, query: str, limit: int) -> list[Paper]: ...
+    name: str      # "openalex": used in the registry and in Paper.source
+    label: str     # "OpenAlex": what people read
+    good_for: str  # one or two sentences that tell the agent when to use the source
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]: ...
 ```
 
-It is a `typing.Protocol`: an adapter does not inherit from it, it only needs the same attribute and method. `isinstance(obj, SearchSource)` works.
+It is a `typing.Protocol`: an adapter does not inherit from it, it only needs the same attributes and method. `isinstance(obj, SearchSource)` works.
 
-`search(query, limit)`:
+`search(query, limit, year_from, year_to)`:
 
 - returns at most `limit` papers, best match first, each with `source == name`;
+- returns only papers published between the two years, both included. Without a year, there is no limit on that side, except in `google_scholar`, which then uses the last two years;
 - returns an empty list when nothing matches. No match is not an error;
 - raises `ValueError` when the query is blank or the limit is below 1. Call `check_search_args(query, limit)` to apply this rule the same way in every adapter;
 - raises `scripts.errors.SearchError`, or a subclass, when the source fails. The message must never contain an API key or a request URL that holds one. The app turns these errors into messages for the user. The default messages are about SerpAPI, so other sources pass their own: `SearchError(reason, user_message=...)`.
@@ -54,18 +58,18 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 
 | Name | Enabled when | Notes |
 |---|---|---|
-| `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Reads at most 4 pages per search, because each one is billed, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
-| `arxiv` | `SEARCH_SOURCES` names it. No key needed | Not on by default, because the agent has no tool for it yet. Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
-| `semantic_scholar` | `SEARCH_SOURCES` names it. `SEMANTIC_SCHOLAR_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search. Hyphens in the query become spaces, because the API finds nothing for terms with a hyphen. `abstract` is often empty, for legal reasons |
-| `openalex` | `SEARCH_SOURCES` names it. `OPENALEX_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search, and at most 100 authors per paper. Searches titles, abstracts, keywords and some full texts; `"quoted phrases"` stay together, and other search syntax is removed. OpenAlex returns each abstract as an index of words and positions, and the adapter puts the words back in order. `abstract` is empty when OpenAlex has none, which is common |
-| `pubmed` | `SEARCH_SOURCES` names it. `NCBI_API_KEY` and `NCBI_EMAIL` are optional | Not on by default, because the agent has no tool for it yet. Each search takes two requests: one for the IDs, one for the records. At most 100 papers per search. `"quoted phrases"` stay together; other search syntax and the words and, or and not are removed, because PubMed reads them as operators. Structured abstracts keep their section labels. Results can include book chapters |
+| `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Reads at most 4 pages per search, because each one is billed, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. |
+| `arxiv` | Always. No key needed | Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
+| `semantic_scholar` | `SEMANTIC_SCHOLAR_API_KEY` is set, or `SEARCH_SOURCES` names it | Off by default without a key, because the anonymous limit is often exhausted. At most 100 papers per search. Hyphens in the query become spaces, because the API finds nothing for terms with a hyphen. `abstract` is often empty, for legal reasons |
+| `openalex` | Always. `OPENALEX_API_KEY` is optional | At most 100 papers per search, and at most 100 authors per paper. Searches titles, abstracts, keywords and some full texts; `"quoted phrases"` stay together, and other search syntax is removed. OpenAlex returns each abstract as an index of words and positions, and the adapter puts the words back in order. `abstract` is empty when OpenAlex has none, which is common |
+| `pubmed` | Always. `NCBI_API_KEY` and `NCBI_EMAIL` are optional | Each search takes two requests: one for the IDs, one for the records. At most 100 papers per search. `"quoted phrases"` stay together; other search syntax and the words and, or and not are removed, because PubMed reads them as operators. Structured abstracts keep their section labels. Results can include book chapters. The year filter matches the online or the print date, so a paper can show the year after `year_to` |
 
 Notes on the providers' rules:
 
 - **arXiv**: the [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. Metadata is CC0; link to the abstract page instead of serving the PDFs.
-- **Semantic Scholar**: without a key, all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, and not to share the key.
+- **Semantic Scholar**: without a key, all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, which the source shown in each reference does, and not to share the key.
 - **OpenAlex**: each [free key](https://help.openalex.org/api/authentication/) has $1 of use per day. Without a key, everyone on the same network shares $0.10 per day. One search costs $0.001, so that is about 1,000 or 100 searches. The data is CC0: attribution is welcome, but not required.
-- **PubMed**: NCBI allows 3 requests per second without a key, and 10 with a [free key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317). The [usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) asks distributed software to send a tool name and a contact email: set `NCBI_EMAIL` to send yours. It also asks you to show NCBI's disclaimer and copyright notice to your users, and says that publishers or authors may hold the copyright of the abstracts.
+- **PubMed**: NCBI allows 3 requests per second without a key, and 10 with a [free key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317). The [usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) asks distributed software to send a tool name and a contact email: set `NCBI_EMAIL` to send yours. It also asks you to show NCBI's disclaimer and copyright notice to your users, which the app's sidebar links to, and says that publishers or authors may hold the copyright of the abstracts.
 
 ## The HTTP layer
 
@@ -111,7 +115,23 @@ A preprint whose title changed when it was published is joined only when a sourc
 
 The merged paper takes the title, year, DOI and link from the published version when there is one, and the longest list of authors and the longest abstract. The lists take turns: the first result of each source, then the second of each one. A repeated paper takes its best position.
 
-The app does not use this yet, because the agent searches only Google Scholar.
+## The agent's search tool
+
+The agent has one tool for every source: `search_papers`, in [../paper_search_tool.py](../paper_search_tool.py). Its description lists the enabled sources with their `good_for`, so the model knows which ones to choose.
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `query` | | Keywords, in English |
+| `sources` | every enabled source | Names of the sources to search |
+| `num_papers` | 5 | Maximum number of papers in total, up to 20 |
+| `year_from`, `year_to` | the last two years | Publication years, both included |
+
+It returns `papers`, merged as above and each with the labels of its `sources`, and `unavailable_sources` when a source could not be searched:
+
+- The sources are searched at the same time. Once one has found papers, the others have until 12 seconds after the start of the search; later ones are reported as unavailable.
+- When every chosen source fails, the tool searches the other enabled ones. It raises `SearchError` only when all of them fail.
+
+The prompt asks the model to write the sources of each reference. [../provenance.py](../provenance.py) then checks the answer, and adds `(Source: ...)` to a cited paper that does not show them. It recognizes a paper by its link, DOI or exact title, so a paper mentioned only by its authors or by a shortened title is not completed.
 
 ## The registry
 
@@ -126,7 +146,7 @@ registry.register("needs_key", lambda config: NeedsKeySource(config["KEY"]) if c
 
 `registry.from_config(config)` returns the enabled sources:
 
-- `SEARCH_SOURCES`, a comma-separated list such as `openalex,crossref`, chooses the candidates and their order. When it is not set, every registered source is a candidate.
+- `SEARCH_SOURCES`, a comma-separated list such as `openalex,pubmed`, chooses the candidates and their order. When it is not set, every registered source is a candidate.
 - A candidate whose factory returns `None` is left out. So a source that needs a key is enabled only when the key is set.
 - A name that is not registered raises `ValueError`. Repeated names are used once.
 
@@ -134,15 +154,15 @@ The result can be an empty list. The app then opens, shows "Search sources: none
 
 ```python
 import os
-sources = registry.from_config(os.environ)  # e.g. [GoogleScholarSource] when SERPAPI_API_KEY is set, else []
+sources = registry.from_config(os.environ)  # without any setting: arXiv, OpenAlex and PubMed
 ```
 
-The agent has a tool for Google Scholar only (`google_scholar_query`). A new source needs its own tool in `scripts/utils.py:get_tools_list` until the agent gets a tool that works with any source.
+The agent can search every enabled source: a new one needs no tool of its own.
 
 ## Adding a source
 
-1. Write the adapter in `scripts/sources/<name>.py`, with `name` and `search(query, limit)`. Send its requests through an `HttpClient` named `client`, and add the module to the `fresh_clients` fixture in [tests/conftest.py](../../tests/conftest.py).
-2. Register it in the application's `registry`, and import the module in `scripts/sources/__init__.py` so the registration runs.
+1. Write the adapter in `scripts/sources/<name>.py`, with `name`, `label`, `good_for` and `search(query, limit, year_from, year_to)`. Send its requests through an `HttpClient` named `client`, and add the module to the `fresh_clients` fixture in [tests/conftest.py](../../tests/conftest.py).
+2. Register it in the application's `registry`, and import the module in `scripts/sources/__init__.py` so the registration runs. Add it to the list in `scripts/prompts.py:prompt_parts` too, and bump `PROMPT_VERSION`: the model reads its `good_for`.
 3. In `tests/test_<name>_source.py`, subclass `SearchSourceContract` and define three fixtures, with the HTTP calls mocked:
 
 ```python

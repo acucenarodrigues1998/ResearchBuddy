@@ -11,6 +11,7 @@ from scripts.main_theme_extractor_tool import ThemeExtractorTool
 KNOWN_HASHES = {
     "1": "ce2f9c91e8cf198f",
     "2": "3c11f7afb99b1ba9",
+    "3": "dc7155d39ea3efee",
 }
 
 

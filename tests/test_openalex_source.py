@@ -148,6 +148,18 @@ def test_request_parameters(get, source):
     assert get.call_args.kwargs["params"] == {"search": "soil", "per_page": 100, "select": openalex.FIELDS}
 
 
+@pytest.mark.parametrize("years, expected", [
+    ({"year_from": 2018, "year_to": 2020}, "2018-2020"), ({"year_from": 2018}, "2018-"), ({"year_to": 2020}, "-2020"),
+])
+def test_years(get, source, years, expected):
+    get.return_value = recorded("empty.json")
+    source.search("soil", 5, **years)
+    source.search("soil", 5)
+    with_years, without_years = [call.kwargs["params"] for call in get.call_args_list]  # they are cached apart
+    assert with_years["filter"] == f"publication_year:{expected}"
+    assert "filter" not in without_years
+
+
 def test_a_query_with_only_punctuation_sends_no_request(get, source):
     assert source.search("?!", 5) == []
     assert not get.called
@@ -183,9 +195,8 @@ def test_the_key_is_not_in_errors_or_logs(get, caplog):
     assert API_KEY not in caplog.text + "".join(traceback.format_exception(raised.value))
 
 
-def test_the_source_is_enabled_only_when_it_is_named():
-    assert "openalex" in registry.available()
-    assert registry.from_config({"OPENALEX_API_KEY": API_KEY}) == []
+def test_the_source_needs_no_settings():
+    assert openalex.from_config({}).api_key is None
 
 
 # Errors

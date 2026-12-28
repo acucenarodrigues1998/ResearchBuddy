@@ -66,6 +66,9 @@ def parse_response(data: object, retrieved_at: datetime) -> list[Paper]:
 
 class SemanticScholarSource:
     name = NAME
+    label = "Semantic Scholar"
+    good_for = ("Papers from every field, strongest in computer science and biomedicine. Good at ranking by relevance, "
+                "and at finding a paper by a description of its topic.")
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key
@@ -75,7 +78,8 @@ class SemanticScholarSource:
             return SearchAuthError("Semantic Scholar rejected the API key", user_message=AUTH_MESSAGE)
         return None
 
-    def search(self, query: str, limit: int) -> list[Paper]:
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]:
         """Return up to `limit` papers (at most MAX_PAPERS), best match first."""
         query = check_search_args(query, limit)
         # The API finds nothing for terms with a hyphen, and asks for a space instead
@@ -83,25 +87,27 @@ class SemanticScholarSource:
         if not query:
             return []  # only hyphens: nothing to search for
         limit = min(limit, MAX_PAPERS)
+        params = {"query": query, "fields": FIELDS, "limit": limit}
+        if year_from or year_to:
+            params["year"] = f"{year_from or ''}-{year_to or ''}"
 
         def load() -> tuple[Paper, ...]:
             # requests would send the key along to the target of a redirect
-            response = client.request("get", API_URL, params={"query": query, "fields": FIELDS, "limit": limit},
+            response = client.request("get", API_URL, params=params,
                                       headers={"x-api-key": self.api_key} if self.api_key else {},
                                       allow_redirects=False, classify=self._rejected_key)
             return tuple(parse_response(client.json(response), datetime.now(UTC))[:limit])
 
-        return list(client.cached((query, limit), load))
+        return list(client.cached((query, limit, year_from, year_to), load))
 
 
 def from_config(config: Mapping[str, str]) -> SemanticScholarSource | None:
-    """Enable the source only when SEARCH_SOURCES names it, with the API key if there is one.
+    """Enable the source when there is an API key, or when SEARCH_SOURCES names it.
 
-    The agent has no tool for it yet: on by default, it would break every question.
+    It works without a key, but most requests then fail with HTTP 429, and every search would wait for its retries.
     """
-    if NAME not in enabled_names(config):
-        return None
-    return SemanticScholarSource((config.get(CONFIG_KEY) or "").strip() or None)
+    api_key = (config.get(CONFIG_KEY) or "").strip()
+    return SemanticScholarSource(api_key or None) if api_key or NAME in enabled_names(config) else None
 
 
 registry.register(NAME, from_config)

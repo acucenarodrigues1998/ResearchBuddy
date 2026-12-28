@@ -29,22 +29,26 @@ anthropic_api_key = st.sidebar.text_input('Anthropic API Key', type='password') 
 serpapi_api_key = st.sidebar.text_input('SerpAPI API Key', type='password') or os.environ.get('SERPAPI_API_KEY')
 set_secrets(anthropic_api_key, serpapi_api_key)
 
-# Each source is enabled only when its settings are present: without the SerpAPI key, Google Scholar is left out
+# The open sources are always enabled. Google Scholar needs the SerpAPI key
 try:
     sources = registry.from_config({**os.environ, SERPAPI_KEY_SETTING: serpapi_api_key or ''})
 except ValueError as error:
     st.error(str(error))
     st.stop()
-st.sidebar.caption(f"Search sources: {', '.join(source.name for source in sources) or 'none'}")
+st.sidebar.caption(f"Search sources: {', '.join(source.label for source in sources) or 'none'}")
+if any(source.name == "pubmed" for source in sources):  # required by NCBI's usage policy
+    st.sidebar.caption("PubMed data comes from NCBI: see its [disclaimer and copyright notice]"
+                       "(https://www.ncbi.nlm.nih.gov/home/about/policies/).")
 
 start_message = """
 Hi, I'm ResearchBuddy! I use Anthropic's Claude models to help you with your literature search.
 
-To work, I need an Anthropic API key and at least one search source. Add the keys in the sidebar.
+To work, I need an Anthropic API key. Add it in the sidebar.
 
 I use these APIs to:
 * Formulate a user-friendly answer to your question (Anthropic, required).
-* Collect article data directly from Google Scholar (SerpAPI, optional: it enables the Google Scholar source).
+* Collect article data from open sources, such as OpenAlex, arXiv and PubMed (no key needed).
+* Collect article data from Google Scholar (SerpAPI, optional: it enables the Google Scholar source).
 
 To obtain the API keys, go to the following links:
 
@@ -56,7 +60,7 @@ To obtain the API keys, go to the following links:
 
 MISSING_ANTHROPIC_KEY = "Please add the Anthropic API key to the sidebar."
 NO_SOURCE_MESSAGE = ("No search source is enabled, so I can't look for papers. "
-                     "Add a SerpAPI key in the sidebar to enable Google Scholar.")
+                     "Check the SEARCH_SOURCES setting, or add a SerpAPI key in the sidebar to enable Google Scholar.")
 
 with st.chat_message("assistant"):
     st.markdown(start_message)
@@ -68,6 +72,10 @@ if "messages" not in st.session_state:
 # Initialize the agent memory for this session
 if "memory" not in st.session_state:
     st.session_state.memory = create_memory()
+
+# The papers found in this session, to show the source of each reference
+if "papers" not in st.session_state:
+    st.session_state.papers = []
 
 # Display chat messages from history on app rerun
 for message in st.session_state.messages:
@@ -87,7 +95,7 @@ if anthropic_api_key and sources:
             
             tools = get_tools_list(sources, anthropic_api_key)
             agent = create_agent(tools, anthropic_api_key)
-            response = run_agent(agent, query, st.session_state.memory)
+            response = run_agent(agent, query, st.session_state.memory, st.session_state.papers)
 
             with st.chat_message("assistant"):
                 st.markdown(str(response))

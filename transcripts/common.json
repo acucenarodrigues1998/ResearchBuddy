@@ -2,6 +2,7 @@
   "heading": "Every answer with references should also meet",
   "expected": [
     "Every reference has a title, authors, year and link",
+    "Every reference shows the source that returned it",
     "No reference is listed twice",
     "Only papers returned by the searches are cited",
     "The answer is based on the papers found, and says when the abstracts are too short to conclude something"

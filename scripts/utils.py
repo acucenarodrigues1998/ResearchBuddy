@@ -10,10 +10,14 @@ from workflows.errors import WorkflowCancelledByUser
 
 from scripts import prompts
 from scripts.errors import NoPapersFoundError, SearchError
-from scripts.google_scholar_tool import GoogleScholarToolSpec
 from scripts.llm import gen_llm
 from scripts.main_theme_extractor_tool import ThemeExtractorTool
-from scripts.sources.google_scholar import GoogleScholarSource
+from scripts.paper_search_tool import TOOL_NAME, PaperSearchTool
+from scripts.provenance import add_missing_sources
+
+# An answer with ten references takes 1,000 to 3,000 tokens. The memory drops the oldest messages above about 70% of
+# this limit, so a low value makes the agent forget the list that a follow-up question asks about
+MEMORY_TOKENS = 16000
 
 
 def is_verbose():
@@ -21,15 +25,11 @@ def is_verbose():
     return os.environ.get("AGENT_VERBOSE", "").strip().lower() in {"1", "true", "yes", "on"}
 
 def create_memory():
-    return Memory.from_defaults(token_limit=3900)
+    return Memory.from_defaults(token_limit=MEMORY_TOKENS)
 
-def get_tools_list(sources, llm_api_key=None):
-    """Return the agent's tools: one search tool per enabled source (see scripts.sources), and the theme extractor."""
-    tools = []
-    for source in sources:
-        if not isinstance(source, GoogleScholarSource):
-            raise TypeError(f"The agent has no tool for the search source {source.name!r} yet")
-        tools += GoogleScholarToolSpec(source=source).to_tool_list()
+def get_tools_list(sources, llm_api_key=None, search_log=None):
+    """Return the agent's tools: the search over the enabled sources (see scripts.sources) and the theme extractor."""
+    tools = PaperSearchTool(sources, search_log).to_tool_list()
     llm = gen_llm(llm_api_key)
     return tools + ThemeExtractorTool(llm).to_tool_list()
 
@@ -49,13 +49,18 @@ def create_agent(tools, llm_api_key=None):
 
     return agent
 
-def run_agent(agent, query, memory):
+def run_agent(agent, query, memory, papers=None):
     """
-    Run the agent and return its response.
+    Run the agent and return its answer, in which every reference shows the sources that returned it.
+
+    papers: a list that keeps the papers found during a conversation. Give the same one for every question, because an
+    answer can cite papers of earlier ones.
 
     The agent hides tool exceptions from the caller, so they are read from its events.
     A failure stops the run, unless an earlier search already found papers to answer with.
     """
+    papers = [] if papers is None else papers
+
     async def _run():
         searched = found = False
         handler = agent.run(user_msg=query, memory=memory)
@@ -70,13 +75,14 @@ def run_agent(agent, query, memory):
                 except WorkflowCancelledByUser:
                     pass
                 raise output.exception
-            if event.tool_name == "google_scholar_query" and not output.is_error:
+            if event.tool_name == TOOL_NAME and not output.is_error:
                 searched = True
-                found = found or bool(output.raw_output)
+                found = found or bool(output.raw_output["papers"])
+                papers.extend(output.raw_output["papers"])
 
         response = await handler
         if searched and not found:
             raise NoPapersFoundError("The searches returned no papers")
-        return response
+        return add_missing_sources(str(response), papers)
 
     return asyncio.run(_run())

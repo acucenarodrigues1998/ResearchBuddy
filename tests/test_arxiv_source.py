@@ -6,7 +6,7 @@ import pytest
 import requests
 
 from scripts.errors import SearchError, SearchNetworkError, SearchRateLimitError, user_message
-from scripts.sources import arxiv, registry
+from scripts.sources import arxiv
 from scripts.sources.http_client import CACHE_SECONDS
 from tests.source_contract import SearchSourceContract
 
@@ -128,6 +128,16 @@ def test_request_parameters(get, source):
         "sortBy": "relevance", "sortOrder": "descending"}
 
 
+@pytest.mark.parametrize("years, dates", [
+    ({"year_from": 2018, "year_to": 2020}, "[201801010000 TO 202012312359]"),
+    ({"year_from": 2018}, "[201801010000 TO 999912312359]"), ({"year_to": 2020}, "[199101010000 TO 202012312359]"),
+])
+def test_years(get, source, years, dates):
+    get.return_value = reply(recorded("empty.xml"))
+    source.search("soil", 5, **years)
+    assert get.call_args.kwargs["params"]["search_query"] == f'all:"soil" AND submittedDate:{dates}'
+
+
 def test_a_query_with_only_punctuation_sends_no_request(get, source):
     assert source.search("?!", 5) == []
     assert not get.called
@@ -239,7 +249,5 @@ def test_requests_are_three_seconds_apart_across_sources(get, clock):
 
 # Registration
 
-def test_the_source_is_enabled_only_when_it_is_named():
-    assert "arxiv" in registry.available()
-    assert registry.from_config({}) == []
-    assert [source.name for source in registry.from_config({"SEARCH_SOURCES": "arxiv"})] == ["arxiv"]
+def test_the_source_needs_no_settings():
+    assert isinstance(arxiv.from_config({}), arxiv.ArxivSource)

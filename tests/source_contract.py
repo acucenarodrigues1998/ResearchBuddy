@@ -23,6 +23,7 @@ class SearchSourceContract:
         assert isinstance(source, SearchSource)
         assert isinstance(source.name, str)
         assert source.name.strip() == source.name != ""
+        assert source.label.strip() and source.good_for.strip()  # the agent and the users read them
 
     def test_returns_papers(self, source):
         papers = source.search(self.query, 3)
@@ -48,6 +49,9 @@ class SearchSourceContract:
             assert paper.year is None or isinstance(paper.year, int)
             assert paper.doi is None or (paper.doi.startswith("10.") and paper.doi == paper.doi.lower())
             assert isinstance(paper.to_dict()["retrieved_at"], str)
+
+    def test_accepts_the_years(self, source):
+        assert isinstance(source.search(self.query, 3, year_from=2000, year_to=2030), list)
 
     def test_no_match_is_an_empty_list(self, empty_source):
         assert empty_source.search(self.query, 5) == []

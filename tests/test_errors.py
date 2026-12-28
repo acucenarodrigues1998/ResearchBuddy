@@ -19,7 +19,7 @@ ANTHROPIC_KEY = "anthropic-key-without-a-known-format"
 SERPAPI_KEY = "serpapi-key-without-a-known-format"
 LEAK = f"failed with {ANTHROPIC_KEY} at /search.json?api_key={SERPAPI_KEY}&q=x"
 
-SEARCH = 'Thought: I need a tool.\nAction: google_scholar_query\nAction Input: {"query": "lungs"}'
+SEARCH = 'Thought: I need a tool.\nAction: search_papers\nAction Input: {"query": "lungs"}'
 THEME = 'Thought: I need a tool.\nAction: extract_theme\nAction Input: {"query": "lungs"}'
 ANSWER = "Thought: I can answer.\nAnswer: mocked answer"
 PAPERS = {"organic_results": [{"title": "paper"}]}
@@ -78,6 +78,7 @@ def ask(monkeypatch, log, clock):
         monkeypatch.setenv("LLM_MODEL", "model-a")
         monkeypatch.setenv("ANTHROPIC_API_KEY", ANTHROPIC_KEY)
         monkeypatch.setenv("SERPAPI_API_KEY", SERPAPI_KEY)
+        monkeypatch.setenv("SEARCH_SOURCES", "google_scholar")
         monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: ScriptedLLM(max_tokens=200))
         monkeypatch.setattr(requests, "get", MagicMock(side_effect=search))
         session = AppTest.from_file(APP_PATH, default_timeout=60).run()

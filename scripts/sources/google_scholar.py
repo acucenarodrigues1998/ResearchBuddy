@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 
 from scripts.errors import SearchError
 from scripts.logs import redact
-from scripts.sources.base import Paper, check_search_args
+from scripts.sources.base import Paper, check_search_args, resolve_years
 from scripts.sources.http_client import HttpClient, Policy
 from scripts.sources.registry import registry
 
@@ -81,17 +81,18 @@ def paper_from_result(result: dict, retrieved_at: datetime) -> Paper | None:
 
 class GoogleScholarSource:
     name = NAME
+    label = "Google Scholar"
+    good_for = ("The widest coverage: every field, with books, theses and reports. Its abstracts are only short snippets, "
+                "so prefer other sources when the answer needs details.")
 
-    def __init__(self, api_key: str | None = None, replay=None, recorder=None, search_log=None) -> None:
+    def __init__(self, api_key: str | None = None, replay=None, recorder=None) -> None:
         """
         replay: a SearchReplay. When given, the pages come from its fixture and SerpApi is never called.
         recorder: a SearchRecorder that receives every live page, to save it as a fixture.
-        search_log: a list that receives the arguments and the number of papers of every search, for run records.
         """
         self.api_key = api_key
         self.replay = replay
         self.recorder = recorder
-        self.search_log = search_log
 
     def _fetch_page(self, params: dict, deadline: float) -> tuple[dict, datetime]:
         """Return one page of results, from the replay fixture, the cache or SerpApi, and when it was retrieved."""
@@ -119,11 +120,7 @@ class GoogleScholarSource:
         """
         query = check_search_args(query, limit)
         limit = min(limit, MAX_PAPERS)
-        current_year = datetime.now().year
-        year_to = min(year_to or current_year, current_year)  # no paper is published in the future
-        year_from = year_from or year_to - 2
-        if year_from > year_to:
-            raise ValueError(f"year_from ({year_from}) must not be after year_to ({year_to})")
+        year_from, year_to = resolve_years(year_from, year_to)
         params = {
             "engine": "google_scholar",
             "q": query,
@@ -133,9 +130,6 @@ class GoogleScholarSource:
             "start": 0,
         }
         papers = []
-        if self.search_log is not None:
-            entry = {"query": query, "num_papers": limit, "year_from": year_from, "year_to": year_to, "papers": None}
-            self.search_log.append(entry)
 
         deadline = client.deadline()
         for _ in range(MAX_PAGES):
@@ -155,9 +149,6 @@ class GoogleScholarSource:
             if len(papers) == limit or not results or not (data.get("serpapi_pagination") or {}).get("next"):
                 break
             params = {**params, "start": params["start"] + PAGE_SIZE}
-
-        if self.search_log is not None:
-            entry["papers"] = len(papers)
         return papers
 
 

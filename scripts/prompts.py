@@ -6,7 +6,7 @@ version and its hash are added there. Run records store both, so a change is vis
 import hashlib
 import json
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 
 AGENT_SYSTEM_PROMPT = """
     You are responsible for summarizing the bibliographical references for a search. \n
@@ -15,7 +15,9 @@ AGENT_SYSTEM_PROMPT = """
     \n\n
     You should respond with:\n
     * The answer to the question asked by the user\n
-    * And the references of all the articles found, including names, authors and access links
+    * And the references of all the articles found, including names, authors, year and access links\n
+    * In every reference, the sources that returned it, copied from its "sources" field, such as "Source: OpenAlex, PubMed"\n
+    * A short note when the search tool reports unavailable sources
     """
 
 # Added to the agent's system prompt on every run. Kept out of the hash: it changes every day, and run records
@@ -37,10 +39,14 @@ def prompt_parts():
     from llama_index.core.agent import ReActAgent
     from llama_index.core.llms import MockLLM
 
-    from scripts.google_scholar_tool import GoogleScholarToolSpec
     from scripts.main_theme_extractor_tool import ThemeExtractorTool
+    from scripts.paper_search_tool import PaperSearchTool
+    from scripts.sources import arxiv, google_scholar, openalex, pubmed, semantic_scholar
 
-    tools = GoogleScholarToolSpec().to_tool_list() + ThemeExtractorTool(None).to_tool_list()
+    # Every source, whatever the configuration: a run reads only the lines of the sources that it has
+    sources = [arxiv.ArxivSource(), google_scholar.GoogleScholarSource(), openalex.OpenAlexSource(),
+               pubmed.PubMedSource(), semantic_scholar.SemanticScholarSource()]
+    tools = PaperSearchTool(sources).to_tool_list() + ThemeExtractorTool(None).to_tool_list()
     return {
         "agent_system_prompt": AGENT_SYSTEM_PROMPT,
         "date_line": DATE_LINE,

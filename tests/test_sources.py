@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 import pytest
 
 from scripts.errors import SearchNetworkError
-from scripts.sources import Paper, SearchSource, SourceRegistry, enabled_names, normalize_doi
+from scripts.sources import Paper, SearchSource, SourceRegistry, enabled_names, normalize_doi, resolve_years
 from scripts.sources import registry as app_registry
 from scripts.sources.fake import FakeSource
 from tests.source_contract import SearchSourceContract
@@ -117,10 +117,31 @@ def test_a_source_that_is_not_configured_is_left_out():
     assert registry.from_config({"SEARCH_SOURCES": "needs_key"}) == []
 
 
-def test_the_app_registry_has_google_scholar_only_with_its_key():
-    assert "google_scholar" in app_registry.available()
-    assert app_registry.from_config({}) == []
-    assert [source.name for source in app_registry.from_config({"SERPAPI_API_KEY": "k"})] == ["google_scholar"]
+def test_the_open_sources_need_no_settings_and_the_others_need_their_key():
+    def names(config):
+        return [source.name for source in app_registry.from_config(config)]
+
+    assert names({}) == ["arxiv", "openalex", "pubmed"]
+    assert names({"SERPAPI_API_KEY": "k"}) == ["arxiv", "google_scholar", "openalex", "pubmed"]
+    assert names({"SEMANTIC_SCHOLAR_API_KEY": "k"}) == ["arxiv", "openalex", "pubmed", "semantic_scholar"]
+    assert names({"SEARCH_SOURCES": "google_scholar"}) == []
+    assert names({"SEARCH_SOURCES": "semantic_scholar"}) == ["semantic_scholar"]  # it works without a key too
+
+
+CURRENT_YEAR = datetime.now().year
+
+
+@pytest.mark.parametrize("years, expected", [
+    ((None, None), (CURRENT_YEAR - 2, CURRENT_YEAR)), ((2015, 2018), (2015, 2018)), ((None, 2020), (2018, 2020)),
+    ((2010, None), (2010, CURRENT_YEAR)), ((CURRENT_YEAR, CURRENT_YEAR + 5), (CURRENT_YEAR, CURRENT_YEAR)),
+])
+def test_resolve_years(years, expected):
+    assert resolve_years(*years) == expected
+
+
+def test_reversed_years_are_refused():
+    with pytest.raises(ValueError, match="year_from"):
+        resolve_years(2024, 2020)
 
 
 def test_an_unknown_source_is_an_error(registry):

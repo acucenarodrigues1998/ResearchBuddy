@@ -64,15 +64,16 @@ def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None
     search_log: a list that receives every search, tagged with the number of its turn (from 1).
     """
     memory = create_memory()
+    papers = []
     answers = []
     search_log = [] if search_log is None else search_log
     for number, turn in enumerate(transcript["turns"], start=1):
         start = len(search_log)
-        source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder, search_log=search_log)
-        tools = get_tools_list([source], anthropic_key)
+        source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder)
+        tools = get_tools_list([source], anthropic_key, search_log)
         agent = create_agent(tools, anthropic_key)
         try:
-            answers.append(str(run_agent(agent, turn["user"], memory)))
+            answers.append(run_agent(agent, turn["user"], memory, papers))
         except NoPapersFoundError as error:
             answers.append(user_message(error))  # what the app shows: part of the expected behaviour
         finally:

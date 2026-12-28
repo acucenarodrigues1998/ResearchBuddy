@@ -60,7 +60,7 @@ def test_agent_runs_with_a_mocked_client(monkeypatch):
     tools = utils.get_tools_list([GoogleScholarSource("serpapi-key")])
     agent = utils.create_agent(tools)
     response = utils.run_agent(agent, "Any question?", utils.create_memory())
-    assert {tool.metadata.name for tool in tools} == {"google_scholar_query", "extract_theme"}
+    assert {tool.metadata.name for tool in tools} == {"search_papers", "extract_theme"}
     assert str(response) == "mocked answer"
 
 

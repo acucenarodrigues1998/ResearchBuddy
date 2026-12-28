@@ -12,7 +12,7 @@ ANSWER = "Thought: I can answer.\nAnswer: scripted answer"
 
 def search(query, year_from=2018, year_to=2020):
     action = {"query": query, "year_from": year_from, "year_to": year_to}
-    return f"Thought: I need papers.\nAction: google_scholar_query\nAction Input: {json.dumps(action)}"
+    return f"Thought: I need papers.\nAction: search_papers\nAction Input: {json.dumps(action)}"
 
 
 @pytest.fixture

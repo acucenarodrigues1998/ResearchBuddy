@@ -23,7 +23,7 @@ def scripted_model(monkeypatch):
         async def astream_chat(self, messages, **kwargs):
             searched = "Observation" in str(messages[-1].content)
             calls.append("Thought: I can answer.\nAnswer: a safe answer" if searched else
-                         'Thought: I need papers.\nAction: google_scholar_query\nAction Input: {"query": "q"}')
+                         'Thought: I need papers.\nAction: search_papers\nAction Input: {"query": "q"}')
             return await super().astream_chat(messages, **kwargs)
 
     def build(api_key=None):

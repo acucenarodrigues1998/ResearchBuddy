@@ -2,11 +2,12 @@
 
 [![Tests](https://github.com/acucenarodrigues1998/ResearchBuddy/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/acucenarodrigues1998/ResearchBuddy/actions/workflows/tests.yml)
 
-ResearchBuddy is a powerful research assistant tool designed to streamline the process of finding and summarizing academic literature. Utilizing Anthropic's Claude models and the SerpAPI for enhanced search capabilities, ResearchBuddy provides an efficient interface for researchers to access scholarly articles and extract meaningful insights.
+ResearchBuddy is a powerful research assistant tool designed to streamline the process of finding and summarizing academic literature. Utilizing Anthropic's Claude models and open research catalogs, such as OpenAlex, arXiv and PubMed, ResearchBuddy provides an efficient interface for researchers to access scholarly articles and extract meaningful insights.
 
 ## Features
 
-- **Intelligent Query Processing**: Enter research topics to retrieve pertinent scholarly articles using SerpAPI.
+- **Intelligent Query Processing**: Enter research topics to retrieve pertinent scholarly articles from one or several sources. Name the sources in your question, or let the agent choose.
+- **Visible Sources**: Every reference shows which sources returned it.
 - **Automatic Summarization**: Summarize the main points of research papers using Anthropic's Claude models.
 - **Reference Management**: Extract and format citations automatically.
 - **Flexible Web Interface**: An easy-to-use Streamlit-based web interface for seamless interaction with the tool.
@@ -59,20 +60,30 @@ cp .env.example .env
 | `LLM_MODEL` | Yes | ID of the Claude model to use |
 | `ANTHROPIC_API_KEY` | No | Used when the key is not typed in the sidebar |
 | `SERPAPI_API_KEY` | No | Enables the Google Scholar source. Used when the key is not typed in the sidebar |
-| `SEMANTIC_SCHOLAR_API_KEY` | No | Gives the Semantic Scholar source its own request limit. The source also works without it |
+| `SEMANTIC_SCHOLAR_API_KEY` | No | Enables the Semantic Scholar source, with its own request limit |
 | `OPENALEX_API_KEY` | No | Raises the daily limit of the OpenAlex source. The source also works without it |
 | `NCBI_API_KEY` | No | Raises the request limit of the PubMed source. The source also works without it |
 | `NCBI_EMAIL` | No | Contact email that the PubMed source sends to NCBI, with the name of the app. Nothing is sent when it is not set |
-| `SEARCH_SOURCES` | No | Comma-separated list of the search sources to use, such as `google_scholar`. By default, every source whose settings are present is used |
+| `SEARCH_SOURCES` | No | Comma-separated list of the search sources to use, such as `openalex,pubmed`. See [Search sources](#search-sources) for the default |
 | `AGENT_VERBOSE` | No | Set to `true` to log the agent's steps and tool inputs, which include the users' questions. Off by default |
 
 You can type the API keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The `.env` file is ignored by Git. Never commit your keys.
 
 #### Search sources
 
-Each search source is enabled only when its settings are present. Today, the app can use one source: Google Scholar, through SerpAPI. Adapters for arXiv, Semantic Scholar, OpenAlex and PubMed also exist, but the agent has no tool for them yet, so do not add `arxiv`, `semantic_scholar`, `openalex` or `pubmed` to `SEARCH_SOURCES`. The sidebar shows the enabled sources.
+The agent chooses one or several of the enabled sources for each question. You can also name them, as in "Search only arXiv for...". The sidebar shows the enabled sources.
 
-Without the SerpAPI key, the app still opens, but no source is enabled: it answers each question with a notice instead of calling the model, so it never cites papers it did not find. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
+| Source | Name in `SEARCH_SOURCES` | Enabled by default | Good for |
+|---|---|---|---|
+| OpenAlex | `openalex` | Yes | Every field, including the humanities and social sciences |
+| arXiv | `arxiv` | Yes | Preprints in physics, mathematics, computer science and related fields |
+| PubMed | `pubmed` | Yes | Medicine and life sciences |
+| Google Scholar | `google_scholar` | With `SERPAPI_API_KEY` | The widest coverage, but only short snippets of the abstracts. Each search is billed by SerpAPI |
+| Semantic Scholar | `semantic_scholar` | With `SEMANTIC_SCHOLAR_API_KEY` | Every field, strongest in computer science and biomedicine. Without a key, it works only when `SEARCH_SOURCES` names it, and often refuses requests |
+
+A search covers the last two years unless the question asks for other years. When a source fails or takes too long, the agent answers with the papers of the others and says which one is missing.
+
+If no source is enabled, the app answers each question with a notice instead of calling the model, so it never cites papers it did not find. This happens when `SEARCH_SOURCES` names only sources whose keys are missing. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
 
 #### Switching models
 
@@ -147,7 +158,7 @@ The fixtures were recorded with Haiku. If another model asks for a search that a
 
 ## Usage
 
-Launch the application through your terminal using the command above, and input your query into the web interface. The tool processes your query using Anthropic's Claude and SerpAPI to provide a list of relevant articles, their summaries, and formatted references.
+Launch the application through your terminal using the command above, and input your query into the web interface. The tool processes your query using Anthropic's Claude and the enabled search sources to provide a list of relevant articles, their summaries, and formatted references.
 
 You can access and test the tool from the link: 
 
@@ -169,5 +180,6 @@ ResearchBuddy is distributed under the MIT License. See the LICENSE file for mor
 
 - Python community for the robust libraries.
 - Anthropic for the Claude AI models.
+- arXiv, OpenAlex, PubMed (NCBI) and Semantic Scholar for their open research data. Thank you to arXiv for use of its open access interoperability.
 - SerpAPI for their search API services.
 - All contributors to the ResearchBuddy project.

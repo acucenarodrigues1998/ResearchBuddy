@@ -1,12 +1,12 @@
 from pathlib import Path
 
 import pytest
-from llama_index.core.llms import MockLLM
+from llama_index.core.llms import ChatMessage, MockLLM
 from llama_index.core.memory import Memory
 from llama_index.core.memory.types import BaseMemory
 from streamlit.testing.v1 import AppTest
 
-from scripts import google_scholar_tool, llm, main_theme_extractor_tool, utils
+from scripts import llm, main_theme_extractor_tool, paper_search_tool, utils
 
 APP_PATH = str(Path(__file__).resolve().parent.parent / "app.py")
 
@@ -77,6 +77,14 @@ def test_conversations_are_not_shared_between_sessions(prompts):
 
 def test_no_module_holds_a_global_memory(prompts):
     ask(open_session(), "any-question")
-    for module in (utils, llm, google_scholar_tool, main_theme_extractor_tool):
+    for module in (utils, llm, paper_search_tool, main_theme_extractor_tool):
         shared = [name for name, value in vars(module).items() if isinstance(value, BaseMemory)]
         assert not shared, f"{module.__name__} holds a global memory: {shared}"
+
+
+def test_a_long_list_of_references_is_still_in_memory_for_a_follow_up():
+    memory = utils.create_memory()
+    answer = "word " * 3000
+    memory.put_messages([ChatMessage(role="user", content="first"), ChatMessage(role="assistant", content=answer)])
+    memory.put_messages([ChatMessage(role="user", content="second"), ChatMessage(role="assistant", content=answer)])
+    assert [message.content for message in memory.get()] == ["first", answer, "second", answer]

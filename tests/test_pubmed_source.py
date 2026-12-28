@@ -201,9 +201,17 @@ def test_the_key_and_the_email_are_sent_only_when_they_are_set(post, config, sen
         assert {k: v for k, v in call.kwargs["data"].items() if k in {"api_key", "tool", "email"}} == sent
 
 
-def test_the_source_is_enabled_only_when_it_is_named():
-    assert "pubmed" in registry.available()
-    assert registry.from_config({"NCBI_API_KEY": API_KEY}) == []
+def test_the_source_needs_no_settings():
+    assert pubmed.from_config({}).api_key is None
+
+
+def test_the_dates_of_the_search(post, source):
+    answer(post, recorded("search_empty.json"), None)
+    source.search("soil", 5, year_from=2018, year_to=2020)
+    source.search("soil", 5)
+    with_years, without_years = [call.kwargs["data"] for call in post.call_args_list]
+    assert (with_years["datetype"], with_years["mindate"], with_years["maxdate"]) == ("pdat", 2018, 2020)
+    assert "datetype" not in without_years
 
 
 def test_a_rejected_key_is_reported_without_retries_or_leaks(post, caplog):

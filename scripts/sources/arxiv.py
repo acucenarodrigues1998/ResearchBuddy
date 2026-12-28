@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from scripts.errors import SearchError
 from scripts.sources.base import Paper, check_search_args, normalize_doi
 from scripts.sources.http_client import HttpClient, Policy
-from scripts.sources.registry import enabled_names, registry
+from scripts.sources.registry import registry
 
 NAME = "arxiv"
 API_URL = "https://export.arxiv.org/api/query"
@@ -109,14 +109,20 @@ def parse_feed(content: bytes, retrieved_at: datetime) -> list[Paper]:
 
 class ArxivSource:
     name = NAME
+    label = "arXiv"
+    good_for = ("Preprints in physics, mathematics, computer science, statistics, quantitative biology, economics and "
+                "engineering. Use it for the newest work, often not peer reviewed yet.")
 
-    def search(self, query: str, limit: int) -> list[Paper]:
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]:
         """Return up to `limit` preprints (at most MAX_PAPERS) that contain every word of the query."""
         query = check_search_args(query, limit)
         limit = min(limit, MAX_PAPERS)
         search_query = build_query(query)
         if not search_query:
             return []  # only punctuation: nothing to search for
+        if year_from or year_to:  # the date of the first version
+            search_query += f" AND submittedDate:[{year_from or 1991}01010000 TO {year_to or 9999}12312359]"
 
         def load() -> tuple[Paper, ...]:
             response = client.request("get", API_URL, params={
@@ -131,12 +137,9 @@ class ArxivSource:
         return list(client.cached((search_query, limit), load))
 
 
-def from_config(config: Mapping[str, str]) -> ArxivSource | None:
-    """Enable the source only when SEARCH_SOURCES names it.
-
-    It has no key to wait for, and the agent has no tool for it yet: on by default, it would break every question.
-    """
-    return ArxivSource() if NAME in enabled_names(config) else None
+def from_config(config: Mapping[str, str]) -> ArxivSource:
+    """The source needs no settings, so it is always enabled."""
+    return ArxivSource()
 
 
 registry.register(NAME, from_config)

@@ -29,7 +29,7 @@ def scripted_model(monkeypatch):
         async def astream_chat(self, messages, **kwargs):
             searched = "Observation" in str(messages[-1].content)
             calls.append("Thought: I can answer.\nAnswer: same answer" if searched else
-                         'Thought: I need papers.\nAction: google_scholar_query\n'
+                         'Thought: I need papers.\nAction: search_papers\n'
                          'Action Input: {"query": "crop yields", "num_papers": 3, "year_from": 2018}')
             return await super().astream_chat(messages, **kwargs)
 
@@ -59,7 +59,7 @@ def test_each_run_writes_one_record_with_every_field(scripted_model, runs_dir):
     assert [turn["output"] for turn in record["turns"]] == ["same answer", "same answer"]
     for turn in record["turns"]:
         [search] = turn["searches"]
-        assert search["query"] == "crop yields"
+        assert (search["query"], search["sources"]) == ("crop yields", ["google_scholar"])
         assert (search["num_papers"], search["year_from"], search["papers"]) == (3, 2018, 3)
 
 

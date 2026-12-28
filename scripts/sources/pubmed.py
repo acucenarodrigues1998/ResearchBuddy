@@ -18,7 +18,7 @@ import requests
 from scripts.errors import SearchAuthError, SearchError
 from scripts.sources.base import Paper, check_search_args, normalize_doi
 from scripts.sources.http_client import HttpClient, Policy
-from scripts.sources.registry import enabled_names, registry
+from scripts.sources.registry import registry
 
 logger = logging.getLogger(__name__)
 
@@ -184,6 +184,9 @@ def parse_records(response: requests.Response, ids: list[str], retrieved_at: dat
 
 class PubMedSource:
     name = NAME
+    label = "PubMed"
+    good_for = ("Biomedical and life sciences literature: medicine, public health, biology, pharmacology. Use it for any "
+                "health question. It needs few and precise keywords.")
 
     def __init__(self, api_key: str | None = None, email: str | None = None) -> None:
         self.api_key = api_key
@@ -208,33 +211,31 @@ class PubMedSource:
                               deadline=deadline, interval=INTERVAL_WITH_KEY_SECONDS if self.api_key else None,
                               classify=self._rejected_key)
 
-    def search(self, query: str, limit: int) -> list[Paper]:
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]:
         """Return up to `limit` papers (at most MAX_PAPERS), best match first."""
         term = build_query(check_search_args(query, limit))
         if not term:
             return []  # only punctuation or connecting words: nothing to search for
         limit = min(limit, MAX_PAPERS)
+        params = {"term": term, "retmax": limit, "retmode": "json", "sort": "relevance"}
+        if year_from or year_to:  # the date in print or online: the two can be in different years
+            params |= {"datetype": "pdat", "mindate": year_from or 1500, "maxdate": year_to or 3000}
 
         def load() -> tuple[Paper, ...]:
             deadline = client.deadline()
-            found = self._post(SEARCH_URL, {"term": term, "retmax": limit, "retmode": "json", "sort": "relevance"},
-                               deadline)
+            found = self._post(SEARCH_URL, params, deadline)
             ids = parse_ids(found)[:limit]
             if not ids:
                 return ()
             records = self._post(FETCH_URL, {"id": ",".join(ids), "retmode": "xml"}, deadline)
             return tuple(parse_records(records, ids, datetime.now(UTC)))
 
-        return list(client.cached((term, limit), load))
+        return list(client.cached((term, limit, year_from, year_to), load))
 
 
-def from_config(config: Mapping[str, str]) -> PubMedSource | None:
-    """Enable the source only when SEARCH_SOURCES names it, with the API key and the contact email if there are any.
-
-    The agent has no tool for it yet: on by default, it would break every question.
-    """
-    if NAME not in enabled_names(config):
-        return None
+def from_config(config: Mapping[str, str]) -> PubMedSource:
+    """The source works without settings, so it is always enabled. It uses the API key and the email if there are any."""
     api_key, email = ((config.get(key) or "").strip() or None for key in (CONFIG_KEY, EMAIL_CONFIG_KEY))
     return PubMedSource(api_key, email)
 

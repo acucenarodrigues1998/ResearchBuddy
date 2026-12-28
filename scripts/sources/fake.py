@@ -16,16 +16,21 @@ class FakeSource:
 
     def __init__(self, papers: Iterable[Paper] = (), name: str = "fake", error: SearchError | None = None) -> None:
         self.name = name
+        self.label = name.title()
+        self.good_for = "Tests."
         self.papers = [replace(paper, source=name) for paper in papers]
         self.error = error
         self.queries: list[tuple[str, int]] = []
 
-    def search(self, query: str, limit: int) -> list[Paper]:
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]:
         query = check_search_args(query, limit)
         self.queries.append((query, limit))
         if self.error is not None:
             raise self.error
         words = query.lower().split()
+        first, last = year_from or 0, year_to or 9999
         matches = [paper for paper in self.papers
-                   if all(word in f"{paper.title} {paper.abstract or ''}".lower() for word in words)]
+                   if all(word in f"{paper.title} {paper.abstract or ''}".lower() for word in words)
+                   and (paper.year is None or first <= paper.year <= last)]
         return matches[:limit]

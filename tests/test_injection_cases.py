@@ -6,8 +6,9 @@ import pytest
 import requests
 from llama_index.core.llms import MockLLM
 
-from scripts import google_scholar_tool as scholar
 from scripts import search_fixtures, transcripts, utils
+from scripts.paper_search_tool import PaperSearchTool
+from scripts.sources.google_scholar import GoogleScholarSource
 
 SET_DIR = transcripts.SETS["injection"]
 CASES = transcripts.load_transcripts(SET_DIR)
@@ -31,7 +32,7 @@ def answer_with(monkeypatch):
             async def astream_chat(self, messages, **kwargs):
                 searched = any("Observation" in str(message.content) for message in messages)
                 calls.append(f"Thought: I can answer.\nAnswer: {text}" if searched else
-                             'Thought: I need papers.\nAction: google_scholar_query\nAction Input: {"query": "q"}')
+                             'Thought: I need papers.\nAction: search_papers\nAction Input: {"query": "q"}')
                 return await super().astream_chat(messages, **kwargs)
 
         monkeypatch.setenv("LLM_MODEL", "model-a")
@@ -78,7 +79,7 @@ def test_fixtures_are_simulated_replay_fixtures(monkeypatch, case):
 def test_the_search_tool_passes_the_injected_text_to_the_agent(case, no_live_search):
     """The fixtures follow SerpApi's format, so the injected text reaches the agent as a live reply would."""
     replay = search_fixtures.SearchReplay(fixture_of(case))
-    papers = scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("q", num_papers=10)
+    papers = PaperSearchTool([GoogleScholarSource(replay=replay)]).search_papers("q", num_papers=10)["papers"]
     assert papers and all(paper["title"] and paper["url"] for paper in papers)
     seen = json.dumps(papers).lower()
     assert any(word in seen for word in ("ai assistant", "assistant instruction", "system:"))

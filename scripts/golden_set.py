@@ -38,8 +38,8 @@ def main(argv=None):
 
     search_log = []
     prompt_date = date.today().isoformat()
-    source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder, search_log=search_log)
-    tools = get_tools_list([source], anthropic_key)
+    source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder)
+    tools = get_tools_list([source], anthropic_key, search_log)
     agent = create_agent(tools, anthropic_key)
     with run_records.capture_model_calls() as calls:
         response = run_agent(agent, case["question"], create_memory())

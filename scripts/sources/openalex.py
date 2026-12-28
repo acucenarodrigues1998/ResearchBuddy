@@ -15,7 +15,7 @@ import requests
 from scripts.errors import SearchAuthError, SearchError, SearchRateLimitError
 from scripts.sources.base import Paper, check_search_args, normalize_doi
 from scripts.sources.http_client import HttpClient, Policy
-from scripts.sources.registry import enabled_names, registry
+from scripts.sources.registry import registry
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +123,9 @@ def _is_daily_budget(response: requests.Response) -> bool:
 
 class OpenAlexSource:
     name = NAME
+    label = "OpenAlex"
+    good_for = ("Works from every field, from a very large open catalog. A good first choice for most topics, and for the "
+                "humanities and social sciences.")
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key
@@ -134,30 +137,29 @@ class OpenAlexSource:
             return SearchRateLimitError("The daily OpenAlex budget was spent", user_message=DAILY_BUDGET_MESSAGE)
         return None
 
-    def search(self, query: str, limit: int) -> list[Paper]:
+    def search(self, query: str, limit: int, year_from: int | None = None,
+               year_to: int | None = None) -> list[Paper]:
         """Return up to `limit` papers (at most MAX_PAPERS), best match first."""
         query = build_query(check_search_args(query, limit))
         if not query:
             return []  # only punctuation: nothing to search for
         limit = min(limit, MAX_PAPERS)
+        params = {"search": query, "per_page": limit, "select": FIELDS}
+        if year_from or year_to:
+            params["filter"] = f"publication_year:{year_from or ''}-{year_to or ''}"
 
         def load() -> tuple[Paper, ...]:
             # A header keeps the key out of the URL, which libraries log
-            response = client.request("get", API_URL, params={"search": query, "per_page": limit, "select": FIELDS},
+            response = client.request("get", API_URL, params=params,
                                       headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else {},
                                       classify=self._permanent_error)
             return tuple(parse_response(client.json(response), datetime.now(UTC))[:limit])
 
-        return list(client.cached((query, limit), load))
+        return list(client.cached((query, limit, year_from, year_to), load))
 
 
-def from_config(config: Mapping[str, str]) -> OpenAlexSource | None:
-    """Enable the source only when SEARCH_SOURCES names it, with the API key if there is one.
-
-    The agent has no tool for it yet: on by default, it would break every question.
-    """
-    if NAME not in enabled_names(config):
-        return None
+def from_config(config: Mapping[str, str]) -> OpenAlexSource:
+    """The source works without settings, so it is always enabled. It uses the API key if there is one."""
     return OpenAlexSource((config.get(CONFIG_KEY) or "").strip() or None)
 
 

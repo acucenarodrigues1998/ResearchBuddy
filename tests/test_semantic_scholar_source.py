@@ -96,9 +96,10 @@ def test_the_key_is_not_in_errors_or_logs(get, caplog):
     assert API_KEY not in caplog.text + "".join(traceback.format_exception(raised.value))
 
 
-def test_the_source_is_enabled_only_when_it_is_named():
-    assert "semantic_scholar" in registry.available()
-    assert registry.from_config({"SEMANTIC_SCHOLAR_API_KEY": API_KEY}) == []
+def test_without_a_key_the_source_is_enabled_only_when_it_is_named():
+    assert s2.from_config({}) is None
+    assert s2.from_config({"SEARCH_SOURCES": "arxiv, semantic_scholar"}).api_key is None
+    assert s2.from_config({"SEMANTIC_SCHOLAR_API_KEY": API_KEY}).api_key == API_KEY
 
 
 # Request
@@ -108,6 +109,18 @@ def test_request_parameters(get, source):
     source.search("covid-19  chest x\u2011ray", 1000)
     assert get.call_args.args == (s2.API_URL,)
     assert get.call_args.kwargs["params"] == {"query": "covid 19 chest x ray", "fields": s2.FIELDS, "limit": 100}
+
+
+@pytest.mark.parametrize("years, expected", [
+    ({"year_from": 2018, "year_to": 2020}, "2018-2020"), ({"year_from": 2018}, "2018-"), ({"year_to": 2020}, "-2020"),
+])
+def test_years(get, source, years, expected):
+    get.return_value = recorded("empty.json")
+    source.search("soil", 5, **years)
+    source.search("soil", 5)
+    with_years, without_years = [call.kwargs["params"] for call in get.call_args_list]  # they are cached apart
+    assert with_years["year"] == expected
+    assert "year" not in without_years
 
 
 def test_a_query_with_only_hyphens_sends_no_request(get, source):

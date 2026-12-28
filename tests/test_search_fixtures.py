@@ -6,8 +6,9 @@ import requests
 from llama_index.core.llms import MockLLM
 
 from scripts import golden_set, run_records, utils
-from scripts import google_scholar_tool as scholar
 from scripts import search_fixtures as fixtures
+from scripts.paper_search_tool import PaperSearchTool
+from scripts.sources.google_scholar import GoogleScholarSource
 
 CASE_ID = "cancer_nodules_ct"
 API_KEY = "secret-serpapi-key"
@@ -19,6 +20,12 @@ def no_live_search(monkeypatch):
     get = MagicMock(side_effect=AssertionError("live SerpApi request in replay mode"))
     monkeypatch.setattr(requests, "get", get)
     return get
+
+
+def search(query, api_key=None, num_papers=5, **source):
+    """Search Google Scholar with the agent's tool."""
+    tool = PaperSearchTool([GoogleScholarSource(api_key, **source)])
+    return tool.search_papers(query, num_papers=num_papers)["papers"]
 
 
 @pytest.fixture
@@ -41,8 +48,7 @@ def test_every_golden_set_case_has_a_valid_fixture():
 
 
 def test_cancer_nodules_case_returns_five_papers_from_its_fixture(no_live_search, replay):
-    tool = scholar.GoogleScholarToolSpec(replay=replay)
-    papers = tool.google_scholar_query("any query the model writes", num_papers=5)
+    papers = search("any query the model writes", replay=replay)
     recorded = replay.fixture["requests"][0]["response"]["organic_results"]
     assert [paper["title"] for paper in papers] == [result["title"] for result in recorded[:5]]
     assert all(paper["url"] for paper in papers)
@@ -50,16 +56,15 @@ def test_cancer_nodules_case_returns_five_papers_from_its_fixture(no_live_search
 
 
 def test_replay_gives_the_same_results_every_time(no_live_search, replay):
-    first = scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("q", num_papers=5)
+    first = search("q", replay=replay)
     replay.position = 0
-    assert scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("other q", num_papers=5) == first
+    assert search("other q", replay=replay) == first
 
 
 def test_replay_never_falls_back_to_the_live_api(no_live_search, replay):
-    tool = scholar.GoogleScholarToolSpec(API_KEY, replay=replay)
-    tool.google_scholar_query("q")
+    search("q", API_KEY, replay=replay)
     with pytest.raises(fixtures.ReplayError):
-        tool.google_scholar_query("a search that was not recorded")
+        search("a search that was not recorded", API_KEY, replay=replay)
     assert not no_live_search.called
 
 
@@ -79,7 +84,7 @@ def test_recording_saves_a_fixture_without_the_key_that_replays_the_same_papers(
         status_code=200, json=MagicMock(return_value=page))))
     case = {"id": "test", "question": "A question?"}
     recorder = fixtures.SearchRecorder(case)
-    live = scholar.GoogleScholarToolSpec(API_KEY, recorder=recorder).google_scholar_query("q", num_papers=5)
+    live = search("q", API_KEY, recorder=recorder)
 
     path = recorder.save(tmp_path / "test.json", secrets=(API_KEY,))
     text = path.read_text(encoding="utf-8")
@@ -88,7 +93,7 @@ def test_recording_saves_a_fixture_without_the_key_that_replays_the_same_papers(
 
     monkeypatch.setattr(requests, "get", MagicMock(side_effect=AssertionError("live request")))
     replay = fixtures.SearchReplay.from_file(path)
-    assert scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("q", num_papers=5) == live
+    assert search("q", replay=replay) == live
 
 
 def test_recorder_refuses_to_save_a_key(tmp_path):
@@ -106,9 +111,9 @@ def test_recorder_refuses_an_empty_run(tmp_path):
 
 def test_cancer_nodules_case_runs_the_agent_from_its_fixture(monkeypatch, tmp_path, no_live_search, capsys):
     """The whole agent, with a scripted model in place of Claude and no SerpApi key."""
-    search = ('Thought: I need papers.\nAction: google_scholar_query\n'
+    action = ('Thought: I need papers.\nAction: search_papers\n'
               'Action Input: {"query": "cancer nodule segmentation CT", "num_papers": 5}')
-    steps = iter([search, "Thought: I can answer.\nAnswer: replayed answer"])
+    steps = iter([action, "Thought: I can answer.\nAnswer: replayed answer"])
     observations = []
     calls = []
 
