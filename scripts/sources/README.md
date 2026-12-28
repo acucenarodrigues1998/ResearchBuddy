@@ -6,6 +6,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 |---|---|
 | [base.py](base.py) | The `Paper` schema and the `SearchSource` interface |
 | [registry.py](registry.py) | The adapter registry and the `SEARCH_SOURCES` setting |
+| [merge.py](merge.py) | `merge_papers`: joins the results of several sources, without repeated papers |
 | [http_client.py](http_client.py) | `HttpClient`: time limits, retries, request limits and cache, shared by every source |
 | [google_scholar.py](google_scholar.py) | `GoogleScholarSource`: Google Scholar through SerpApi |
 | [arxiv.py](arxiv.py) | `ArxivSource`: preprints from the arXiv API |
@@ -83,6 +84,34 @@ Adapters never call `requests` themselves. Each one creates an `HttpClient` with
 - **Cache**: in memory, for 24 hours and up to 128 entries per source. It is lost when the app restarts. Expired results are used when the provider fails, and `retrieved_at` shows their real date. Failures are not saved. API keys are not part of the cache keys, so sessions share the results.
 - **Errors**: each one tells the user to try another source, or this one again later. The Google Scholar errors use the app's default messages.
 - The intervals and the cache belong to one process. Two copies of the app do not know about each other.
+
+## Merging results
+
+`merge_papers(results)` receives one list of papers per source and returns a list of `MergedPaper`:
+
+```python
+from scripts.sources import merge_papers
+
+merged = merge_papers([source.search(query, 20) for source in sources])
+merged[0].paper      # a Paper with the best value of each field
+merged[0].sources    # ("openalex", "pubmed"): every source that returned it
+merged[0].to_dict()  # the fields of Paper, with the list "sources" in the place of "source"
+```
+
+Two results are the same paper when:
+
+1. They have the same DOI. An arXiv link counts as its DOI (`10.48550/arxiv.<id>`), whatever the version.
+2. Or they have the same title and year. Case, accents, spaces, punctuation and markup in titles are ignored. Also:
+   - Two different DOIs of published versions are never joined by title: they are treated as two works, such as two letters with the same title.
+   - When both results list authors, they must have a name in common. This keeps apart works with common titles, such as "Editorial".
+   - When a year is missing, a name in common is required.
+   - A preprint and its published version can be up to 3 years apart, if they have a name in common.
+
+A preprint whose title changed when it was published is joined only when a source links the two DOIs.
+
+The merged paper takes the title, year, DOI and link from the published version when there is one, and the longest list of authors and the longest abstract. The lists take turns: the first result of each source, then the second of each one. A repeated paper takes its best position.
+
+The app does not use this yet, because the agent searches only Google Scholar.
 
 ## The registry
 
