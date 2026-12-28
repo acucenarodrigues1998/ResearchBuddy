@@ -16,10 +16,7 @@ ResearchBuddy is a powerful research assistant tool designed to streamline the p
 
 ### Prerequisites
 
-To use ResearchBuddy, you need an API key for Anthropic. A SerpAPI key is optional: it enables the Google Scholar search source. Sign up and generate your API keys at the following links:
-
-- [Anthropic](https://platform.claude.com/)
-- [SerpAPI](https://serpapi.com/users/sign_up)
+To use ResearchBuddy, you need an API key for [Anthropic](https://platform.claude.com/). The search sources OpenAlex, arXiv and PubMed work without a key. Keys for the other sources are optional: see [Search sources](#search-sources).
 
 You will add the keys in the [Configuration](#configuration) step.
 
@@ -67,23 +64,75 @@ cp .env.example .env
 | `SEARCH_SOURCES` | No | Comma-separated list of the search sources to use, such as `openalex,pubmed`. See [Search sources](#search-sources) for the default |
 | `AGENT_VERBOSE` | No | Set to `true` to log the agent's steps and tool inputs, which include the users' questions. Off by default |
 
-You can type the API keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The `.env` file is ignored by Git. Never commit your keys.
+You can type the Anthropic and SerpAPI keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The other settings are read only from the environment. Restart the app after you change `.env`. The `.env` file is ignored by Git. Never commit your keys.
 
 #### Search sources
 
 The agent chooses one or several of the enabled sources for each question. You can also name them, as in "Search only arXiv for...". The sidebar shows the enabled sources.
 
-| Source | Name in `SEARCH_SOURCES` | Enabled by default | Good for |
+| Source | Good for | Key | Enabled |
 |---|---|---|---|
-| OpenAlex | `openalex` | Yes | Every field, including the humanities and social sciences |
-| arXiv | `arxiv` | Yes | Preprints in physics, mathematics, computer science and related fields |
-| PubMed | `pubmed` | Yes | Medicine and life sciences |
-| Google Scholar | `google_scholar` | With `SERPAPI_API_KEY` | The widest coverage, but only short snippets of the abstracts. Each search is billed by SerpAPI |
-| Semantic Scholar | `semantic_scholar` | With `SEMANTIC_SCHOLAR_API_KEY` | Every field, strongest in computer science and biomedicine. Without a key, it works only when `SEARCH_SOURCES` names it, and often refuses requests |
+| [OpenAlex](#openalex) | Every field, including the humanities and social sciences | Optional, free | By default |
+| [arXiv](#arxiv) | Preprints in physics, mathematics, computer science and related fields | None | By default |
+| [PubMed](#pubmed) | Medicine and life sciences | Optional, free | By default |
+| [Google Scholar](#google-scholar) | The widest coverage, with books, theses and reports | Required, with a free plan | When you add the key |
+| [Semantic Scholar](#semantic-scholar) | Every field, strongest in computer science and biomedicine | Recommended, free | When you add the key |
 
-A search covers the last two years unless the question asks for other years. When a source fails or takes too long, the agent answers with the papers of the others and says which one is missing.
+**Choosing the sources.** To use only some sources, list their names in `.env`:
 
-If no source is enabled, the app answers each question with a notice instead of calling the model, so it never cites papers it did not find. This happens when `SEARCH_SOURCES` names only sources whose keys are missing. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
+```bash
+SEARCH_SOURCES=openalex,arxiv,pubmed,google_scholar,semantic_scholar
+```
+
+This list replaces the default: a source that is not in it stays off, even when its key is set. Google Scholar also needs its key. Leave `SEARCH_SOURCES` empty to go back to the default.
+
+**Checking the setup.** Start the app and look at "Search sources" in the sidebar. The app does not test the keys at startup: if a provider rejects one, the answer says that the source is unavailable.
+
+**Common limits.** An answer uses up to 20 papers per search, and covers the last two years unless the question asks for other years. ResearchBuddy reads titles and abstracts, not the full papers. When a source fails or takes too long, the agent answers with the papers of the others and says which one is missing. If no source is enabled, the app shows a notice instead of answering.
+
+The providers' limits below were checked on 2026-12-28. They can change: the linked pages have the current ones.
+
+##### OpenAlex
+
+- **Enable**: nothing to do.
+- **Optional key**: create an account at [openalex.org/signup](https://openalex.org/signup), copy the key from [Settings → API key](https://openalex.org/settings/api-key), and set `OPENALEX_API_KEY` in `.env`.
+- **Contact email**: not used.
+- **Limits**: a free key gives $1 of use per day, about 1,000 searches. Without a key, everyone on your network shares $0.10 per day, about 100 searches. Many records have no abstract.
+- **Terms**: [terms of service](https://openalex.org/OpenAlex_termsofservice.pdf) and [API limits](https://help.openalex.org/api/authentication/).
+
+##### arXiv
+
+- **Enable**: nothing to do. There is no key.
+- **Contact email**: not used.
+- **Limits**: one request every three seconds, for all your machines together, so searches made at the same time wait for each other. When arXiv refuses requests, the app stops asking for 5 minutes. Most papers are preprints, not peer reviewed yet.
+- **Terms**: [API terms of use](https://info.arxiv.org/help/api/tou.html).
+
+##### PubMed
+
+- **Enable**: nothing to do.
+- **Optional key**: sign in to [NCBI](https://www.ncbi.nlm.nih.gov/), click your username, then "Account settings", and create a key under "API Key Management" ([instructions](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317)). Set `NCBI_API_KEY` in `.env`.
+- **Contact email**: NCBI asks for one, to contact you if the app causes a problem. Set `NCBI_EMAIL` in `.env`: it is sent to NCBI with every request, together with the name of the app. The source also works without it, and nothing is sent then.
+- **Limits**: 3 requests per second, or 10 with a key. Each search takes two requests.
+- **Terms**: [NCBI policies and disclaimer](https://www.ncbi.nlm.nih.gov/home/about/policies/). Publishers or authors may hold the copyright of the abstracts.
+
+##### Google Scholar
+
+Google Scholar has no public API, so this source uses [SerpAPI](https://serpapi.com/), a paid service with a free plan.
+
+- **Enable**: [create an account](https://serpapi.com/users/sign_up), copy the key from [your account](https://serpapi.com/manage-api-key), and set `SERPAPI_API_KEY` in `.env` or type it in the sidebar.
+- **Contact email**: not used.
+- **Limits**: the [free plan](https://serpapi.com/pricing) has 250 searches per month. SerpAPI counts each page of 10 results as a search, so one question can use several. Abstracts are only short snippets, and long author lists are cut.
+- **Terms**: [SerpAPI terms of service](https://serpapi.com/legal).
+
+##### Semantic Scholar
+
+- **Enable**: fill in the [request form](https://www.semanticscholar.org/product/api#api-key-form). The key arrives by email. Set `SEMANTIC_SCHOLAR_API_KEY` in `.env`.
+- **Without a key**: add `semantic_scholar` to `SEARCH_SOURCES`. All users without a key share one limit, so the source is often unavailable.
+- **Contact email**: not used by the app.
+- **Limits**: one request per second with a new key. Many records have no abstract, for legal reasons.
+- **Terms**: [API license](https://www.semanticscholar.org/product/api/license). It asks you to credit "Semantic Scholar" where you publish its results, and not to share your key.
+
+For how the sources work inside the app, and how to add one, see [scripts/sources/README.md](scripts/sources/README.md).
 
 #### Switching models
 
@@ -102,7 +151,7 @@ LLM_MODEL=claude-sonnet-5-5 streamlit run app.py
 
 See the [Anthropic documentation](https://platform.claude.com/docs/en/about-claude/models/overview) for the current model IDs.
 
-On Streamlit Community Cloud, set `LLM_MODEL` in the app's secrets. If you also set the API keys there, every visitor will use your credits.
+On Streamlit Community Cloud, there is no `.env` file: set `LLM_MODEL` and the settings of the [search sources](#search-sources) in the app's secrets, as in `LLM_MODEL = "claude-haiku-5-5"`. If you also set the API keys there, every visitor will use your credits.
 
 ### Run the Application
 
