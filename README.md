@@ -60,6 +60,7 @@ cp .env.example .env
 | `ANTHROPIC_API_KEY` | No | Used when the key is not typed in the sidebar |
 | `SERPAPI_API_KEY` | No | Enables the Google Scholar source. Used when the key is not typed in the sidebar |
 | `SEMANTIC_SCHOLAR_API_KEY` | No | Gives the Semantic Scholar source its own request limit. The source also works without it |
+| `OPENALEX_API_KEY` | No | Raises the daily limit of the OpenAlex source. The source also works without it |
 | `SEARCH_SOURCES` | No | Comma-separated list of the search sources to use, such as `google_scholar`. By default, every source whose settings are present is used |
 | `AGENT_VERBOSE` | No | Set to `true` to log the agent's steps and tool inputs, which include the users' questions. Off by default |
 
@@ -67,7 +68,7 @@ You can type the API keys in the app's sidebar or set them in `.env`. A key type
 
 #### Search sources
 
-Each search source is enabled only when its settings are present. Today, the app can use one source: Google Scholar, through SerpAPI. Adapters for arXiv and Semantic Scholar also exist, but the agent has no tool for them yet, so do not add `arxiv` or `semantic_scholar` to `SEARCH_SOURCES`. The sidebar shows the enabled sources.
+Each search source is enabled only when its settings are present. Today, the app can use one source: Google Scholar, through SerpAPI. Adapters for arXiv, Semantic Scholar and OpenAlex also exist, but the agent has no tool for them yet, so do not add `arxiv`, `semantic_scholar` or `openalex` to `SEARCH_SOURCES`. The sidebar shows the enabled sources.
 
 Without the SerpAPI key, the app still opens, but no source is enabled: it answers each question with a notice instead of calling the model, so it never cites papers it did not find. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
 
