@@ -19,6 +19,8 @@ PAPERS = [
 
 
 class TestFakeSourceContract(SearchSourceContract):
+    source_name = "fake"
+
     @pytest.fixture
     def source(self):
         return FakeSource(PAPERS)

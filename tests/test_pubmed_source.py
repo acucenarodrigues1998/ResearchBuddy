@@ -57,6 +57,8 @@ def source():
 
 
 class TestPubMedContract(SearchSourceContract):
+    source_name = "pubmed"
+
     @pytest.fixture
     def source(self, post):
         answer(post, recorded("search.json"), recorded("fetch.xml"))

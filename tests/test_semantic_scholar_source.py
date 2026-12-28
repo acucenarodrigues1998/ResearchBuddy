@@ -49,6 +49,8 @@ def source():
 
 @pytest.mark.parametrize("api_key", [None, API_KEY], ids=["without-key", "with-key"])
 class TestSemanticScholarContract(SearchSourceContract):
+    source_name = "semantic_scholar"
+
     @pytest.fixture
     def source(self, get, api_key):
         get.return_value = recorded("success.json")

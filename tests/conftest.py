@@ -44,11 +44,12 @@ def runs_dir(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def fresh_clients(monkeypatch):
     """Give each test its own request limits and cache."""
-    from scripts.sources import arxiv, google_scholar, openalex, pubmed, semantic_scholar
+    from scripts import sources
     from scripts.sources.http_client import HttpClient
 
-    for module in (arxiv, google_scholar, openalex, pubmed, semantic_scholar):
-        monkeypatch.setattr(module, "client", HttpClient(module.client.policy))
+    for module in list(vars(sources).values()):  # every adapter that the package imports
+        if isinstance(getattr(module, "client", None), HttpClient):
+            monkeypatch.setattr(module, "client", HttpClient(module.client.policy))
 
 
 @pytest.fixture

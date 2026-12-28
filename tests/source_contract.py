@@ -1,12 +1,14 @@
 """The shared contract test that every SearchSource adapter must pass.
 
-To test an adapter, subclass SearchSourceContract in a test_*.py file and define three fixtures:
+To test an adapter, subclass SearchSourceContract in tests/test_<name>_source.py, set `source_name` to the name it is
+registered under, and define three fixtures:
 
     source         -- the adapter, with a backend that returns at least 3 papers for `query`
     empty_source   -- the adapter, with a backend that returns no papers
     failing_source -- the adapter, with a backend that fails (for example, a mocked HTTP 500)
 
-Real adapters mock their HTTP calls: the tests never reach the network.
+Real adapters mock their HTTP calls with responses recorded from the provider (tests/fixtures/<name>): the tests never
+reach the network. tests/test_contract_coverage.py fails when a registered source has no contract test.
 """
 from datetime import datetime
 
@@ -17,12 +19,12 @@ from scripts.sources import Paper, SearchSource
 
 
 class SearchSourceContract:
+    source_name: str
     query = "graph neural networks"
 
     def test_is_a_search_source(self, source):
         assert isinstance(source, SearchSource)
-        assert isinstance(source.name, str)
-        assert source.name.strip() == source.name != ""
+        assert source.name == self.source_name
         assert source.label.strip() and source.good_for.strip()  # the agent and the users read them
 
     def test_returns_papers(self, source):
@@ -49,6 +51,11 @@ class SearchSourceContract:
             assert paper.year is None or isinstance(paper.year, int)
             assert paper.doi is None or (paper.doi.startswith("10.") and paper.doi == paper.doi.lower())
             assert isinstance(paper.to_dict()["retrieved_at"], str)
+
+    @pytest.mark.parametrize("field", ["authors", "year", "abstract", "url"])
+    def test_keeps_the_main_fields(self, source, field):
+        """A field that is empty in every paper means that the adapter no longer finds it in the response."""
+        assert any(getattr(paper, field) for paper in source.search(self.query, 3))
 
     def test_accepts_the_years(self, source):
         assert isinstance(source.search(self.query, 3, year_from=2000, year_to=2030), list)

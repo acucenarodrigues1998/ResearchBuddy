@@ -161,16 +161,19 @@ The agent can search every enabled source: a new one needs no tool of its own.
 
 ## Adding a source
 
-1. Write the adapter in `scripts/sources/<name>.py`, with `name`, `label`, `good_for` and `search(query, limit, year_from, year_to)`. Send its requests through an `HttpClient` named `client`, and add the module to the `fresh_clients` fixture in [tests/conftest.py](../../tests/conftest.py).
+1. Write the adapter in `scripts/sources/<name>.py`, with `name`, `label`, `good_for` and `search(query, limit, year_from, year_to)`. Send its requests through an `HttpClient` named `client`, so that the tests can reset it.
 2. Register it in the application's `registry`, and import the module in `scripts/sources/__init__.py` so the registration runs. Add it to the list in `scripts/prompts.py:prompt_parts` too, and bump `PROMPT_VERSION`: the model reads its `good_for`.
-3. In `tests/test_<name>_source.py`, subclass `SearchSourceContract` and define three fixtures, with the HTTP calls mocked:
+3. Record real responses in `tests/fixtures/<name>/`: see [tests/fixtures/README.md](../../tests/fixtures/README.md).
+4. In `tests/test_<name>_source.py`, subclass `SearchSourceContract`, set `source_name`, and define three fixtures, with the HTTP calls mocked:
 
 ```python
 from tests.source_contract import SearchSourceContract
 
 class TestOpenAlexContract(SearchSourceContract):
+    source_name = "openalex"   # the name in the registry
+
     @pytest.fixture
-    def source(self):          # returns at least 3 papers for SearchSourceContract.query
+    def source(self):          # a recorded response with at least 3 papers
         ...
 
     @pytest.fixture
@@ -182,4 +185,6 @@ class TestOpenAlexContract(SearchSourceContract):
         ...
 ```
 
-See `TestFakeSourceContract` in [tests/test_sources.py](../../tests/test_sources.py) and `TestGoogleScholarContract` in [tests/test_google_scholar_source.py](../../tests/test_google_scholar_source.py) for complete examples.
+[tests/test_contract_coverage.py](../../tests/test_contract_coverage.py) fails when an adapter is not registered, or when a registered source has no contract test.
+
+The contract covers what is common to every source. In the same file, test what is particular to the new one: how each field is read, malformed responses, its error codes, and that its API key never appears in errors or logs. See [tests/test_openalex_source.py](../../tests/test_openalex_source.py) for a complete example.

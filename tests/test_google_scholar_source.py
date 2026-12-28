@@ -1,9 +1,11 @@
+"""The Google Scholar adapter. The recorded page is in tests/fixtures/google_scholar; the other responses are made up."""
 import json
 import logging
 import threading
 import traceback
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
@@ -15,6 +17,7 @@ from scripts.sources import google_scholar as scholar
 from tests.source_contract import SearchSourceContract
 
 API_KEY = "secret-serpapi-key"
+FIXTURES = Path(__file__).parent / "fixtures" / "google_scholar"
 
 
 def reply(status=200, results=(), has_next=False):
@@ -22,6 +25,11 @@ def reply(status=200, results=(), has_next=False):
     if has_next:
         data["serpapi_pagination"] = {"next": "https://serpapi.com/search.json?start=10"}
     return MagicMock(status_code=status, headers={}, json=MagicMock(return_value=data))
+
+
+def recorded(name):
+    data = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+    return MagicMock(status_code=200, headers={}, json=MagicMock(return_value=data))
 
 
 def page(size=10, has_next=True):
@@ -60,6 +68,18 @@ def test_success_returns_a_paper_with_every_field(get, source):
     assert (paper.doi, paper.url) == ("10.1000/abc.1", "https://doi.org/10.1000/ABC.1")
     assert paper.source == "google_scholar"
     assert paper.retrieved_at.tzinfo is not None
+
+
+def test_the_recorded_page_is_normalized(get, source):
+    get.return_value = recorded("success.json")
+    papers = source.search("spaced repetition", 10)
+    assert len(papers) == 10
+    assert (papers[1].title, papers[1].authors, papers[1].year) == (
+        "The science of effective learning with spacing and retrieval practice",
+        ("SK Carpenter", "SC Pan", "AC Butler"), 2022)
+    assert papers[1].url == "https://www.nature.com/articles/s44159-022-00089-1"
+    assert papers[2].doi == "10.1177/01455613231163726"
+    assert all(paper.authors and paper.year and paper.abstract and paper.url for paper in papers)
 
 
 @pytest.mark.parametrize("data", [
@@ -269,14 +289,11 @@ def test_reversed_years_are_refused_before_searching(get, source):
 # Shared contract (tests/source_contract.py)
 
 class TestGoogleScholarContract(SearchSourceContract):
+    source_name = "google_scholar"
+
     @pytest.fixture
     def source(self, get):
-        get.return_value = reply(results=[
-            {"title": f"Graph neural networks {i}", "snippet": "s",
-             "publication_info": {"summary": f"A Silva - Venue, 202{i % 5} - Publisher"},
-             "link": f"https://doi.org/10.1000/gnn.{i}"}
-            for i in range(10)
-        ])
+        get.return_value = recorded("success.json")
         return scholar.GoogleScholarSource(API_KEY)
 
     @pytest.fixture

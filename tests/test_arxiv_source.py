@@ -42,6 +42,8 @@ def source():
 
 
 class TestArxivContract(SearchSourceContract):
+    source_name = "arxiv"
+
     @pytest.fixture
     def source(self, get):
         get.return_value = reply(recorded("success.xml"))

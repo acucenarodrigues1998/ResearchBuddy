@@ -114,7 +114,7 @@ The app writes its logs to stderr, one JSON object per line. API keys are replac
 
 ### Run the Lint and the Tests
 
-The tests use a mocked client, so they need no API keys:
+The tests use a mocked model and [recorded responses](tests/fixtures/README.md) from the search sources, so they need no API keys and no network. On GitHub, they run with the network turned off:
 
 ```bash
 pip install -r requirements-dev.txt

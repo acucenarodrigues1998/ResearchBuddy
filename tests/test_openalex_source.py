@@ -49,6 +49,8 @@ def source():
 
 
 class TestOpenAlexContract(SearchSourceContract):
+    source_name = "openalex"
+
     @pytest.fixture
     def source(self, get):
         get.return_value = recorded("success.json")
