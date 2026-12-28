@@ -8,6 +8,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 | [registry.py](registry.py) | The adapter registry and the `SEARCH_SOURCES` setting |
 | [google_scholar.py](google_scholar.py) | `GoogleScholarSource`: Google Scholar through SerpApi |
 | [arxiv.py](arxiv.py) | `ArxivSource`: preprints from the arXiv API |
+| [semantic_scholar.py](semantic_scholar.py) | `SemanticScholarSource`: papers from the Semantic Scholar API |
 | [fake.py](fake.py) | `FakeSource`, an in-memory source for tests |
 | [../../tests/source_contract.py](../../tests/source_contract.py) | The contract test that every adapter must pass |
 
@@ -51,6 +52,7 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 |---|---|---|
 | `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Retries transient failures (timeouts, HTTP 5xx) with backoff, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
 | `arxiv` | `SEARCH_SOURCES` names it. No key needed | Not on by default, because the agent has no tool for it yet. Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
+| `semantic_scholar` | `SEARCH_SOURCES` names it. `SEMANTIC_SCHOLAR_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search. Hyphens in the query become spaces, because the API finds nothing for terms with a hyphen. `abstract` is often empty, for legal reasons |
 
 arXiv's [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. The adapter enforces this inside one process only.
 
@@ -62,6 +64,8 @@ arXiv is often slow or unavailable, so the adapter:
 - tells the user to use another source or try again in 5 minutes, through `SearchError(..., user_message=...)`.
 
 Metadata is CC0; link to the abstract page instead of serving the PDFs.
+
+Semantic Scholar works without a key, but all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The adapter starts at most one request per second in each process, and retries 429, 5xx, timeouts and connection errors with growing waits, within 30 seconds for the whole search. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, and not to share the key.
 
 ## The registry
 
