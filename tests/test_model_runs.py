@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 import pytest
 from llama_index.core.llms import MockLLM
 
-from scripts import google_scholar_tool as scholar
 from scripts import model_runs, transcripts, utils
+from scripts.sources import google_scholar
 
 INJECTION_CASES = len(transcripts.load_transcripts(transcripts.SETS["injection"]))
 
@@ -32,7 +32,7 @@ def scripted_model(monkeypatch):
 
     monkeypatch.setenv("LLM_MODEL", "set-by-the-test")  # restored after the test
     monkeypatch.setattr(utils, "gen_llm", build)
-    monkeypatch.setattr(scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
+    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
     return models
 
 

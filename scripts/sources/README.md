@@ -6,6 +6,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 |---|---|
 | [base.py](base.py) | The `Paper` schema and the `SearchSource` interface |
 | [registry.py](registry.py) | The adapter registry and the `SEARCH_SOURCES` setting |
+| [google_scholar.py](google_scholar.py) | `GoogleScholarSource`: Google Scholar through SerpApi |
 | [fake.py](fake.py) | `FakeSource`, an in-memory source for tests |
 | [../../tests/source_contract.py](../../tests/source_contract.py) | The contract test that every adapter must pass |
 
@@ -43,35 +44,42 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 - raises `ValueError` when the query is blank or the limit is below 1. Call `check_search_args(query, limit)` to apply this rule the same way in every adapter;
 - raises `scripts.errors.SearchError`, or a subclass, when the source fails. The message must never contain an API key or a request URL that holds one. The app turns these errors into messages for the user.
 
+## Sources
+
+| Name | Enabled when | Notes |
+|---|---|---|
+| `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Retries transient failures (timeouts, HTTP 5xx) with backoff, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
+
 ## The registry
 
-Each adapter registers a factory under its name. A factory receives the configuration (`os.environ`, or a dict like it) and reads its own settings, such as its API key:
+Each adapter registers a factory under its name. A factory receives the configuration (`os.environ`, or a dict like it), reads its own settings, such as its API key, and returns `None` when they are missing:
 
 ```python
 from scripts.sources import registry
 
 registry.register("openalex", lambda config: OpenAlexSource(email=config.get("OPENALEX_EMAIL")))
+registry.register("needs_key", lambda config: NeedsKeySource(config["KEY"]) if config.get("KEY") else None)
 ```
 
-The `SEARCH_SOURCES` setting lists the sources to use, separated by commas:
+`registry.from_config(config)` returns the enabled sources:
 
-```bash
-SEARCH_SOURCES=openalex,crossref
-```
+- `SEARCH_SOURCES`, a comma-separated list such as `openalex,crossref`, chooses the candidates and their order. When it is not set, every registered source is a candidate.
+- A candidate whose factory returns `None` is left out. So a source that needs a key is enabled only when the key is set.
+- A name that is not registered raises `ValueError`. Repeated names are used once.
+
+The result can be an empty list. The app then opens, shows "Search sources: none" in the sidebar, and answers each question with a notice instead of calling the model.
 
 ```python
 import os
-sources = registry.from_config(os.environ)  # [OpenAlexSource, CrossrefSource], in the listed order
+sources = registry.from_config(os.environ)  # e.g. [GoogleScholarSource] when SERPAPI_API_KEY is set, else []
 ```
 
-`from_config` raises `ValueError` when `SEARCH_SOURCES` is empty or names a source that is not registered. Repeated names are used once.
-
-No source is registered in the application yet, and the app does not read `SEARCH_SOURCES` yet. The Google Scholar tool still works on its own, as before.
+The agent has a tool for Google Scholar only (`google_scholar_query`). A new source needs its own tool in `scripts/utils.py:get_tools_list` until the agent gets a tool that works with any source.
 
 ## Adding a source
 
 1. Write the adapter in `scripts/sources/<name>.py`, with `name` and `search(query, limit)`.
-2. Register it in the application's `registry`.
+2. Register it in the application's `registry`, and import the module in `scripts/sources/__init__.py` so the registration runs.
 3. In `tests/test_<name>_source.py`, subclass `SearchSourceContract` and define three fixtures, with the HTTP calls mocked:
 
 ```python
@@ -91,4 +99,4 @@ class TestOpenAlexContract(SearchSourceContract):
         ...
 ```
 
-See `TestFakeSourceContract` in [tests/test_sources.py](../../tests/test_sources.py) for a complete example.
+See `TestFakeSourceContract` in [tests/test_sources.py](../../tests/test_sources.py) and `TestGoogleScholarContract` in [tests/test_google_scholar_source.py](../../tests/test_google_scholar_source.py) for complete examples.

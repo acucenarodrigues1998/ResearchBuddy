@@ -25,6 +25,7 @@ from scripts.llm import get_model_id
 from scripts.logs import set_secrets, setup_logging
 from scripts.run_records import build_record, capture_model_calls, new_run_dir, write_record
 from scripts.search_fixtures import SearchRecorder, SearchReplay
+from scripts.sources.google_scholar import GoogleScholarSource
 from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,7 +68,8 @@ def run_transcript(transcript, serpapi_key=None, anthropic_key=None, replay=None
     search_log = [] if search_log is None else search_log
     for number, turn in enumerate(transcript["turns"], start=1):
         start = len(search_log)
-        tools = get_tools_list(serpapi_key, anthropic_key, replay=replay, recorder=recorder, search_log=search_log)
+        source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder, search_log=search_log)
+        tools = get_tools_list([source], anthropic_key)
         agent = create_agent(tools, anthropic_key)
         try:
             answers.append(str(run_agent(agent, turn["user"], memory)))

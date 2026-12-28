@@ -7,6 +7,7 @@ from llama_index.core.llms import MockLLM
 from scripts import golden_set, run_records, utils
 from scripts import google_scholar_tool as scholar
 from scripts import search_fixtures as fixtures
+from scripts.sources import google_scholar
 
 CASE_ID = "cancer_nodules_ct"
 API_KEY = "secret-serpapi-key"
@@ -16,7 +17,7 @@ API_KEY = "secret-serpapi-key"
 def no_live_search(monkeypatch):
     """Fail if anything tries a live SerpApi request. The conftest guard also blocks the network."""
     get = MagicMock(side_effect=AssertionError("live SerpApi request in replay mode"))
-    monkeypatch.setattr(scholar.requests, "get", get)
+    monkeypatch.setattr(google_scholar.requests, "get", get)
     return get
 
 
@@ -44,7 +45,7 @@ def test_cancer_nodules_case_returns_five_papers_from_its_fixture(no_live_search
     papers = tool.google_scholar_query("any query the model writes", num_papers=5)
     recorded = replay.fixture["requests"][0]["response"]["organic_results"]
     assert [paper["title"] for paper in papers] == [result["title"] for result in recorded[:5]]
-    assert all(paper["link"] for paper in papers)
+    assert all(paper["url"] for paper in papers)
     assert not no_live_search.called
 
 
@@ -74,7 +75,7 @@ def test_recording_saves_a_fixture_without_the_key_that_replays_the_same_papers(
         "serpapi_pagination": {"next": "https://serpapi.com/search.json?start=10"},
         "search_metadata": {"id": "dropped"},
     }
-    monkeypatch.setattr(scholar.requests, "get", MagicMock(return_value=MagicMock(
+    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(return_value=MagicMock(
         status_code=200, json=MagicMock(return_value=page))))
     case = {"id": "test", "question": "A question?"}
     recorder = fixtures.SearchRecorder(case)
@@ -85,7 +86,7 @@ def test_recording_saves_a_fixture_without_the_key_that_replays_the_same_papers(
     assert API_KEY not in text
     assert "search_metadata" not in text
 
-    monkeypatch.setattr(scholar.requests, "get", MagicMock(side_effect=AssertionError("live request")))
+    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=AssertionError("live request")))
     replay = fixtures.SearchReplay.from_file(path)
     assert scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("q", num_papers=5) == live
 

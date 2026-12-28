@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 from scripts.errors import NoPapersFoundError, SearchError, user_message
 from scripts.llm import get_model_id
 from scripts.logs import set_secrets, setup_logging
+from scripts.sources import registry
+from scripts.sources.google_scholar import CONFIG_KEY as SERPAPI_KEY_SETTING
 from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
 load_dotenv()
@@ -27,14 +29,22 @@ anthropic_api_key = st.sidebar.text_input('Anthropic API Key', type='password') 
 serpapi_api_key = st.sidebar.text_input('SerpAPI API Key', type='password') or os.environ.get('SERPAPI_API_KEY')
 set_secrets(anthropic_api_key, serpapi_api_key)
 
+# Each source is enabled only when its settings are present: without the SerpAPI key, Google Scholar is left out
+try:
+    sources = registry.from_config({**os.environ, SERPAPI_KEY_SETTING: serpapi_api_key or ''})
+except ValueError as error:
+    st.error(str(error))
+    st.stop()
+st.sidebar.caption(f"Search sources: {', '.join(source.name for source in sources) or 'none'}")
+
 start_message = """
 Hi, I'm ResearchBuddy! I use Anthropic's Claude models to help you with your literature search.
 
-To work, I need you to add the API keys requested in the sidebar.
+To work, I need an Anthropic API key and at least one search source. Add the keys in the sidebar.
 
 I use these APIs to:
-* Collect article data directly from Google Scholar to answer your questions.
-* Formulate a user-friendly answer to your question.
+* Formulate a user-friendly answer to your question (Anthropic, required).
+* Collect article data directly from Google Scholar (SerpAPI, optional: it enables the Google Scholar source).
 
 To obtain the API keys, go to the following links:
 
@@ -43,6 +53,10 @@ To obtain the API keys, go to the following links:
 [SerpAPI](https://serpapi.com/users/sign_up)
 
 """
+
+MISSING_ANTHROPIC_KEY = "Please add the Anthropic API key to the sidebar."
+NO_SOURCE_MESSAGE = ("No search source is enabled, so I can't look for papers. "
+                     "Add a SerpAPI key in the sidebar to enable Google Scholar.")
 
 with st.chat_message("assistant"):
     st.markdown(start_message)
@@ -62,7 +76,7 @@ for message in st.session_state.messages:
 
 query = st.chat_input("Ask your question here...")
 
-if anthropic_api_key and serpapi_api_key:
+if anthropic_api_key and sources:
 
     if query:
         with st.chat_message("user"):
@@ -71,7 +85,7 @@ if anthropic_api_key and serpapi_api_key:
         try:
             st.session_state.messages.append({"role": "user", "content": query})
             
-            tools = get_tools_list(serpapi_api_key, anthropic_api_key)
+            tools = get_tools_list(sources, anthropic_api_key)
             agent = create_agent(tools, anthropic_api_key)
             response = run_agent(agent, query, st.session_state.memory)
 
@@ -91,6 +105,14 @@ if anthropic_api_key and serpapi_api_key:
             with st.chat_message("assistant"):
                 st.markdown(user_message(error))
 
-else:
+elif not anthropic_api_key:
     with st.chat_message("assistant"):
-        st.markdown("Please add the requested API keys to the sidebar.")
+        st.markdown(MISSING_ANTHROPIC_KEY)
+
+else:
+    # Without a source, the model would answer from memory and could cite papers that do not exist
+    if query:
+        with st.chat_message("user"):
+            st.markdown(query)
+    with st.chat_message("assistant"):
+        st.markdown(NO_SOURCE_MESSAGE)

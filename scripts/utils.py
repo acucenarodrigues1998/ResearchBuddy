@@ -13,6 +13,7 @@ from scripts.errors import NoPapersFoundError, SearchError
 from scripts.google_scholar_tool import GoogleScholarToolSpec
 from scripts.llm import gen_llm
 from scripts.main_theme_extractor_tool import ThemeExtractorTool
+from scripts.sources.google_scholar import GoogleScholarSource
 
 
 def is_verbose():
@@ -22,16 +23,15 @@ def is_verbose():
 def create_memory():
     return Memory.from_defaults(token_limit=3900)
 
-def get_tools_list(serpapi_api_key, llm_api_key=None, replay=None, recorder=None, search_log=None):
-    """With `replay`, the searches come from a fixture file. `recorder` saves the live searches."""
-    scholar_tool = GoogleScholarToolSpec(
-        serpapi_api_key, replay=replay, recorder=recorder, search_log=search_log
-    ).to_tool_list()
+def get_tools_list(sources, llm_api_key=None):
+    """Return the agent's tools: one search tool per enabled source (see scripts.sources), and the theme extractor."""
+    tools = []
+    for source in sources:
+        if not isinstance(source, GoogleScholarSource):
+            raise TypeError(f"The agent has no tool for the search source {source.name!r} yet")
+        tools += GoogleScholarToolSpec(source=source).to_tool_list()
     llm = gen_llm(llm_api_key)
-    query_key = ThemeExtractorTool(llm).to_tool_list()
-
-    tools = scholar_tool + query_key
-    return tools
+    return tools + ThemeExtractorTool(llm).to_tool_list()
 
 def create_agent(tools, llm_api_key=None):
     context = prompts.AGENT_SYSTEM_PROMPT

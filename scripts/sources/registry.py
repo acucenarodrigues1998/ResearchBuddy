@@ -1,14 +1,18 @@
 """Adapter registry: each source registers a factory under its name, and configuration chooses which ones run."""
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable, Iterable, Mapping
 
 from scripts.sources.base import SearchSource
 
+logger = logging.getLogger(__name__)
+
 CONFIG_KEY = "SEARCH_SOURCES"
 
-# A factory receives the configuration (os.environ or a dict like it) and reads its own settings, such as an API key
-SourceFactory = Callable[[Mapping[str, str]], SearchSource]
+# A factory receives the configuration (os.environ or a dict like it) and reads its own settings, such as an API key.
+# It returns None when those settings are missing: the source is then left out, and the app works without it.
+SourceFactory = Callable[[Mapping[str, str]], SearchSource | None]
 
 
 class SourceRegistry:
@@ -29,13 +33,20 @@ class SourceRegistry:
         return sorted(self._factories)
 
     def build(self, names: Iterable[str], config: Mapping[str, str]) -> list[SearchSource]:
-        """Create the named sources, in order. Raises ValueError for a name that is not registered."""
+        """
+        Create the named sources that are configured, in order. A source whose settings are missing is left out.
+
+        Raises ValueError for a name that is not registered.
+        """
         sources = []
         for name in names:
             factory = self._factories.get(name)
             if factory is None:
                 raise ValueError(f"Unknown search source {name!r}. Available: {', '.join(self.available()) or 'none'}")
             source = factory(config)
+            if source is None:
+                logger.info("Search source %s is not configured, so it is disabled", name)
+                continue
             if not isinstance(source, SearchSource):
                 raise TypeError(f"The factory for {name!r} did not return a SearchSource")
             if source.name != name:
@@ -44,17 +55,17 @@ class SourceRegistry:
         return sources
 
     def from_config(self, config: Mapping[str, str]) -> list[SearchSource]:
-        """Create the sources listed in config["SEARCH_SOURCES"], a comma-separated list such as "openalex,crossref"."""
-        return self.build(enabled_names(config), config)
+        """
+        Create the enabled sources. SEARCH_SOURCES, a comma-separated list such as "openalex,crossref", chooses
+        them; when it is not set, every registered source is a candidate. Either way, only configured ones run.
+        """
+        return self.build(enabled_names(config) or self.available(), config)
 
 
 def enabled_names(config: Mapping[str, str]) -> list[str]:
-    """Parse SEARCH_SOURCES: names separated by commas, without blanks or repeats. Raises ValueError when it is empty."""
-    names = list(dict.fromkeys(name.strip() for name in config.get(CONFIG_KEY, "").split(",") if name.strip()))
-    if not names:
-        raise ValueError(f"{CONFIG_KEY} is not set. List the search sources to use, separated by commas.")
-    return names
+    """Parse SEARCH_SOURCES: names separated by commas, without blanks or repeats. Empty when it is not set."""
+    return list(dict.fromkeys(name.strip() for name in config.get(CONFIG_KEY, "").split(",") if name.strip()))
 
 
-# The application's registry. Adapters register themselves here when they are added.
+# The application's registry. Adapters register themselves here when scripts.sources is imported.
 registry = SourceRegistry()

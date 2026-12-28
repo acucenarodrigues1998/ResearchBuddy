@@ -13,6 +13,7 @@ from datetime import date
 from scripts import run_records
 from scripts.logs import set_secrets, setup_logging
 from scripts.search_fixtures import SearchRecorder, SearchReplay, fixture_path, get_case
+from scripts.sources.google_scholar import GoogleScholarSource
 from scripts.utils import create_agent, create_memory, get_tools_list, run_agent
 
 
@@ -37,7 +38,8 @@ def main(argv=None):
 
     search_log = []
     prompt_date = date.today().isoformat()
-    tools = get_tools_list(serpapi_key, anthropic_key, replay=replay, recorder=recorder, search_log=search_log)
+    source = GoogleScholarSource(serpapi_key, replay=replay, recorder=recorder, search_log=search_log)
+    tools = get_tools_list([source], anthropic_key)
     agent = create_agent(tools, anthropic_key)
     with run_records.capture_model_calls() as calls:
         response = run_agent(agent, case["question"], create_memory())

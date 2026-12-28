@@ -10,6 +10,7 @@ from scripts.main_theme_extractor_tool import ThemeExtractorTool
 # scripts/prompts.py and add the new version with the hash that the failure shows. Never change an old entry.
 KNOWN_HASHES = {
     "1": "ce2f9c91e8cf198f",
+    "2": "3c11f7afb99b1ba9",
 }
 
 

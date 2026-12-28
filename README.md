@@ -15,7 +15,7 @@ ResearchBuddy is a powerful research assistant tool designed to streamline the p
 
 ### Prerequisites
 
-To use ResearchBuddy, you need to set up API keys for Anthropic and SerpAPI. Sign up and generate your API keys at the following links:
+To use ResearchBuddy, you need an API key for Anthropic. A SerpAPI key is optional: it enables the Google Scholar search source. Sign up and generate your API keys at the following links:
 
 - [Anthropic](https://platform.claude.com/)
 - [SerpAPI](https://serpapi.com/users/sign_up)
@@ -58,10 +58,17 @@ cp .env.example .env
 |---|---|---|
 | `LLM_MODEL` | Yes | ID of the Claude model to use |
 | `ANTHROPIC_API_KEY` | No | Used when the key is not typed in the sidebar |
-| `SERPAPI_API_KEY` | No | Used when the key is not typed in the sidebar |
+| `SERPAPI_API_KEY` | No | Enables the Google Scholar source. Used when the key is not typed in the sidebar |
+| `SEARCH_SOURCES` | No | Comma-separated list of the search sources to use, such as `google_scholar`. By default, every source whose settings are present is used |
 | `AGENT_VERBOSE` | No | Set to `true` to log the agent's steps and tool inputs, which include the users' questions. Off by default |
 
 You can type the API keys in the app's sidebar or set them in `.env`. A key typed in the sidebar takes priority. The `.env` file is ignored by Git. Never commit your keys.
+
+#### Search sources
+
+Each search source is enabled only when its settings are present. Today, the only source is Google Scholar, through SerpAPI. The sidebar shows the enabled sources.
+
+Without the SerpAPI key, the app still opens, but no source is enabled: it answers each question with a notice instead of calling the model, so it never cites papers it did not find. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
 
 #### Switching models
 

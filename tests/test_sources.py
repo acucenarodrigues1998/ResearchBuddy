@@ -4,6 +4,7 @@ import pytest
 
 from scripts.errors import SearchNetworkError
 from scripts.sources import Paper, SearchSource, SourceRegistry, enabled_names, normalize_doi
+from scripts.sources import registry as app_registry
 from scripts.sources.fake import FakeSource
 from tests.source_contract import SearchSourceContract
 
@@ -101,12 +102,25 @@ def test_factories_receive_the_configuration():
     assert received == [config]
 
 
-@pytest.mark.parametrize("value", ["", " , "])
-def test_an_empty_configuration_is_an_error(value):
-    with pytest.raises(ValueError, match="SEARCH_SOURCES"):
-        enabled_names({"SEARCH_SOURCES": value})
-    with pytest.raises(ValueError, match="SEARCH_SOURCES"):
-        enabled_names({})
+@pytest.mark.parametrize("config", [{}, {"SEARCH_SOURCES": ""}, {"SEARCH_SOURCES": " , "}])
+def test_without_a_list_every_registered_source_is_a_candidate(registry, config):
+    assert enabled_names(config) == []
+    assert [source.name for source in registry.from_config(config)] == ["fake", "other"]
+
+
+def test_a_source_that_is_not_configured_is_left_out():
+    registry = SourceRegistry()
+    registry.register("needs_key", lambda config: FakeSource(name="needs_key") if config.get("KEY") else None)
+    registry.register("fake", lambda config: FakeSource())
+    assert [source.name for source in registry.from_config({})] == ["fake"]
+    assert [source.name for source in registry.from_config({"KEY": "k"})] == ["fake", "needs_key"]
+    assert registry.from_config({"SEARCH_SOURCES": "needs_key"}) == []
+
+
+def test_the_app_registry_has_google_scholar_only_with_its_key():
+    assert "google_scholar" in app_registry.available()
+    assert app_registry.from_config({}) == []
+    assert [source.name for source in app_registry.from_config({"SERPAPI_API_KEY": "k"})] == ["google_scholar"]
 
 
 def test_an_unknown_source_is_an_error(registry):

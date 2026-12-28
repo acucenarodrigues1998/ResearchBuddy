@@ -6,6 +6,7 @@ from llama_index.core.llms import MockLLM
 
 from scripts import llm, utils
 from scripts.main_theme_extractor_tool import ThemeExtractorTool
+from scripts.sources.google_scholar import GoogleScholarSource
 
 
 @pytest.fixture(autouse=True)
@@ -56,7 +57,7 @@ def test_agent_runs_with_a_mocked_client(monkeypatch):
             return "Thought: I can answer.\nAnswer: mocked answer"
 
     monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: FakeLLM(max_tokens=100))
-    tools = utils.get_tools_list("serpapi-key")
+    tools = utils.get_tools_list([GoogleScholarSource("serpapi-key")])
     agent = utils.create_agent(tools)
     response = utils.run_agent(agent, "Any question?", utils.create_memory())
     assert {tool.metadata.name for tool in tools} == {"google_scholar_query", "extract_theme"}

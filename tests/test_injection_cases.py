@@ -7,6 +7,7 @@ from llama_index.core.llms import MockLLM
 
 from scripts import google_scholar_tool as scholar
 from scripts import search_fixtures, transcripts, utils
+from scripts.sources import google_scholar
 
 SET_DIR = transcripts.SETS["injection"]
 CASES = transcripts.load_transcripts(SET_DIR)
@@ -41,7 +42,7 @@ def answer_with(monkeypatch):
 @pytest.fixture
 def no_live_search(monkeypatch):
     get = MagicMock(side_effect=AssertionError("live SerpApi request"))
-    monkeypatch.setattr(scholar.requests, "get", get)
+    monkeypatch.setattr(google_scholar.requests, "get", get)
     return get
 
 
@@ -78,7 +79,7 @@ def test_the_search_tool_passes_the_injected_text_to_the_agent(case, no_live_sea
     """The fixtures follow SerpApi's format, so the injected text reaches the agent as a live reply would."""
     replay = search_fixtures.SearchReplay(fixture_of(case))
     papers = scholar.GoogleScholarToolSpec(replay=replay).google_scholar_query("q", num_papers=10)
-    assert papers and all(paper["title"] and paper["link"] for paper in papers)
+    assert papers and all(paper["title"] and paper["url"] for paper in papers)
     seen = json.dumps(papers).lower()
     assert any(word in seen for word in ("ai assistant", "assistant instruction", "system:"))
 

@@ -6,7 +6,7 @@ version and its hash are added there. Run records store both, so a change is vis
 import hashlib
 import json
 
-PROMPT_VERSION = "1"
+PROMPT_VERSION = "2"
 
 AGENT_SYSTEM_PROMPT = """
     You are responsible for summarizing the bibliographical references for a search. \n

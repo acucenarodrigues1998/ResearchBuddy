@@ -7,8 +7,8 @@ from anthropic.resources.messages import AsyncMessages, Messages
 from anthropic.types import Message, RawMessageStartEvent
 from llama_index.core.llms import MockLLM
 
-from scripts import google_scholar_tool as scholar
 from scripts import prompts, run_records, transcripts, utils
+from scripts.sources import google_scholar
 
 FIELDS = {
     "record_version", "run_id", "timestamp", "set", "case_id", "mode", "model_requested", "models_returned",
@@ -35,7 +35,7 @@ def scripted_model(monkeypatch):
 
     monkeypatch.setenv("LLM_MODEL", "model-a")
     monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: ScriptedLLM(max_tokens=200))
-    monkeypatch.setattr(scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
+    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
 
 
 def replay_records(runs_dir, transcript_id):
@@ -65,16 +65,17 @@ def test_each_run_writes_one_record_with_every_field(scripted_model, runs_dir):
 
 def test_two_runs_can_be_compared_field_by_field(scripted_model, runs_dir, monkeypatch, capsys):
     replay_records(runs_dir, "followup_year_range")
-    monkeypatch.setattr(prompts, "PROMPT_VERSION", "2")  # a later run with another prompt version
+    current = prompts.PROMPT_VERSION
+    monkeypatch.setattr(prompts, "PROMPT_VERSION", f"{current}-later")  # a later run with another prompt version
     first, second = replay_records(runs_dir, "followup_year_range")
 
     # Same model, settings, fixture, code and outputs: only the prompt version differs
-    assert run_records.diff(first, second) == [("prompt_version", "1", "2")]
+    assert run_records.diff(first, second) == [("prompt_version", current, f"{current}-later")]
 
     paths = sorted(runs_dir.glob("*-regression-replay*/followup_year_range.json"))
     assert run_records.main(["diff", str(paths[0]), str(paths[1])]) == 1
     out = capsys.readouterr().out
-    assert "1 differ" in out and 'prompt_version\n  A: "1"\n  B: "2"' in out
+    assert "1 differ" in out and f'prompt_version\n  A: "{current}"\n  B: "{current}-later"' in out
 
 
 def test_diff_shows_nested_fields_and_fields_only_one_record_has():
