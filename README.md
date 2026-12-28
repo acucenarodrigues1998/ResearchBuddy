@@ -66,7 +66,7 @@ You can type the API keys in the app's sidebar or set them in `.env`. A key type
 
 #### Search sources
 
-Each search source is enabled only when its settings are present. Today, the only source is Google Scholar, through SerpAPI. The sidebar shows the enabled sources.
+Each search source is enabled only when its settings are present. Today, the app can use one source: Google Scholar, through SerpAPI. An arXiv adapter also exists, but the agent has no tool for it yet, so do not add `arxiv` to `SEARCH_SOURCES`. The sidebar shows the enabled sources.
 
 Without the SerpAPI key, the app still opens, but no source is enabled: it answers each question with a notice instead of calling the model, so it never cites papers it did not find. See [scripts/sources/README.md](scripts/sources/README.md) for the contract that every source follows.
 

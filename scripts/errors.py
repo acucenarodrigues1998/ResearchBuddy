@@ -2,7 +2,14 @@ import anthropic
 
 
 class SearchError(Exception):
-    """A Google Scholar search failed. The message must never contain the request URL or the key."""
+    """A search failed. The message must never contain the request URL or the key.
+
+    user_message: what the app shows instead of the default message, which is about SerpAPI. Safe to show to the user.
+    """
+
+    def __init__(self, *args, user_message=None):
+        super().__init__(*args)
+        self.user_message = user_message
 
 
 class SearchAuthError(SearchError):
@@ -41,6 +48,8 @@ _USER_MESSAGES = [
 
 def user_message(error):
     """Return a message that is safe to show to the user."""
+    if isinstance(error, SearchError) and error.user_message:
+        return error.user_message
     for error_type, message in _USER_MESSAGES:
         if isinstance(error, error_type):
             return message

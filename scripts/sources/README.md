@@ -7,6 +7,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 | [base.py](base.py) | The `Paper` schema and the `SearchSource` interface |
 | [registry.py](registry.py) | The adapter registry and the `SEARCH_SOURCES` setting |
 | [google_scholar.py](google_scholar.py) | `GoogleScholarSource`: Google Scholar through SerpApi |
+| [arxiv.py](arxiv.py) | `ArxivSource`: preprints from the arXiv API |
 | [fake.py](fake.py) | `FakeSource`, an in-memory source for tests |
 | [../../tests/source_contract.py](../../tests/source_contract.py) | The contract test that every adapter must pass |
 
@@ -42,13 +43,25 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 - returns at most `limit` papers, best match first, each with `source == name`;
 - returns an empty list when nothing matches. No match is not an error;
 - raises `ValueError` when the query is blank or the limit is below 1. Call `check_search_args(query, limit)` to apply this rule the same way in every adapter;
-- raises `scripts.errors.SearchError`, or a subclass, when the source fails. The message must never contain an API key or a request URL that holds one. The app turns these errors into messages for the user.
+- raises `scripts.errors.SearchError`, or a subclass, when the source fails. The message must never contain an API key or a request URL that holds one. The app turns these errors into messages for the user. The default messages are about SerpAPI, so other sources pass their own: `SearchError(reason, user_message=...)`.
 
 ## Sources
 
 | Name | Enabled when | Notes |
 |---|---|---|
 | `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Retries transient failures (timeouts, HTTP 5xx) with backoff, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
+| `arxiv` | `SEARCH_SOURCES` names it. No key needed | Not on by default, because the agent has no tool for it yet. Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
+
+arXiv's [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. The adapter enforces this inside one process only.
+
+arXiv is often slow or unavailable, so the adapter:
+
+- keeps results in memory for 24 hours, and uses expired ones when arXiv fails (`retrieved_at` shows their real date);
+- retries timeouts, connection errors and HTTP 5xx after 3 and 10 seconds, within 45 seconds for the whole search;
+- after HTTP 429, fails at once for 5 minutes without calling arXiv;
+- tells the user to use another source or try again in 5 minutes, through `SearchError(..., user_message=...)`.
+
+Metadata is CC0; link to the abstract page instead of serving the PDFs.
 
 ## The registry
 

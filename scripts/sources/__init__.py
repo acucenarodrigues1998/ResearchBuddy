@@ -1,5 +1,5 @@
 """Research sources behind one contract. See scripts/sources/README.md."""
-from scripts.sources import google_scholar  # importing an adapter registers it in `registry`
+from scripts.sources import arxiv, google_scholar  # importing an adapter registers it in `registry`
 from scripts.sources.base import Paper, SearchSource, check_search_args, normalize_doi
 from scripts.sources.registry import CONFIG_KEY, SourceRegistry, enabled_names, registry
 
@@ -8,6 +8,7 @@ __all__ = [
     "Paper",
     "SearchSource",
     "SourceRegistry",
+    "arxiv",
     "check_search_args",
     "enabled_names",
     "google_scholar",
