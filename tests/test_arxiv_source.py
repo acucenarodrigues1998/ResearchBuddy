@@ -7,6 +7,7 @@ import requests
 
 from scripts.errors import SearchError, SearchNetworkError, SearchRateLimitError, user_message
 from scripts.sources import arxiv, registry
+from scripts.sources.http_client import CACHE_SECONDS
 from tests.source_contract import SearchSourceContract
 
 FIXTURES = Path(__file__).parent / "fixtures" / "arxiv"
@@ -21,7 +22,7 @@ def recorded(name):
 
 
 def reply(content=b"", status=200):
-    return MagicMock(status_code=status, content=content)
+    return MagicMock(status_code=status, content=content, headers={})
 
 
 def feed(*entries, total=None):
@@ -29,22 +30,9 @@ def feed(*entries, total=None):
 
 
 @pytest.fixture
-def clock(monkeypatch):
-    """A clock that moves only when the adapter sleeps."""
-    clock = MagicMock(now=100.0)
-    clock.monotonic.side_effect = lambda: clock.now
-    clock.sleep.side_effect = lambda seconds: setattr(clock, "now", clock.now + seconds)
-    monkeypatch.setattr(arxiv, "time", clock)
-    monkeypatch.setattr(arxiv, "_last_request_end", None)
-    monkeypatch.setattr(arxiv, "_blocked_until", None)
-    monkeypatch.setattr(arxiv, "_cache", {})
-    return clock
-
-
-@pytest.fixture
 def get(monkeypatch, clock):
     mock = MagicMock()
-    monkeypatch.setattr(arxiv.requests, "get", mock)
+    monkeypatch.setattr(requests, "get", mock)
     return mock
 
 
@@ -134,7 +122,7 @@ def test_request_parameters(get, source):
     get.return_value = reply(recorded("empty.xml"))
     source.search("soil", 1000)
     assert get.call_args.args == (arxiv.API_URL,)
-    assert get.call_args.kwargs["timeout"] == arxiv.TIMEOUT_SECONDS
+    assert get.call_args.kwargs["timeout"] == 30
     assert get.call_args.kwargs["params"] == {
         "search_query": 'all:"soil"', "start": 0, "max_results": arxiv.MAX_PAPERS,
         "sortBy": "relevance", "sortOrder": "descending"}
@@ -205,7 +193,7 @@ def test_a_search_has_a_total_time_limit(get, source, clock):
     with pytest.raises(SearchNetworkError):
         source.search("q", 5)
     assert timeouts == [30, 12]
-    assert clock.now == 100 + arxiv.SEARCH_SECONDS
+    assert clock.now == 100 + 45
 
 
 # Block after HTTP 429
@@ -231,40 +219,12 @@ def test_after_a_429_searches_fail_at_once_until_the_block_ends(get, source, clo
 
 # Cache
 
-def test_a_repeated_search_uses_the_cache_for_a_day(get, source, clock):
-    get.return_value = reply(recorded("success.xml"))
-    papers = source.search("q", 3)
-    papers.clear()  # a caller cannot change the cache
-    assert len(arxiv.ArxivSource().search("q", 3)) == 3
-    assert get.call_count == 1
-    source.search("q", 2)
-    assert get.call_count == 2
-    clock.now += arxiv.CACHE_SECONDS
-    source.search("q", 3)
-    assert get.call_count == 3
-
-
 def test_expired_results_are_used_when_arxiv_fails(get, source, clock):
     get.return_value = reply(recorded("success.xml"))
     papers = source.search("q", 3)
-    clock.now += arxiv.CACHE_SECONDS
+    clock.now += CACHE_SECONDS
     get.return_value = reply(status=429)
     assert source.search("q", 3) == papers  # equal retrieved_at too: the date of the real search
-
-
-def test_failures_are_not_cached(get, source):
-    get.side_effect = [reply(b"not xml"), reply(recorded("success.xml"))]
-    with pytest.raises(SearchError):
-        source.search("q", 3)
-    assert len(source.search("q", 3)) == 3
-
-
-def test_the_cache_drops_the_oldest_search(get, source, monkeypatch):
-    monkeypatch.setattr(arxiv, "CACHE_SIZE", 2)
-    get.return_value = reply(recorded("empty.xml"))
-    for query in ["a", "b", "c"]:
-        source.search(query, 3)
-    assert [query for query, _ in arxiv._cache] == ['all:"b"', 'all:"c"']
 
 
 # Terms of use

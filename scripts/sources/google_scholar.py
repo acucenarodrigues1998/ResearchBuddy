@@ -6,30 +6,26 @@ from __future__ import annotations
 
 import logging
 import re
-import time
 from collections.abc import Mapping
 from datetime import UTC, datetime
 
-import requests
-
-from scripts.errors import SearchAuthError, SearchError, SearchNetworkError, SearchRateLimitError
+from scripts.errors import SearchError
 from scripts.logs import redact
 from scripts.sources.base import Paper, check_search_args
+from scripts.sources.http_client import HttpClient, Policy
 from scripts.sources.registry import registry
-
-logger = logging.getLogger(__name__)
 
 NAME = "google_scholar"
 CONFIG_KEY = "SERPAPI_API_KEY"
 SERPAPI_URL = "https://serpapi.com/search.json"
 PAGE_SIZE = 10  # Google Scholar results per page
 MAX_PAPERS = 20  # each page is a billed search
-TIMEOUT_SECONDS = 30
-MAX_ATTEMPTS = 3
-BACKOFF_SECONDS = 1
-# 429 is left out: SerpApi uses it for exhausted quotas, which a short wait does not fix
-TRANSIENT_STATUS = {500, 502, 503, 504}
-STATUS_ERRORS = {401: SearchAuthError, 403: SearchAuthError, 429: SearchRateLimitError}
+MAX_PAGES = 4  # per search, for pages with few usable results
+
+# HTTP 429 is not retried: SerpApi uses it for exhausted quotas, which a short wait does not fix.
+# The app's default error messages are the ones about SerpAPI
+client = HttpClient(Policy(label="SerpApi", timeout=30, total=45, backoff=(1, 2), retry_429=False,
+                           user_messages=False))
 
 # "A Silva, B Souza - Medical Imaging, 2025 - Elsevier": authors, then venue and year, then publisher
 YEAR_PATTERN = re.compile(r"\b(1[89]\d{2}|20\d{2})\b")
@@ -97,37 +93,23 @@ class GoogleScholarSource:
         self.recorder = recorder
         self.search_log = search_log
 
-    def _fetch_page(self, params: dict) -> dict:
-        """Return one page of results, from the replay fixture or from SerpApi."""
+    def _fetch_page(self, params: dict, deadline: float) -> tuple[dict, datetime]:
+        """Return one page of results, from the replay fixture, the cache or SerpApi, and when it was retrieved."""
         if self.replay is not None:
-            return self.replay.next_response(params)
-        data = self._fetch_live_page(params)
-        if self.recorder is not None:
-            self.recorder.add(params, data)
-        return data
+            return self.replay.next_response(params), datetime.now(UTC)
 
-    def _fetch_live_page(self, params: dict) -> dict:
-        """Return one page of results, or raise a SearchError that does not contain the API key."""
-        for attempt in range(1, MAX_ATTEMPTS + 1):
-            try:
-                response = requests.get(SERPAPI_URL, params=params, timeout=TIMEOUT_SECONDS)
-                if response.status_code == 200:
-                    return response.json()
-                reason = f"HTTP {response.status_code}"
-                error_type = STATUS_ERRORS.get(response.status_code, SearchError)
-                transient = response.status_code in TRANSIENT_STATUS
-            except requests.RequestException as exc:
-                # The exception text can contain the URL with the API key: keep only the type
-                reason = type(exc).__name__
-                transient = isinstance(exc, (requests.ConnectionError, requests.Timeout))
-                error_type = SearchNetworkError if transient else SearchError
+        def load() -> tuple[dict, datetime]:
+            data = client.json(client.request("get", SERPAPI_URL, params=params, deadline=deadline))
+            if not isinstance(data, dict):
+                raise client.error("SerpApi returned a malformed response")
+            return data, datetime.now(UTC)
 
-            logger.warning("SerpApi request failed (attempt %d/%d): %s", attempt, MAX_ATTEMPTS, reason)
-            if not transient:
-                break
-            if attempt < MAX_ATTEMPTS:
-                time.sleep(BACKOFF_SECONDS * 2 ** (attempt - 1))
-        raise error_type(f"SerpApi request failed: {reason}")
+        if self.recorder is not None:  # a recording must have only live pages
+            page = load()
+            self.recorder.add(params, page[0])
+            return page
+        key = tuple(sorted((name, value) for name, value in params.items() if name != "api_key"))
+        return client.cached(key, load, keep=lambda page: bool(page[0].get("organic_results")))
 
     def search(self, query: str, limit: int, year_from: int | None = None, year_to: int | None = None) -> list[Paper]:
         """
@@ -155,14 +137,14 @@ class GoogleScholarSource:
             entry = {"query": query, "num_papers": limit, "year_from": year_from, "year_to": year_to, "papers": None}
             self.search_log.append(entry)
 
-        while len(papers) < limit:
+        deadline = client.deadline()
+        for _ in range(MAX_PAGES):
             try:
-                data = self._fetch_page(params)
+                data, retrieved_at = self._fetch_page(params, deadline)
             except SearchError:
                 if not papers:
                     raise
                 break  # keep the papers from the previous pages
-            retrieved_at = datetime.now(UTC)
             results = data.get("organic_results") or []
             for result in results:
                 if len(papers) == limit:
@@ -170,7 +152,7 @@ class GoogleScholarSource:
                 paper = paper_from_result(result, retrieved_at)
                 if paper is not None:
                     papers.append(paper)
-            if not results or not (data.get("serpapi_pagination") or {}).get("next"):
+            if len(papers) == limit or not results or not (data.get("serpapi_pagination") or {}).get("next"):
                 break
             params = {**params, "start": params["start"] + PAGE_SIZE}
 

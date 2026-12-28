@@ -13,6 +13,8 @@ from scripts.sources import pubmed, registry
 from tests.source_contract import SearchSourceContract
 
 FIXTURES = Path(__file__).parent / "fixtures" / "pubmed"
+UNAVAILABLE = ("PubMed is not returning results right now. Use anot"
+               "her search source, or try again in a few minutes.")
 API_KEY = "secret-ncbi-key"
 
 
@@ -43,20 +45,9 @@ def answer(post, search, fetch):
 
 
 @pytest.fixture
-def clock(monkeypatch):
-    """A clock that moves only when the adapter sleeps."""
-    clock = MagicMock(now=100.0)
-    clock.monotonic.side_effect = lambda: clock.now
-    clock.sleep.side_effect = lambda seconds: setattr(clock, "now", clock.now + seconds)
-    monkeypatch.setattr(pubmed, "time", clock)
-    monkeypatch.setattr(pubmed, "_next_request", 0.0)
-    return clock
-
-
-@pytest.fixture
 def post(monkeypatch, clock):
     mock = MagicMock()
-    monkeypatch.setattr(pubmed.requests, "post", mock)
+    monkeypatch.setattr(requests, "post", mock)
     return mock
 
 
@@ -231,8 +222,8 @@ def test_requests_respect_the_rate_limit_across_sources(post, clock, api_key, in
     times = []
     responses = {pubmed.SEARCH_URL: recorded("search.json"), pubmed.FETCH_URL: recorded("fetch.xml")}
     post.side_effect = lambda url, **kwargs: times.append(clock.now) or responses[url]
-    for _ in range(2):
-        pubmed.PubMedSource(api_key).search("asthma", 3)
+    for query in ["asthma", "rickets"]:
+        pubmed.PubMedSource(api_key).search(query, 3)
     assert times == pytest.approx([100 + interval * i for i in range(4)])
 
 
@@ -248,7 +239,7 @@ def test_malformed_search_responses_raise_a_search_error(post, source, search):
     with pytest.raises(SearchError) as raised:
         source.search("q", 5)
     assert post.call_count == 1
-    assert user_message(raised.value) == pubmed.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 @pytest.mark.parametrize("fetch", [
@@ -259,7 +250,7 @@ def test_malformed_records_raise_a_search_error(post, source, fetch):
     answer(post, recorded("search.json"), fetch)
     with pytest.raises(SearchError) as raised:
         source.search("q", 5)
-    assert user_message(raised.value) == pubmed.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 @pytest.mark.parametrize("failure, error", [
@@ -275,10 +266,10 @@ def test_transient_failures_are_retried_in_both_steps(post, source, clock, failu
     post.reset_mock()
     post.side_effect = [failure] * 4
     with pytest.raises(error) as raised:
-        source.search("q", 3)
+        source.search("another query", 3)
     assert post.call_count == 4
     assert [call.args[0] for call in clock.sleep.call_args_list] == [1, 2, 4]
-    assert user_message(raised.value) == pubmed.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 def test_a_bad_request_is_not_retried(post, source):
@@ -304,4 +295,4 @@ def test_both_steps_share_one_time_limit(post, source, clock):
     with pytest.raises(SearchNetworkError):
         source.search("q", 5)
     assert timeouts == [15, 15, 4]
-    assert clock.now == 100 + pubmed.SEARCH_SECONDS
+    assert clock.now == 100 + 30

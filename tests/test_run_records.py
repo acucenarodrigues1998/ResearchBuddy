@@ -3,12 +3,12 @@ import json
 from unittest.mock import MagicMock
 
 import pytest
+import requests
 from anthropic.resources.messages import AsyncMessages, Messages
 from anthropic.types import Message, RawMessageStartEvent
 from llama_index.core.llms import MockLLM
 
 from scripts import prompts, run_records, transcripts, utils
-from scripts.sources import google_scholar
 
 FIELDS = {
     "record_version", "run_id", "timestamp", "set", "case_id", "mode", "model_requested", "models_returned",
@@ -35,7 +35,7 @@ def scripted_model(monkeypatch):
 
     monkeypatch.setenv("LLM_MODEL", "model-a")
     monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: ScriptedLLM(max_tokens=200))
-    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
+    monkeypatch.setattr(requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
 
 
 def replay_records(runs_dir, transcript_id):

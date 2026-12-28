@@ -1,4 +1,5 @@
 import socket
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -38,3 +39,25 @@ def runs_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(run_records, "RUNS_DIR", folder)
     monkeypatch.setattr(transcripts, "RUNS_DIR", folder)
     return folder
+
+
+@pytest.fixture(autouse=True)
+def fresh_clients(monkeypatch):
+    """Give each test its own request limits and cache."""
+    from scripts.sources import arxiv, google_scholar, openalex, pubmed, semantic_scholar
+    from scripts.sources.http_client import HttpClient
+
+    for module in (arxiv, google_scholar, openalex, pubmed, semantic_scholar):
+        monkeypatch.setattr(module, "client", HttpClient(module.client.policy))
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    """Replace the clock of the HTTP layer with one that moves only when it sleeps."""
+    from scripts.sources import http_client
+
+    clock = MagicMock(now=100.0)
+    clock.monotonic.side_effect = lambda: clock.now
+    clock.sleep.side_effect = lambda seconds: setattr(clock, "now", clock.now + seconds)
+    monkeypatch.setattr(http_client, "time", clock)
+    return clock

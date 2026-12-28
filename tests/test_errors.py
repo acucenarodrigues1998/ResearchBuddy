@@ -13,7 +13,6 @@ from streamlit.testing.v1 import AppTest
 
 from scripts import logs, utils
 from scripts.errors import UNEXPECTED_MESSAGE
-from scripts.sources import google_scholar
 
 APP_PATH = str(Path(__file__).resolve().parent.parent / "app.py")
 ANTHROPIC_KEY = "anthropic-key-without-a-known-format"
@@ -56,7 +55,7 @@ def log():
 
 
 @pytest.fixture
-def ask(monkeypatch, log):
+def ask(monkeypatch, log, clock):
     """Ask a question in the real app. `steps` are the model's outputs, `search` is SerpAPI's reply."""
     def _ask(steps, search=None, complete_error=None):
         steps = iter(steps)
@@ -80,8 +79,7 @@ def ask(monkeypatch, log):
         monkeypatch.setenv("ANTHROPIC_API_KEY", ANTHROPIC_KEY)
         monkeypatch.setenv("SERPAPI_API_KEY", SERPAPI_KEY)
         monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: ScriptedLLM(max_tokens=200))
-        monkeypatch.setattr(google_scholar, "BACKOFF_SECONDS", 0)
-        monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=search))
+        monkeypatch.setattr(requests, "get", MagicMock(side_effect=search))
         session = AppTest.from_file(APP_PATH, default_timeout=60).run()
         session.chat_input[0].set_value("Any question?").run()
         assert not session.exception

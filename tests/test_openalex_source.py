@@ -13,6 +13,8 @@ from scripts.sources import openalex, registry
 from tests.source_contract import SearchSourceContract
 
 FIXTURES = Path(__file__).parent / "fixtures" / "openalex"
+UNAVAILABLE = ("OpenAlex is not returning results right now. Use anot"
+               "her search source, or try again in a few minutes.")
 API_KEY = "secret-openalex-key"
 
 
@@ -35,19 +37,9 @@ def works(*items, count=None):
 
 
 @pytest.fixture
-def clock(monkeypatch):
-    """A clock that moves only when the adapter sleeps."""
-    clock = MagicMock(now=100.0)
-    clock.monotonic.side_effect = lambda: clock.now
-    clock.sleep.side_effect = lambda seconds: setattr(clock, "now", clock.now + seconds)
-    monkeypatch.setattr(openalex, "time", clock)
-    return clock
-
-
-@pytest.fixture
 def get(monkeypatch, clock):
     mock = MagicMock()
-    monkeypatch.setattr(openalex.requests, "get", mock)
+    monkeypatch.setattr(requests, "get", mock)
     return mock
 
 
@@ -207,7 +199,7 @@ def test_malformed_responses_raise_a_search_error(get, source, content):
     with pytest.raises(SearchError) as raised:
         source.search("q", 5)
     assert get.call_count == 1
-    assert user_message(raised.value) == openalex.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 def test_a_bad_request_is_not_retried(get, source):
@@ -227,21 +219,14 @@ def test_transient_failures_are_retried_with_growing_waits(get, source, clock, f
     assert len(source.search("q", 3)) == 3
 
     get.reset_mock()
+    clock.now += 60
     clock.sleep.reset_mock()
     get.side_effect = [failure] * 4
     with pytest.raises(error) as raised:
-        source.search("q", 3)
+        source.search("another query", 3)
     assert get.call_count == 4
     assert [call.args[0] for call in clock.sleep.call_args_list] == [1, 2, 4]
-    assert user_message(raised.value) == openalex.UNAVAILABLE_MESSAGE
-
-
-@pytest.mark.parametrize("retry_after, sleeps", [("5", [5]), ("3600", [])])
-def test_retry_after_is_respected_when_there_is_time(get, source, clock, retry_after, sleeps):
-    get.side_effect = [reply(status=503, headers={"Retry-After": retry_after}), reply(status=400)]
-    with pytest.raises(SearchError):
-        source.search("q", 3)
-    assert [call.args[0] for call in clock.sleep.call_args_list] == sleeps
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 def test_the_daily_budget_is_not_retried(get, source):
@@ -251,18 +236,3 @@ def test_the_daily_budget_is_not_retried(get, source):
         source.search("q", 3)
     assert get.call_count == 1
     assert user_message(raised.value) == openalex.DAILY_BUDGET_MESSAGE
-
-
-def test_a_search_has_a_total_time_limit(get, source, clock):
-    timeouts = []
-
-    def hang(*args, timeout, **kwargs):
-        timeouts.append(timeout)
-        clock.now += timeout
-        raise requests.Timeout
-
-    get.side_effect = hang
-    with pytest.raises(SearchNetworkError):
-        source.search("q", 5)
-    assert timeouts == [15, 14]
-    assert clock.now == 100 + openalex.SEARCH_SECONDS

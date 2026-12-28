@@ -3,11 +3,11 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
+import requests
 from llama_index.core.llms import MockLLM
 from streamlit.testing.v1 import AppTest
 
 from scripts import utils
-from scripts.sources import google_scholar
 
 APP_PATH = str(Path(__file__).resolve().parent.parent / "app.py")
 NO_SOURCE = "No search source is enabled"
@@ -29,7 +29,7 @@ def model(monkeypatch):
     monkeypatch.setenv("SERPAPI_API_KEY", "")
     monkeypatch.delenv("SEARCH_SOURCES", raising=False)
     monkeypatch.setattr(utils, "gen_llm", lambda api_key=None: CountingLLM(max_tokens=100))
-    monkeypatch.setattr(google_scholar.requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
+    monkeypatch.setattr(requests, "get", MagicMock(side_effect=AssertionError("live SerpApi request")))
     return calls
 
 

@@ -21,7 +21,7 @@ def reply(status=200, results=(), has_next=False):
     data = {"organic_results": list(results)}
     if has_next:
         data["serpapi_pagination"] = {"next": "https://serpapi.com/search.json?start=10"}
-    return MagicMock(status_code=status, json=MagicMock(return_value=data))
+    return MagicMock(status_code=status, headers={}, json=MagicMock(return_value=data))
 
 
 def page(size=10, has_next=True):
@@ -29,16 +29,14 @@ def page(size=10, has_next=True):
 
 
 @pytest.fixture
-def sleep(monkeypatch):
-    mock = MagicMock()
-    monkeypatch.setattr(scholar.time, "sleep", mock)
-    return mock
+def sleep(clock):
+    return clock.sleep
 
 
 @pytest.fixture
 def get(monkeypatch, sleep):
     mock = MagicMock()
-    monkeypatch.setattr(scholar.requests, "get", mock)
+    monkeypatch.setattr(requests, "get", mock)
     return mock
 
 
@@ -80,7 +78,7 @@ def test_server_error_ends_the_call_after_bounded_retries(get, sleep, source):
     get.return_value = reply(status=500)
     with pytest.raises(SearchError, match="HTTP 500"):
         source.search("q", 5)
-    assert get.call_count == scholar.MAX_ATTEMPTS
+    assert get.call_count == 3
     assert [call.args[0] for call in sleep.call_args_list] == [1, 2]
 
 
@@ -122,7 +120,7 @@ def test_one_request_per_page(get, source):
         assert call.args == (scholar.SERPAPI_URL,)
         assert call.kwargs["params"]["q"] == "lung & CT"
         assert call.kwargs["params"]["api_key"] == API_KEY
-        assert call.kwargs["timeout"] == scholar.TIMEOUT_SECONDS
+        assert call.kwargs["timeout"] == 30
 
 
 @pytest.mark.parametrize("last_page", [page(3, has_next=False), page(0)])
@@ -130,6 +128,30 @@ def test_stops_when_results_run_out(get, source, last_page):
     get.side_effect = [last_page]
     source.search("q", 10)
     assert get.call_count == 1
+
+
+def test_the_number_of_pages_is_limited(get, source):
+    """Pages without usable results, which always announce a next one, must not go on forever: each one is billed."""
+    get.return_value = reply(results=[{"title": ""}], has_next=True)
+    assert source.search("q", 20) == []
+    assert get.call_count == scholar.MAX_PAGES
+
+
+def test_a_repeated_search_is_not_billed_again(get, source):
+    get.side_effect = [page(), page(5, has_next=False)]
+    papers = source.search("q", 20)
+    assert scholar.GoogleScholarSource("another-key").search("q", 20) == papers  # with the original retrieved_at
+    assert get.call_count == 2
+    assert API_KEY not in repr(scholar.client._cache)
+
+
+def test_a_recording_never_uses_the_cache(get, source):
+    get.return_value = page(5, has_next=False)
+    source.search("q", 5)
+    recorder = MagicMock()
+    scholar.GoogleScholarSource(API_KEY, recorder=recorder).search("q", 5)
+    assert get.call_count == 2
+    assert recorder.add.call_count == 1
 
 
 def test_num_papers_is_capped(get, source):
@@ -213,7 +235,7 @@ def test_api_key_is_not_logged_by_real_requests(monkeypatch, sleep, caplog, sour
 
     # The server is closed: the connection error text has the URL, and it must not leak
     with pytest.raises(SearchNetworkError) as raised:
-        source.search("q", 5)
+        source.search("another query", 5)
     assert API_KEY not in "".join(traceback.format_exception(raised.value))
     assert "ConnectionError" in caplog.text
     assert API_KEY not in caplog.text

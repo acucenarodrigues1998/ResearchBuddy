@@ -6,6 +6,7 @@ Every research source, such as Google Scholar, OpenAlex or Crossref, follows the
 |---|---|
 | [base.py](base.py) | The `Paper` schema and the `SearchSource` interface |
 | [registry.py](registry.py) | The adapter registry and the `SEARCH_SOURCES` setting |
+| [http_client.py](http_client.py) | `HttpClient`: time limits, retries, request limits and cache, shared by every source |
 | [google_scholar.py](google_scholar.py) | `GoogleScholarSource`: Google Scholar through SerpApi |
 | [arxiv.py](arxiv.py) | `ArxivSource`: preprints from the arXiv API |
 | [semantic_scholar.py](semantic_scholar.py) | `SemanticScholarSource`: papers from the Semantic Scholar API |
@@ -52,28 +53,36 @@ It is a `typing.Protocol`: an adapter does not inherit from it, it only needs th
 
 | Name | Enabled when | Notes |
 |---|---|---|
-| `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Retries transient failures (timeouts, HTTP 5xx) with backoff, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
+| `google_scholar` | `SERPAPI_API_KEY` is set (or typed in the sidebar) | Reads at most 4 pages per search, because each one is billed, keeps the papers of earlier pages when a later page fails, and never puts the key in errors or logs. Authors and year are parsed from Scholar's summary line, which shortens long author lists; the DOI is filled in only when the link shows it. `search()` also takes `year_from` and `year_to` (default: the last two years) |
 | `arxiv` | `SEARCH_SOURCES` names it. No key needed | Not on by default, because the agent has no tool for it yet. Returns preprints that contain every word of the query; `"quoted phrases"` stay together, and arXiv's own query syntax is not passed through. At most 100 papers per search. `year` is the year of the first version; `doi` is the DOI of the published version, when the authors gave one |
 | `semantic_scholar` | `SEARCH_SOURCES` names it. `SEMANTIC_SCHOLAR_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search. Hyphens in the query become spaces, because the API finds nothing for terms with a hyphen. `abstract` is often empty, for legal reasons |
 | `openalex` | `SEARCH_SOURCES` names it. `OPENALEX_API_KEY` is optional | Not on by default, because the agent has no tool for it yet. At most 100 papers per search, and at most 100 authors per paper. Searches titles, abstracts, keywords and some full texts; `"quoted phrases"` stay together, and other search syntax is removed. OpenAlex returns each abstract as an index of words and positions, and the adapter puts the words back in order. `abstract` is empty when OpenAlex has none, which is common |
 | `pubmed` | `SEARCH_SOURCES` names it. `NCBI_API_KEY` and `NCBI_EMAIL` are optional | Not on by default, because the agent has no tool for it yet. Each search takes two requests: one for the IDs, one for the records. At most 100 papers per search. `"quoted phrases"` stay together; other search syntax and the words and, or and not are removed, because PubMed reads them as operators. Structured abstracts keep their section labels. Results can include book chapters |
 
-arXiv's [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. The adapter enforces this inside one process only.
+Notes on the providers' rules:
 
-arXiv is often slow or unavailable, so the adapter:
+- **arXiv**: the [terms of use](https://info.arxiv.org/help/api/tou.html) allow one request every three seconds and one connection at a time, for all your machines together. Metadata is CC0; link to the abstract page instead of serving the PDFs.
+- **Semantic Scholar**: without a key, all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, and not to share the key.
+- **OpenAlex**: each [free key](https://help.openalex.org/api/authentication/) has $1 of use per day. Without a key, everyone on the same network shares $0.10 per day. One search costs $0.001, so that is about 1,000 or 100 searches. The data is CC0: attribution is welcome, but not required.
+- **PubMed**: NCBI allows 3 requests per second without a key, and 10 with a [free key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317). The [usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) asks distributed software to send a tool name and a contact email: set `NCBI_EMAIL` to send yours. It also asks you to show NCBI's disclaimer and copyright notice to your users, and says that publishers or authors may hold the copyright of the abstracts.
 
-- keeps results in memory for 24 hours, and uses expired ones when arXiv fails (`retrieved_at` shows their real date);
-- retries timeouts, connection errors and HTTP 5xx after 3 and 10 seconds, within 45 seconds for the whole search;
-- after HTTP 429, fails at once for 5 minutes without calling arXiv;
-- tells the user to use another source or try again in 5 minutes, through `SearchError(..., user_message=...)`.
+## The HTTP layer
 
-Metadata is CC0; link to the abstract page instead of serving the PDFs.
+Adapters never call `requests` themselves. Each one creates an `HttpClient` with the `Policy` of its provider:
 
-Semantic Scholar works without a key, but all anonymous users share one limit, so HTTP 429 is common. A [free key](https://www.semanticscholar.org/product/api#api-key-form) has its own limit, which starts at one request per second. The adapter starts at most one request per second in each process, and retries 429, 5xx, timeouts and connection errors with growing waits, within 30 seconds for the whole search. The [license](https://www.semanticscholar.org/product/api/license) asks you to credit "Semantic Scholar" where you publish its results, and not to share the key.
+| Source | One attempt | Whole search | Waits between attempts | Interval between requests | After HTTP 429 |
+|---|---|---|---|---|---|
+| `google_scholar` | 30 s | 45 s | 1, 2 s | none | Fails at once: the quota is spent |
+| `arxiv` | 30 s | 45 s | 3, 10 s | 3 s, one connection at a time | Fails at once, and for the next 5 minutes |
+| `semantic_scholar` | 15 s | 30 s | 1, 2, 4, 8 s | 1 s | Retries |
+| `openalex` | 15 s | 30 s | 1, 2, 4 s | 0.1 s | Retries, unless the daily limit was reached |
+| `pubmed` | 15 s | 30 s, for both steps | 1, 2, 4 s | 0.35 s, or 0.11 s with a key | Retries |
 
-OpenAlex gives each [free key](https://help.openalex.org/api/authentication/) $1 of use per day. Without a key, everyone on the same network shares $0.10 per day. One search costs $0.001, so that is about 1,000 or 100 searches. When the daily limit is reached, the adapter fails at once and tells the user to try again tomorrow. It retries other 429s, 5xx, timeouts and connection errors, within 30 seconds for the whole search. The data is CC0: attribution is welcome, but not required.
-
-NCBI allows 3 requests per second without a key, and 10 with a [free key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317). The adapter respects this inside one process, and retries 429, 5xx, timeouts and connection errors, within about 30 seconds for the whole search. The [usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) asks distributed software to send a tool name and a contact email: set `NCBI_EMAIL` to send yours. It also asks you to show NCBI's disclaimer and copyright notice to your users, and says that publishers or authors may hold the copyright of the abstracts.
+- **Time limits**: "one attempt" is how long the server may stay silent. "Whole search" covers every request, wait and retry, and holds even when a server sends its answer one byte at a time.
+- **Retries**: only timeouts, connection errors, HTTP 429 and HTTP 500, 502, 503 and 504. A longer `Retry-After` is respected when there is time for it.
+- **Cache**: in memory, for 24 hours and up to 128 entries per source. It is lost when the app restarts. Expired results are used when the provider fails, and `retrieved_at` shows their real date. Failures are not saved. API keys are not part of the cache keys, so sessions share the results.
+- **Errors**: each one tells the user to try another source, or this one again later. The Google Scholar errors use the app's default messages.
+- The intervals and the cache belong to one process. Two copies of the app do not know about each other.
 
 ## The registry
 
@@ -103,7 +112,7 @@ The agent has a tool for Google Scholar only (`google_scholar_query`). A new sou
 
 ## Adding a source
 
-1. Write the adapter in `scripts/sources/<name>.py`, with `name` and `search(query, limit)`.
+1. Write the adapter in `scripts/sources/<name>.py`, with `name` and `search(query, limit)`. Send its requests through an `HttpClient` named `client`, and add the module to the `fresh_clients` fixture in [tests/conftest.py](../../tests/conftest.py).
 2. Register it in the application's `registry`, and import the module in `scripts/sources/__init__.py` so the registration runs.
 3. In `tests/test_<name>_source.py`, subclass `SearchSourceContract` and define three fixtures, with the HTTP calls mocked:
 

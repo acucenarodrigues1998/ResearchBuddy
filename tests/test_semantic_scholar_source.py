@@ -14,6 +14,8 @@ from scripts.sources import semantic_scholar as s2
 from tests.source_contract import SearchSourceContract
 
 FIXTURES = Path(__file__).parent / "fixtures" / "semantic_scholar"
+UNAVAILABLE = ("Semantic Scholar is not returning results right now. Use anot"
+               "her search source, or try again in a few minutes.")
 API_KEY = "secret-semantic-scholar-key"
 
 
@@ -34,20 +36,9 @@ def results(*items, total=None):
 
 
 @pytest.fixture
-def clock(monkeypatch):
-    """A clock that moves only when the adapter sleeps."""
-    clock = MagicMock(now=100.0)
-    clock.monotonic.side_effect = lambda: clock.now
-    clock.sleep.side_effect = lambda seconds: setattr(clock, "now", clock.now + seconds)
-    monkeypatch.setattr(s2, "time", clock)
-    monkeypatch.setattr(s2, "_next_request", 0.0)
-    return clock
-
-
-@pytest.fixture
 def get(monkeypatch, clock):
     mock = MagicMock()
-    monkeypatch.setattr(s2.requests, "get", mock)
+    monkeypatch.setattr(requests, "get", mock)
     return mock
 
 
@@ -127,8 +118,8 @@ def test_a_query_with_only_hyphens_sends_no_request(get, source):
 def test_requests_are_one_second_apart_across_sources(get, clock):
     times = []
     get.side_effect = lambda *args, **kwargs: times.append(clock.now) or recorded("empty.json")
-    for _ in range(3):
-        s2.SemanticScholarSource().search("soil", 5)
+    for query in ["a", "b", "c"]:
+        s2.SemanticScholarSource().search(query, 5)
     assert times == [100, 101, 102]
 
 
@@ -180,7 +171,7 @@ def test_malformed_responses_raise_a_search_error(get, source, content):
     with pytest.raises(SearchError) as raised:
         source.search("q", 5)
     assert get.call_count == 1
-    assert user_message(raised.value) == s2.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 @pytest.mark.parametrize("failure, error", [
@@ -199,10 +190,10 @@ def test_transient_failures_are_retried_with_growing_waits(get, source, clock, f
     clock.sleep.reset_mock()
     get.side_effect = [failure] * 5
     with pytest.raises(error) as raised:
-        source.search("q", 3)
+        source.search("another query", 3)
     assert get.call_count == 5
     assert [call.args[0] for call in clock.sleep.call_args_list] == [1, 2, 4, 8]
-    assert user_message(raised.value) == s2.UNAVAILABLE_MESSAGE
+    assert user_message(raised.value) == UNAVAILABLE
 
 
 def test_other_errors_are_not_retried(get, source):
@@ -211,18 +202,3 @@ def test_other_errors_are_not_retried(get, source):
     with pytest.raises(SearchError, match="HTTP 400"):
         source.search("q", 3)
     assert get.call_count == 1
-
-
-def test_a_search_has_a_total_time_limit(get, source, clock):
-    timeouts = []
-
-    def hang(*args, timeout, **kwargs):
-        timeouts.append(timeout)
-        clock.now += timeout
-        raise requests.Timeout
-
-    get.side_effect = hang
-    with pytest.raises(SearchNetworkError):
-        source.search("q", 5)
-    assert timeouts == [15, 14]
-    assert clock.now == 100 + s2.SEARCH_SECONDS

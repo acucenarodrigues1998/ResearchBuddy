@@ -9,16 +9,15 @@ from __future__ import annotations
 
 import logging
 import re
-import threading
-import time
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping
 from datetime import UTC, datetime
 
 import requests
 
-from scripts.errors import SearchAuthError, SearchError, SearchNetworkError, SearchRateLimitError
+from scripts.errors import SearchAuthError, SearchError
 from scripts.sources.base import Paper, check_search_args, normalize_doi
+from scripts.sources.http_client import HttpClient, Policy
 from scripts.sources.registry import enabled_names, registry
 
 logger = logging.getLogger(__name__)
@@ -31,39 +30,16 @@ SEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 FETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 PAPER_URL = "https://pubmed.ncbi.nlm.nih.gov/{}/"
 MAX_PAPERS = 100  # full records are large: 100 take about 1 MB and 4 seconds
-TIMEOUT_SECONDS = 15  # per request
-SEARCH_SECONDS = 30  # for both steps, with their retries: a user is waiting
-MIN_ATTEMPT_SECONDS = 3  # with less time left than this, another attempt is not worth it
-BACKOFF_SECONDS = (1, 2, 4)  # wait before each new attempt of a step
-# NCBI allows 3 requests per second without a key, and 10 with one
-REQUEST_INTERVAL_SECONDS = 0.35
-REQUEST_INTERVAL_WITH_KEY_SECONDS = 0.11
-TRANSIENT_STATUS = {429, 500, 502, 503, 504}
-STATUS_ERRORS = {401: SearchAuthError, 403: SearchAuthError, 429: SearchRateLimitError}
+INTERVAL_WITH_KEY_SECONDS = 0.11  # 10 requests per second
 
-UNAVAILABLE_MESSAGE = ("PubMed is not returning results right now. Use another search source, "
-                       "or try again in a few minutes.")
 AUTH_MESSAGE = f"PubMed rejected the API key. Check the {CONFIG_KEY} setting."
+
+# NCBI allows 3 requests per second without a key. The total covers both steps
+client = HttpClient(Policy(label="PubMed", interval=0.35))
 
 # A "quoted phrase", or a word that may have inner hyphens, dots or apostrophes
 WORD = r"\w+(?:[-.'’]\w+)*"
 TERM_PATTERN = re.compile(rf'"([^"]+)"|({WORD})')
-
-# The limit applies to all requests together, so every PubMedSource in the process shares it
-_schedule_lock = threading.Lock()
-_next_request = 0.0
-
-
-def _wait_for_turn(interval: float) -> None:
-    """Wait until a request may start, at least `interval` seconds after the previous one."""
-    global _next_request
-    with _schedule_lock:
-        now = time.monotonic()
-        start = max(now, _next_request)
-        _next_request = start + interval
-    if start > now:
-        time.sleep(start - now)
-
 
 def build_query(query: str) -> str:
     """Turn plain text into a PubMed search. "Quoted phrases" stay together, and PubMed looks for every other word.
@@ -170,7 +146,7 @@ def paper_from_record(record: ET.Element, retrieved_at: datetime) -> tuple[str, 
 
 
 def _malformed(reason: str) -> SearchError:
-    return SearchError(f"PubMed returned a malformed response: {reason}", user_message=UNAVAILABLE_MESSAGE)
+    return client.error(f"PubMed returned a malformed response: {reason}")
 
 
 def parse_ids(response: requests.Response) -> list[str]:
@@ -178,7 +154,7 @@ def parse_ids(response: requests.Response) -> list[str]:
     try:
         result = response.json()["esearchresult"]
         if "ERROR" in result:
-            raise SearchError(f"PubMed rejected the search: {result['ERROR']}", user_message=UNAVAILABLE_MESSAGE)
+            raise client.error(f"PubMed rejected the search: {result['ERROR']}")
         count, ids = int(result["count"]), result["idlist"]
     except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
         raise _malformed("the search step") from exc
@@ -219,57 +195,37 @@ class PubMedSource:
             data |= {"tool": TOOL, "email": self.email}
         return data
 
-    def _is_key_error(self, response: requests.Response) -> bool:
+    def _rejected_key(self, response: requests.Response) -> SearchAuthError | None:
         """NCBI answers HTTP 400 to an invalid key. The body has the key, so it must not reach errors or logs."""
-        return bool(self.api_key) and response.status_code == 400 and "api key" in response.text.lower()
+        if self.api_key and (response.status_code in {401, 403}
+                             or response.status_code == 400 and "api key" in response.text.lower()):
+            return SearchAuthError("PubMed rejected the API key", user_message=AUTH_MESSAGE)
+        return None
 
     def _post(self, url: str, params: dict, deadline: float) -> requests.Response:
-        """Send one step and return its response, retrying transient failures while there is time."""
-        interval = REQUEST_INTERVAL_WITH_KEY_SECONDS if self.api_key else REQUEST_INTERVAL_SECONDS
-        error_type, reason = SearchError, "no time left"
-        for backoff in (*BACKOFF_SECONDS, None):
-            _wait_for_turn(interval)
-            timeout = min(TIMEOUT_SECONDS, deadline - time.monotonic())
-            if timeout <= 0:
-                break
-            try:
-                # POST keeps the key and the email out of the URL, which libraries log
-                response = requests.post(url, data={"db": "pubmed", **params, **self._identification()},
-                                         timeout=timeout)
-                if response.status_code == 200:
-                    return response
-                reason = f"HTTP {response.status_code}"
-                error_type = STATUS_ERRORS.get(response.status_code, SearchError)
-                if self._is_key_error(response):
-                    error_type = SearchAuthError
-                transient = response.status_code in TRANSIENT_STATUS
-            except requests.RequestException as exc:
-                reason = type(exc).__name__
-                transient = isinstance(exc, (requests.ConnectionError, requests.Timeout))
-                error_type = SearchNetworkError if transient else SearchError
-
-            logger.warning("PubMed request failed: %s", reason)
-            if not transient or backoff is None or deadline - time.monotonic() - backoff < MIN_ATTEMPT_SECONDS:
-                break
-            time.sleep(backoff)
-        rejected_key = error_type is SearchAuthError and self.api_key
-        raise error_type(f"PubMed request failed: {reason}",
-                         user_message=AUTH_MESSAGE if rejected_key else UNAVAILABLE_MESSAGE)
+        # POST keeps the key and the email out of the URL, which libraries log
+        return client.request("post", url, data={"db": "pubmed", **params, **self._identification()},
+                              deadline=deadline, interval=INTERVAL_WITH_KEY_SECONDS if self.api_key else None,
+                              classify=self._rejected_key)
 
     def search(self, query: str, limit: int) -> list[Paper]:
         """Return up to `limit` papers (at most MAX_PAPERS), best match first."""
         term = build_query(check_search_args(query, limit))
         if not term:
             return []  # only punctuation or connecting words: nothing to search for
-        deadline = time.monotonic() + SEARCH_SECONDS
-        found = self._post(SEARCH_URL, {
-            "term": term, "retmax": min(limit, MAX_PAPERS), "retmode": "json", "sort": "relevance",
-        }, deadline)
-        ids = parse_ids(found)[:limit]
-        if not ids:
-            return []
-        records = self._post(FETCH_URL, {"id": ",".join(ids), "retmode": "xml"}, deadline)
-        return parse_records(records, ids, datetime.now(UTC))
+        limit = min(limit, MAX_PAPERS)
+
+        def load() -> tuple[Paper, ...]:
+            deadline = client.deadline()
+            found = self._post(SEARCH_URL, {"term": term, "retmax": limit, "retmode": "json", "sort": "relevance"},
+                               deadline)
+            ids = parse_ids(found)[:limit]
+            if not ids:
+                return ()
+            records = self._post(FETCH_URL, {"id": ",".join(ids), "retmode": "xml"}, deadline)
+            return tuple(parse_records(records, ids, datetime.now(UTC)))
+
+        return list(client.cached((term, limit), load))
 
 
 def from_config(config: Mapping[str, str]) -> PubMedSource | None:

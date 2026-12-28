@@ -2,10 +2,10 @@ import json
 from unittest.mock import MagicMock
 
 import pytest
+import requests
 from llama_index.core.llms import MockLLM
 
 from scripts import search_fixtures, transcripts, utils
-from scripts.sources import google_scholar
 
 ANSWER = "Thought: I can answer.\nAnswer: scripted answer"
 
@@ -18,7 +18,7 @@ def search(query, year_from=2018, year_to=2020):
 @pytest.fixture
 def no_live_search(monkeypatch):
     get = MagicMock(side_effect=AssertionError("live SerpApi request"))
-    monkeypatch.setattr(google_scholar.requests, "get", get)
+    monkeypatch.setattr(requests, "get", get)
     return get
 
 
